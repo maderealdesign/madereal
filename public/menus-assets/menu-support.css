@@ -1,0 +1,23 @@
+/* Additive support scene; the existing menu page retains its own design. */
+.me-support{background:var(--me-soft);padding-block:115px 130px}
+.me-support .me-copy h2{font-size:clamp(52px,5.8vw,82px)}
+.me-support-link{margin-top:30px;gap:17px}
+.me-support-link svg{width:20px;height:20px}
+.me-support-figure{min-width:0}
+.me-support-art{position:relative;min-height:500px;isolation:isolate}
+.me-support-art>picture{display:block;position:absolute;inset:0 -10% 0 -8%;z-index:-1}
+.me-support-art>picture>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px}
+.me-chat{position:relative;top:54px;width:min(360px,90%);margin-left:7%;background:#fff;border:1px solid #e0e5d9;border-radius:24px;box-shadow:0 24px 55px -25px #1b291a55;overflow:hidden;transform:rotate(-3deg)}
+.me-chat-heading{display:flex;align-items:center;gap:12px;padding:21px 21px 17px;border-bottom:1px solid #e9ece4}
+.me-chat-heading strong{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.me-chat-heading small{display:block;font-size:10px;color:#626b5d;line-height:1.5}
+.me-chat-heading>svg{width:20px;height:20px;margin-left:auto;flex:none}
+.me-chat-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--me-ink);color:var(--me-lime);font:600 20px var(--heading);flex:none}
+.me-chat-messages{display:flex;flex-direction:column;gap:19px;padding:26px 20px 32px}
+.me-chat-messages p{font-size:16px;line-height:1.55;padding:17px 20px;max-width:91%;letter-spacing:-.012em}
+.me-chat-received{background:#f1f3ed;border-radius:18px 18px 18px 4px;align-self:flex-start}
+.me-chat-sent{background:var(--me-lime);border-radius:18px 18px 4px 18px;align-self:flex-end}
+.me-support-figure figcaption{text-align:center;font-size:11px;color:#5e6956;line-height:1.6;margin-top:25px}
+@media(max-width:1050px){.me-support .me-split{gap:5%}.me-chat{margin-left:0;width:95%}.me-support-art{min-height:480px}}
+@media(max-width:760px){.me-support{padding-block:75px 80px}.me-support .me-split{gap:24px}.me-support .me-copy h2{font-size:clamp(52px,11.5vw,76px)}.me-support-link{margin-top:24px}.me-support-art{min-height:460px;max-width:510px;margin:auto}.me-support-art>picture{inset:0 -5% 0}.me-chat{top:38px;width:min(340px,92%);margin-left:2%;transform:rotate(-2deg)}.me-chat-messages p{font-size:15px}.me-support-figure figcaption{margin-top:19px}}
+@media(max-width:370px){.me-support-art{min-height:445px}.me-chat-heading{padding:18px 16px 15px}.me-chat-messages{padding:23px 15px 27px}.me-chat-messages p{padding:15px 17px}}

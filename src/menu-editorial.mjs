@@ -3,6 +3,8 @@ import {arrow,brand,esc,icon,site} from './components.mjs';
 import {menuFunnel,menuWhatsApp} from './menu-funnel.mjs';
 import {plainQuestions} from './menu-plain.mjs';
 import {renderMenuOffer,menuTrialTerms} from './menu-offer.mjs';
+import {menuHandsOn} from './menu-hands-on.mjs';
+import {menuSupport} from './menu-support.mjs';
 
 const additions=JSON.parse(fs.readFileSync(new URL('../content/portfolio-additions.json',import.meta.url),'utf8'));
 const menus=additions.filter(p=>p.category.includes('online menu'));
@@ -38,9 +40,13 @@ export const menuEditorial=`<div class="menu-editorial">
   </div>
  </section>
 
+ ${menuHandsOn}
+
  <section id="printing" class="me-print me-stage" data-menu-feature="printing" data-me-stage>
-  <div class="me-wrap"><div class="me-print-heading"><p class="me-eyebrow">04 / Use it online, at the table and in print</p><h2>One menu.<br>Everywhere.</h2><p>A website. A lasting QR code. Fresh printed menus.<br>Update once. No repeat menu design fees.</p></div><figure><div class="me-table-art" data-me-parallax="15"><picture><source media="(max-width:700px)" srcset="/menus-assets/assets/plain-v3/table-small.webp"><img src="/menus-assets/assets/plain-v3/table.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Little Italy menu on a phone, printed A4 menu, QR table stand and beer mat in a restaurant."></picture><a class="me-table-qr" href="https://littleitaly.madereal.uk/" target="_blank" rel="noopener noreferrer" aria-label="Scan or open the Little Italy menu"><img src="${qr}" alt="QR code opening the Little Italy menu" width="100" height="100"></a><span class="me-mat-qr" aria-hidden="true"><img src="${qr}" alt="" width="100" height="100"></span></div><figcaption>Little Italy product mockup. QR artwork included; physical products and printing are separate.</figcaption></figure></div>
+  <div class="me-wrap"><div class="me-print-heading"><p class="me-eyebrow">07 / Use it online, at the table and in print</p><h2>One menu.<br>Everywhere.</h2><p>A website. A lasting QR code. Fresh printed menus.<br>Update once. No repeat menu design fees.</p></div><figure><div class="me-table-art" data-me-parallax="15"><picture><source media="(max-width:700px)" srcset="/menus-assets/assets/plain-v3/table-small.webp"><img src="/menus-assets/assets/plain-v3/table.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Little Italy menu on a phone, printed A4 menu, QR table stand and beer mat in a restaurant."></picture><a class="me-table-qr" href="https://littleitaly.madereal.uk/" target="_blank" rel="noopener noreferrer" aria-label="Scan or open the Little Italy menu"><img src="${qr}" alt="QR code opening the Little Italy menu" width="100" height="100"></a><span class="me-mat-qr" aria-hidden="true"><img src="${qr}" alt="" width="100" height="100"></span></div><figcaption>Little Italy product mockup. QR artwork included; physical products and printing are separate.</figcaption></figure></div>
  </section>
+
+ ${menuSupport}
 
  <section id="pricing" class="me-price-section me-stage me-curve" data-me-stage><div class="me-wrap">${renderMenuOffer('menu-offer-large')}<div class="me-price-copy"><h2>We set it up.<br>You’re in control.</h2><p>Your branded menu website, staff access,<br>QR artwork and A4/PDF tools. Setup included.</p><p>${menuTrialTerms}</p><a class="me-pill me-pill-dark" href="#send-menu">Start my free month ${arrow}</a></div></div></section>
 

@@ -7,8 +7,8 @@ import {menuOfferSchema} from './menu-offer.mjs';
 
 // Native, server-rendered menu showcase: no embed, proxy or client-rendered SEO body.
 const body=menuEditorial;
-const css=['menu-editorial.css'];
-const js=['menu-plain.js','menu-editorial.js','acquisition.js'];
+const css=['menu-editorial.css','menu-hands-on.css','menu-support.css'];
+const js=['menu-plain.js','menu-editorial.js','menu-hands-on.js','acquisition.js'];
 const version=name=>createHash('sha256').update(fs.readFileSync(new URL('../public/menus-assets/'+name,import.meta.url))).digest('hex').slice(0,10);
 export function menusPage(){
  const extraHead='<link rel="stylesheet" href="/menu-offer.css">'+css.map(name=>`<link rel="stylesheet" href="/menus-assets/${name}?v=${version(name)}">`).join('')+js.map(name=>`<script defer src="/menus-assets/${name}?v=${version(name)}"></script>`).join('');
