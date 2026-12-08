@@ -1,0 +1,10 @@
+.footer-phone-copy{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;min-height:38px}
+.site-footer .footer-phone-copy>a{display:inline-flex;align-items:center;min-height:38px;font-size:12px;line-height:1.5;color:#b5bfaf;white-space:nowrap;user-select:text;-webkit-user-select:text}
+.site-footer .footer-phone-copy>a:hover{color:var(--lime)}
+.phone-copy-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:36px;padding:8px;border:1px solid #384234;border-radius:6px;background:transparent;color:#b5bfaf;cursor:pointer;line-height:1}
+.phone-copy-button[hidden]{display:none!important}
+.site-footer .phone-copy-button svg{width:16px;height:16px}
+.phone-copy-button:hover,.phone-copy-button.is-copied{color:var(--lime);border-color:currentColor;background:#172012}
+.phone-copy-button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.phone-copy-status{position:absolute;right:0;bottom:calc(100% + 6px);z-index:2;max-width:min(210px,calc(100vw - 40px));font:500 12px/1.5 var(--body);color:#fff;background:#20291e;border:1px solid #44503c;border-radius:5px;padding:5px 9px;pointer-events:none}
+.phone-copy-status:empty{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;background:none}
