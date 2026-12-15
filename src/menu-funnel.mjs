@@ -1,7 +1,7 @@
-import {arrow} from './components.mjs';
+import {site,arrow} from './components.mjs';
 
 export const menuFunnelAssets='<link rel="stylesheet" href="/menus-assets/menu-funnel.css"><script src="/menus-assets/menu-funnel.js" defer></script>';
-export const menuWhatsApp='https://wa.me/447396710347?text=Hi%20Dom%2C%20I%27d%20like%20to%20ask%20about%20a%20MadeReal%20menu%20for%20my%20business.';
+export const menuWhatsApp=`${site.whatsappDraftLink}?text=Hi%20Dom%2C%20I%27d%20like%20to%20ask%20about%20a%20MadeReal%20menu%20for%20my%20business.`;
 
 // Render this inside the page's #send-menu section. It is static HTML so Netlify
 // registers both the file field and the enquiry fields when the site is deployed.
