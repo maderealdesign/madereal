@@ -1,0 +1,38 @@
+{
+  "account": "acct_1IOKYPAnrnoJnzxJ",
+  "site": "406c26ef-c9cf-473c-a530-74b346695cd4",
+  "store": "madereal-seo-signals-v1",
+  "endpoint": "https://madereal.uk/.netlify/functions/stripe-seo",
+  "plans": [
+    {
+      "amount": 19,
+      "link": "plink_1UmjuPAnrnoJnzxJjB4RvmkT",
+      "price": "price_1UmjuCAnrnoJnzxJbru0Ij53"
+    },
+    {
+      "amount": 35,
+      "link": "plink_1UnExYAnrnoJnzxJd0lLJluL",
+      "price": "price_1UnExNAnrnoJnzxJWqMBkAiE"
+    },
+    {
+      "amount": 90,
+      "link": "plink_1UnExZAnrnoJnzxJNtCcmoSX",
+      "price": "price_1UnExOAnrnoJnzxJBRwxsEhR"
+    }
+  ],
+  "events": [
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded",
+    "checkout.session.async_payment_failed",
+    "customer.subscription.created",
+    "customer.subscription.updated",
+    "customer.subscription.deleted",
+    "customer.subscription.paused",
+    "customer.subscription.resumed",
+    "invoice.paid",
+    "invoice.payment_failed",
+    "charge.refunded",
+    "charge.dispute.created",
+    "radar.early_fraud_warning.created"
+  ]
+}
