@@ -1,0 +1,74 @@
+<dialog id="preview-request" aria-label="Request a free homepage preview">
+  <div class="request-top">
+    <img src="/assets/home/favicon.svg" alt="MadeReal" width="32" height="32">
+    <strong>Free homepage preview</strong>
+    <button type="button" aria-label="Close" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <form id="request" name="Quick Preview Lead" method="POST" action="/preview-received/" data-netlify="true" data-lead-form netlify-honeypot="website-url">
+    <input type="hidden" name="form-name" value="Quick Preview Lead">
+    <input type="hidden" name="subject" value="NEW WEBSITE ENQUIRY — Free homepage preview | madereal.uk">
+    <input type="hidden" name="Source_Page">
+    <input type="hidden" name="Landing_Page">
+    <input type="hidden" name="Referrer">
+    <input type="hidden" name="UTM_Source">
+    <input type="hidden" name="UTM_Medium">
+    <input type="hidden" name="UTM_Campaign">
+    <label hidden>Leave this field empty <input name="website-url" tabindex="-1" autocomplete="off"></label>
+    <div class="request-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="request-meta">
+      <button type="button" data-back hidden>← Back</button>
+      <span id="request-step">Step 1 of 3</span>
+    </div>
+    <section data-step>
+      <h2 tabindex="-1" aria-describedby="request-step">What kind of business do you run?</h2>
+      <input type="hidden" name="Business_type">
+      <div class="request-choices">
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4-4 4 4-4 4M16 8 4 20l-2-2L14 6m-4 2L7 5l-3 3-2-2 3-3c3-2 6 0 8 2l3 3m-3 5 7 7 2-2-7-7"/></svg>Building & trades</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg>Home services</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3q-5 3-5 11h5"/></svg>Food & drink</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3q0 8 7 9-7 1-7 9 0-8-7-9Q9 11 9 3ZM18 2v6m-3-3h6M19 16v5m-2.5-2.5h5"/></svg>Hair & beauty</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v11h16V10M2 8l2-5h16l2 5q0 5-5 2-2 3-5 0-3 3-5 0-5 3-5-2ZM9 21v-6h6v6"/></svg>Shop & retail</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20v13H2zM8 7V4h8v3M2 11q10 5 20 0M12 12v3"/></svg>Something else</button>
+      </div>
+      <p class="request-hint">Choose the closest match. It’s free, with no obligation.</p>
+    </section>
+    <section data-step hidden>
+      <h2 tabindex="-1" aria-describedby="request-step">What would you like more of?</h2>
+      <input type="hidden" name="Main_goal">
+      <div class="request-choices">
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>Phone calls</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H10l-5 4v-4H3ZM7 9h10M7 12h6"/></svg>Quote requests</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Bookings</button>
+        <button type="button" data-choice><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Visits in person</button>
+      </div>
+      <button class="request-skip" type="button" data-choice>Not sure yet</button>
+    </section>
+    <section data-step hidden>
+      <h2 tabindex="-1" aria-describedby="request-step">Where shall I send your preview?</h2>
+      <label for="business">Business name</label>
+      <input id="business" name="Business_Name" placeholder="e.g. Colne Carpets" required pattern=".*\S.*" maxlength="100" autocomplete="organization">
+      <label for="preview-email">Email address</label>
+      <input id="preview-email" name="Contact_Detail" type="email" placeholder="you@yourbusiness.co.uk" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <details class="request-more">
+        <summary>Want to add more? <span>Optional</span></summary>
+        <label for="preview-town">Town or areas you cover</label>
+        <input id="preview-town" name="Location" autocomplete="address-level2" maxlength="150">
+        <label for="preview-url">Website or social page</label>
+        <input id="preview-url" name="Website_or_social_page" placeholder="A link or @username" maxlength="400" autocapitalize="none" spellcheck="false">
+        <label for="preview-phone">Phone number</label>
+        <input id="preview-phone" name="Phone_Number" type="tel" autocomplete="tel" maxlength="30">
+        <label for="preview-notes">Anything else I should know?</label>
+        <textarea id="preview-notes" name="Business_Details" rows="3" maxlength="1600" placeholder="Your main services, colours or ideas…"></textarea>
+      </details>
+      <p class="request-error" role="alert" hidden>I couldn’t confirm your request. Please try again or <a href="https://wa.me/message/6KIH4X5JNMV7F1" target="_blank" rel="noopener">message Dom on WhatsApp</a>.</p>
+      <button class="button green" type="submit">Get your preview</button>
+      <p class="request-hint">I’ll use these details to create your free homepage preview and email it to you. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+    </section>
+  </form>
+  <div class="request-received" hidden>
+    <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+    <h2 tabindex="-1">Request received.</h2>
+    <p>I’ll put together your free homepage preview and send it to <strong></strong>.</p>
+    <button class="button green" type="button" data-close>Done</button>
+  </div>
+</dialog>

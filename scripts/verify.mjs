@@ -29,8 +29,13 @@ if(!preview&&!robots.includes('Sitemap: https://madereal.uk/sitemap.xml'))errors
 if(production){
  if(preview)errors.push('Production release blocked: robots disallows crawling');
  if(/\/\*\s*\n\s+X-Robots-Tag:\s*noindex/i.test(headers))errors.push('Production release blocked: global noindex header');
- const lead=fs.readFileSync(path.join(root,'free-preview/index.html'),'utf8');
  const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ if(!home.includes('href="/local-seo/"')||!home.includes('<h1>£197 Websites</h1>'))errors.push('Missing £197 homepage or local SEO plans link');
+ if(!sitemapRoutes.has('/local-seo/'))errors.push('Missing local SEO plans from sitemap');
+ const seo=fs.readFileSync(path.join(root,'local-seo/index.html'),'utf8');
+ const links=[...seo.matchAll(/href="(https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+)">Subscribe for £(\d+)\/month/g)];
+ if(links.map(m=>m[2]).join(',')!=='19,35,90'||new Set(links.map(m=>m[1])).size!==3)errors.push('Expected three distinct monthly Stripe links for £19, £35 and £90');
+ const lead=fs.readFileSync(path.join(root,'free-preview/index.html'),'utf8');
  if(!home.includes('id="start-preview"')||!/<form[^>]*name="Quick Preview Lead"[^>]*data-lead-form/.test(home))errors.push('Homepage preview form is missing');
  for(const name of ['Business_Name','Contact_Detail','Phone_Number'])if(!home.includes(`name="${name}"`)||!lead.includes(`name="${name}"`))errors.push('Lead forms disagree on field '+name);
  if(!/<form[^>]*name="Quick Preview Lead"[^>]*method="POST"[^>]*data-netlify="true"[^>]*data-lead-form/.test(lead)||!lead.includes('name="form-name" value="Quick Preview Lead"')||!lead.includes('name="Contact_Detail"'))errors.push('Production lead form is missing or not registered');
