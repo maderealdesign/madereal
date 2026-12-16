@@ -6,7 +6,7 @@ const partial = name => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const head = `
   <link rel="icon" href="/assets/home/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin-400-700.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/home/style.css">
+  <link rel="stylesheet" href="/assets/home/style.css?v=projects-6">
   <script defer src="/assets/home/navigation.js"></script>`;
 const header = `<header>
   <a class="mark" href="#top" aria-label="MadeReal home"><img width="44" height="44" alt="" src="/assets/home/favicon.svg">madereal</a>
@@ -65,7 +65,7 @@ export function homePage() {
     customHead: `<link rel="preload" href="/assets/home/colne.webp" as="image" fetchpriority="high">` + head + `
       <link rel="stylesheet" href="/assets/home/request.css">
       <script defer src="/assets/home/request.js"></script>
-      <script defer src="/assets/home/motion.js"></script>
+      <script defer src="/assets/home/motion.js?v=projects-6"></script>
       <script defer src="/assets/home/hotel.js"></script>`,
     schema: [{...service('Local business website'), offers: {
       '@type': 'Offer', price: site.oneOffPrice, priceCurrency: site.currency, url: site.url+'/'

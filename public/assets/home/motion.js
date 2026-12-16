@@ -153,7 +153,7 @@ for(const item of phones){
 const lights=all('.window');
 // Read each projected light centre once, independent of the viewport scale.
 const floorCentres=lights.map(el=>el.querySelector('circle').cy.baseVal.value / el.ownerSVGElement.viewBox.baseVal.height);
-const lift=all('.art .device,.art .action,.art .float,.art .town-label,.small-map,.mini-map span,.last figure .ico,.report div');
+const lift=all('.art .device,.art .action,.art .float,.art .town-label,.small-map,.mini-map span,.report div');
 const founder=one('.founder');
 const small=matchMedia('(max-width:1439px),(max-height:510px)');
 let layout={},pinned=false,stale=true,scheduled=false,last=scrollY;
@@ -163,6 +163,82 @@ function documentTop(el){
   for(;el;el=el.offsetParent)top+=el.offsetTop;
   return top;
 }
+
+// Give the projects depth, using native page scroll for forward and reverse travel.
+const reel=one('.reel');
+const projects=all('.project');
+const controls=all('.reel-buttons button');
+const counter=one('.reel-count');
+const projectStatus=one('.reel-status');
+const lastProject=projects.length-1;
+const twoDigits=n=>String(n).padStart(2,'0');
+counter.querySelector('span').textContent=twoDigits(projects.length);
+
+let spatial=false,active=-1,previousPosition=-1;
+function measureReel(){
+  const enabled=!reduced.matches && innerHeight>=560 && lastProject>0 && CSS.supports('height:100svh');
+  if(spatial!==enabled){
+    spatial=enabled;
+    endCard.style.setProperty('--steps',lastProject);
+    endCard.classList.toggle('is-spatial',enabled);
+    for(const project of projects){
+      project.inert=false;
+      project.removeAttribute('style');
+      project.lastElementChild.removeAttribute('style');
+    }
+    active=-1;
+  }
+  previousPosition=-1;
+  return {top:documentTop(endCard),distance:endCard.offsetHeight-reel.offsetHeight};
+}
+function showProjects(y){
+  if(!spatial)return;
+  const {top,distance}=layout.reel;
+  const position=range(y,top,top+distance)*lastProject;
+  if(previousPosition===position)return;
+  previousPosition=position;
+  // A short pause at each centre keeps the link steady while reading.
+  const index=Math.floor(position);
+  const phase=range(position-index,.14,.86);
+  const cursor=index+phase*(.55+.45*phase*(3-2*phase));
+  const closest=Math.round(cursor);
+  const narrow=mobile.matches;
+  const radius=narrow ? .79 : 1.09;
+  for(const [i,project] of projects.entries()){
+    const d=i-cursor;
+    const visible=d>-1 && d<2.85;
+    project.style.visibility=visible?'visible':'hidden';
+    if(!visible)continue;
+    const x=d<0?d*radius:radius*Math.sin(Math.min(d,2.6)*1.145)/.91;
+    const down=d<0?-.24*d:-(narrow ? .225 : .235)*Math.sin(d*1.06);
+    const z=d<0?-d*.59:-d*.69;
+    const turn=d<0?d*36:Math.min(31,26*d);
+    const tilt=d<0?d*12:8*Math.sin(d*1.28);
+    project.style.transform='translate3d('+(x*100-50)+'%,calc(-50% + '+(down*100)+'svh),'+(z*100)+'svh) rotateY('+(-turn)+'deg) rotateZ('+tilt+'deg)';
+    project.style.opacity=(1-ease(d,1.35,2.85))*ease(d,-1,-.76);
+    project.lastElementChild.style.opacity=1-ease(Math.abs(d),.035,.30);
+  }
+  counter.style.setProperty('--done',(cursor+1)/projects.length);
+  if(active===closest)return;
+  active=closest;
+  projects.forEach((project,i)=>{project.inert=i!==active});
+  counter.querySelector('b').textContent=twoDigits(active+1);
+  controls[0].setAttribute('aria-disabled',String(active===0));
+  controls[1].setAttribute('aria-disabled',String(active===lastProject));
+  projectStatus.textContent=(active+1)+' of '+projects.length+': '+projects[active].querySelector('h3').textContent;
+}
+function jumpProject(i){
+  if(!spatial||i<0||i>lastProject)return;
+  scrollTo({top:layout.reel.top+i*layout.reel.distance/lastProject,behavior:'smooth'});
+}
+controls.forEach((button,i)=>button.addEventListener('click',()=>jumpProject(active+(i?1:-1))));
+reel.addEventListener('keydown',event=>{
+  if(!spatial || event.altKey || event.metaKey || event.ctrlKey || !['ArrowRight','ArrowLeft'].includes(event.key))return;
+  event.preventDefault();
+  const direction=event.key==='ArrowRight'?1:-1;
+  controls[direction===1?1:0].focus({preventScroll:true});
+  jumpProject(active+direction);
+});
 
 // Cache untransformed positions. Resizing never depends on a previous frame.
 function measure(){
@@ -177,7 +253,7 @@ function measure(){
   hero.style.setProperty('--phone-top',start+'px');
   hero.style.setProperty('--phone-width',openingWidth+'px');
   layout={
-    h,width,view:innerHeight,work:documentTop(section),end:documentTop(stage),
+    reel:measureReel(),h,width,view:innerHeight,work:documentTop(section),end:documentTop(stage),
     start,leadScale:openingWidth/handset.offsetWidth,
     street:documentTop(tower),tower:tower.offsetHeight,
     night:documentTop(night),trust:documentTop(endCard)+endCard.offsetHeight,
@@ -288,7 +364,7 @@ for(const title of titles){
   }));
   title.setAttribute('aria-label',rows.join(' '));
 }
-const entrances=all('.first,.last,.deal h2,.night-copy h2,.night-copy p,.note,.benefits h2,.benefits h3,.benefits article p,.art .photo,.panels article,.clients,.rating,.trust h2,.proof,.prints img,.founder .label,.founder h2,.letter .button');
+const entrances=all('.first,.last,.deal h2,.night-copy h2,.night-copy p,.note,.benefits h2,.benefits h3,.benefits article p,.art .photo,.panels article,.clients,.rating,.trust h2,.prints img,.founder .label,.founder h2,.letter .button');
 const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     if(isIntersecting)target.classList.add('shown');
@@ -315,6 +391,7 @@ function render(){
     intro(y,h);
     highStreet(y,view);
     details(y,view);
+    showProjects(y);
   }
   if(pinned||changed)showcase(y,h);
 }
