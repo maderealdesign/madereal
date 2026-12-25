@@ -1,96 +1,126 @@
-// Stable layers. Scroll moves the objects on independent spring-damped planes.
-// All content is present before enhancement and never fades away.
+// Scroll is the playhead. Each native sticky scene has its own visual story.
+// No timers, forced scrolling, wheel or touch interception, or autoplay.
 (() => {
-  const scenes = [...document.querySelectorAll('.motion-feature')];
-  if (!scenes.length || !('IntersectionObserver' in window)) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia('(max-width: 850px)');
-  const states = new Map(scenes.map(el => [el, {el, position: 0, velocity: 0, near: false}]));
-  let raf = 0, last = 0;
-  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-  const play = scene => {
-    if (reduced.matches) return;
-    scene.classList.remove('is-playing');
-    // Restart the decorative bounce, without hiding or replacing the objects.
-    void scene.offsetWidth;
-    scene.classList.add('is-playing');
-  };
-  function frame(now) {
-    raf = 0;
-    if (reduced.matches || document.hidden) { last = 0; return; }
-    const dt = last ? clamp((now - last) / 16.667, .5, 2) : 1;
-    last = now;
-    const viewport = window.innerHeight || document.documentElement.clientHeight;
-    const mobile = compact.matches;
-    // Read all geometry first, then write transforms. No forced layout per object.
-    const updates = [];
-    let unsettled = false;
-    for (const st of states.values()) {
-      if (!st.near) continue;
-      const rect = st.el.getBoundingClientRect();
-      const target = clamp((viewport * .5 - (rect.top + rect.height / 2)) / (viewport * .63), -1, 1);
-      // A physically damped spring leaves a small overshoot when the scroll stops.
-      st.velocity = (st.velocity + (target - st.position) * .073 * dt) * Math.pow(.77, dt);
-      st.position = clamp(st.position + st.velocity * dt, -1.22, 1.22);
-      if (Math.abs(target - st.position) > .0015 || Math.abs(st.velocity) > .0015) unsettled = true;
-      else { st.position = target; st.velocity = 0; }
-      updates.push(st);
-    }
-    for (const st of updates) {
-      const p = st.position, v = clamp(st.velocity * 18, -1, 1);
-      const style = st.el.style;
-      // Separate depths create real relative movement, while the copy stays anchored.
-      style.setProperty('--mf-far', (p * (mobile ? 38 : 83)).toFixed(2) + 'px');
-      style.setProperty('--mf-mid', (p * (mobile ? 12 : 32)).toFixed(2) + 'px');
-      style.setProperty('--mf-near', (-p * (mobile ? 14 : 40)).toFixed(2) + 'px');
-      style.setProperty('--mf-sway', ((p * (mobile ? 5 : 15)) + v * (mobile ? 3 : 8)).toFixed(2) + 'px');
-      style.setProperty('--mf-tilt', ((p * (mobile ? 2.2 : 4.1)) + v * (mobile ? .7 : 1.5)).toFixed(2) + 'deg');
-      style.setProperty('--mf-shadow', (p * 5 + 24).toFixed(2) + 'px');
-    }
-    if (unsettled) request();
-    else last = 0;
+  const page = document.querySelector('.ai-page');
+  const tracks = [...document.querySelectorAll('.story-track')];
+  const mode = document.querySelector('.story-mode');
+  if (!page || !tracks.length || !mode || !CSS.supports('position','sticky')) return;
+  const mobile = matchMedia('(max-width:850px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  let optedOut = false, raf = 0, resizeRaf = 0;
+  const clamp = n => Math.max(0, Math.min(1,n));
+  const phase = (p, a, b) => clamp((p-a)/(b-a));
+  const ease = n => n*n*(3-2*n);
+  const range = (p,a,b) => ease(phase(p,a,b));
+  const px = n => n.toFixed(2)+'px';
+  const pct = n => n.toFixed(2)+'%';
+  function list(scene,selector,start,end,step=0,options={}) {
+    return [...scene.querySelectorAll(selector)].map((el,i)=>({el,start:start+step*i,end:end+step*i,...options}));
   }
-  function request() {
-    if (!raf && !reduced.matches && !document.hidden) raf = requestAnimationFrame(frame);
-  }
-  const proximity = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      const st = states.get(target); st.near = isIntersecting;
-      if (!isIntersecting) { st.velocity = 0; target.classList.remove('is-playing'); }
+  function storyParts(scene,index) {
+    switch(index) {
+      case 0: return [...list(scene,'.gmail-row',.43,.54,.06,{y:13}),...list(scene,'.gmail-draft',.65,.82,0,{y:25,wipe:true})];
+      case 1: return list(scene,'.laptop-change',.62,.82,0,{x:45});
+      case 2: return [...list(scene,'.paper-line',.49,.63,.08,{y:9}),...list(scene,'.paper-total',.71,.85,0,{scale:.87})];
+      case 3: return [...list(scene,'.mf-stars i',.43,.50,.033,{scale:.25}),...list(scene,'.google-reply',.64,.82,0,{wipe:true,y:10})];
+      case 4: return [...list(scene,'.followup-status',.45,.61,0,{scale:.94}),...list(scene,'.followup-thread',.62,.82,0,{x:38})];
+      case 5: return [...list(scene,'.trade-ad-top',.46,.58,0,{y:12}),...list(scene,'.trade-ad-photo',.54,.72,0,{wipe:true}),...list(scene,'.trade-ad-foot',.68,.78,0,{y:12}),...list(scene,'.mf-post-caption',.74,.86,0,{y:10})];
+      case 6: return [...list(scene,'.cal-event',.47,.58,.047,{scale:.75,y:5}),...list(scene,'.cal-reminder',.73,.86,0,{y:15})];
+      case 7: return [...list(scene,'.mf-wave',.43,.66,0,{wave:true}),...list(scene,'.call-whatsapp',.63,.85,0,{y:22,wipe:true})];
+      default: return [];
     }
-    request();
-  }, {rootMargin: '30% 0px'});
-  const arrival = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (isIntersecting && !target.dataset.played && !reduced.matches) {
-        target.dataset.played = 'yes';
-        play(target);
+  }
+  const states = tracks.map((track,index)=>{
+    const scene=track.querySelector('.motion-feature'), art=scene.querySelector('.mf-art');
+    const prompt=scene.querySelector('.mf-request'), artifact=scene.querySelector('.mf-enter');
+    const guide=scene.querySelector('.story-guide'), guideLabel=guide.querySelector('.story-guide-label');
+    const requestNode=[...prompt.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+    const text=requestNode?.textContent.trim()||'';
+    const type=document.createElement('span'); type.className='mf-type';
+    const source=document.createElement('span'); source.className='mf-type-source';source.textContent=text;
+    const visual=document.createElement('span');visual.className='mf-type-visual';visual.setAttribute('aria-hidden','true');
+    type.append(source,visual);requestNode?.replaceWith(type);
+    const parts=storyParts(scene,index);
+    for(const part of parts) {
+      part.el.classList.add('story-part');
+      if(part.wipe)part.el.classList.add('story-wipe');
+      if(part.wave)part.el.classList.add('story-wave');
+    }
+    return {track,scene,art,prompt,artifact,visual,guide,guideLabel,chars:[...text],parts,index,pinned:false,travel:0,lift:0,last:-1,lastCount:-1,lastLabel:''};
+  });
+  function update(state,p) {
+    if(Math.abs(p-state.last)<.0002) return;
+    state.last=p;
+    const style=state.scene.style;
+    const typing=phase(p,.015,.23);
+    const move=range(p,.23,.37);
+    const show=range(p,.36,.59);
+    const ready=range(p,.84,.96);
+    const count=Math.min(state.chars.length,Math.max(1,Math.floor(state.chars.length*typing)));
+    if(count!==state.lastCount){state.visual.textContent=state.chars.slice(0,count).join('');state.lastCount=count;}
+    state.visual.classList.toggle('typing',p<.24);
+    style.setProperty('--story-p',p.toFixed(4));
+    style.setProperty('--prompt-y',px(state.lift*(1-move)));
+    style.setProperty('--sent',range(p,.22,.27).toFixed(3));
+    style.setProperty('--art',phase(p,.35,.47).toFixed(3));
+    style.setProperty('--art-y',px((1-show)*48));
+    style.setProperty('--art-cut',pct((1-show)*100));
+    style.setProperty('--paper-y',px((1-show)*35));
+    style.setProperty('--lid',((1-show)*-68).toFixed(2)+'deg');
+    style.setProperty('--side',px((1-show)*(state.index===3?-58:54)));
+    style.setProperty('--card-scale',(.88+show*.12).toFixed(3));
+    style.setProperty('--ready',ready.toFixed(3));
+    style.setProperty('--ready-y',px((1-ready)*14));
+    for(const part of state.parts){
+      const v=range(p,part.start,part.end), partStyle=part.el.style;
+      partStyle.setProperty('--part',v.toFixed(3));
+      partStyle.setProperty('--part-x',px((1-v)*(part.x||0)));
+      partStyle.setProperty('--part-y',px((1-v)*(part.y||0)));
+      partStyle.setProperty('--part-scale',(1-(1-v)*(1-(part.scale||1))).toFixed(3));
+      partStyle.setProperty('--part-cut',pct((1-v)*100));
+    }
+    const label=p>=.98?'SCROLL FOR NEXT EXAMPLE':p<.35?'SCROLL TO SEND MESSAGE':'KEEP SCROLLING';
+    if(label!==state.lastLabel){state.guideLabel.textContent=label;state.lastLabel=label;}
+  }
+  function paint() {
+    raf=0;
+    // Read all scroll track geometry before writing styles; native scrolling stays responsive.
+    const positions=states.filter(s=>s.pinned).map(s=>[s,clamp(-s.track.getBoundingClientRect().top/s.travel)]);
+    for(const [state,p] of positions) update(state,p);
+  }
+  function request(){if(!raf)raf=requestAnimationFrame(paint);}
+  function configure() {
+    resizeRaf=0;
+    const active=mobile.matches&&!reduced.matches&&!optedOut;
+    mode.hidden=!mobile.matches||reduced.matches;
+    mode.textContent=optedOut?'Play the scroll stories':'Show all examples without animation';
+    page.classList.toggle('story-on',active);
+    // Measure laid-out scene, not transforms. A short/large-text viewport can always scroll normally.
+    const viewport=window.innerHeight||document.documentElement.clientHeight;
+    for(const state of states){
+      const h=state.scene.offsetHeight;
+      const canPin=active&&h<=viewport+3&&viewport>=580;
+      if(canPin){
+        state.travel=Math.max(560,Math.round(h*.93));
+        state.lift=Math.max(55,Math.min(210,state.art.offsetHeight/2-state.prompt.offsetHeight/2-10));
+        state.track.style.setProperty('--story-track-height',(h+state.travel)+'px');
+        state.pinned=true;state.track.classList.add('story-pinned');state.guide.hidden=false;
+        state.last=-1;
+      } else {
+        state.pinned=false;state.track.classList.remove('story-pinned');
+        state.track.style.removeProperty('--story-track-height');
+        state.guide.hidden=true;
       }
     }
-  }, {threshold: .42});
-  for (const scene of scenes) {
-    const replay = scene.querySelector('.mf-replay');
-    replay.addEventListener('click', () => play(scene));
+    paint();
   }
-  function reset() {
-    const off = reduced.matches;
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0; last = 0;
-    for (const st of states.values()) {
-      st.position = 0; st.velocity = 0; st.near = false;
-      const scene = st.el;
-      scene.classList.remove('is-playing');
-      scene.classList.toggle('motion-enabled', !off);
-      scene.querySelector('.mf-replay').hidden = off;
-      for (const prop of ['--mf-far','--mf-mid','--mf-near','--mf-sway','--mf-tilt','--mf-shadow']) scene.style.removeProperty(prop);
-      proximity.unobserve(scene); arrival.unobserve(scene);
-      if (!off) { proximity.observe(scene); arrival.observe(scene); }
-    }
-    request();
-  }
-  reset();
-  reduced.addEventListener('change', reset);
-  window.addEventListener('scroll', request, {passive: true});
-  window.addEventListener('resize', request, {passive: true});
-  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) {cancelAnimationFrame(raf);raf=0;last=0} else request(); });
+  function scheduleResize(){if(!resizeRaf)resizeRaf=requestAnimationFrame(configure);}
+  mode.addEventListener('click',()=>{optedOut=!optedOut;configure();});
+  mobile.addEventListener('change',scheduleResize);
+  reduced.addEventListener('change',scheduleResize);
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',scheduleResize,{passive:true});
+  if('ResizeObserver' in window){const ro=new ResizeObserver(scheduleResize);for(const state of states)ro.observe(state.scene);}
+  if(document.fonts?.ready)document.fonts.ready.then(scheduleResize);
+  configure();
 })();

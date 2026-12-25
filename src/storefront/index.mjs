@@ -106,7 +106,7 @@ export function aiPage() {
     title: 'Made Real AI | WhatsApp business assistant, coming soon',
     description: 'A new WhatsApp-based AI assistant for UK small businesses. Explore planned email, Google review, website, invoice and social media tools, and register interest with Dom.',
     breadcrumbs: [{name:'Made Real AI',url:path}],
-    customHead: head + '<link rel="stylesheet" href="/assets/home/ai.css?v=1"><link rel="stylesheet" href="/assets/home/ai-motion.css?v=2"><script defer src="/assets/home/ai-motion.js?v=2"></script>',
+    customHead: head + '<link rel="stylesheet" href="/assets/home/ai.css?v=1"><link rel="stylesheet" href="/assets/home/ai-motion.css?v=3"><script defer src="/assets/home/ai-motion.js?v=3"></script>',
     body: homeLinks(header).replace('href="/#preview">Free preview', `href="${site.whatsappLink}">WhatsApp Dom`)
       + partial('ai.html')
       + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top','href="#top">Back to top')
