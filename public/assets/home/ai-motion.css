@@ -1,0 +1,518 @@
+/* Made Real AI: one screen, one job. All examples are self-contained illustrations. */
+.ai-page .motion-work{padding:clamp(56px,8vw,108px) 0 0}
+.ai-page .motion-work .section-head{padding-bottom:30px;margin-bottom:0}
+.ai-page .motion-work .section-head p{margin:10px 0 0;font-size:18px}
+.ai-page .motion-grid{display:grid;grid-template-columns:1fr;gap:0}
+.ai-page .motion-feature{--panel:#e8f2db;--accent:#a2d45b;--text:#151914;position:relative;isolation:isolate;background:var(--panel);color:var(--text);min-height:clamp(570px,87svh,850px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,78px);padding:clamp(55px,7vw,125px) max(4.5vw,calc((100vw - 1440px)/2));overflow:hidden}
+.ai-page .mf-site{--panel:#dedbfd;--accent:#a199ff}
+.ai-page .mf-invoice{--panel:#e4efcd;--accent:#ade34c}
+.ai-page .mf-review{--panel:#fff0d9;--accent:#f9c658}
+.ai-page .mf-quotes{--panel:#e1eaff;--accent:#9db7ff}
+.ai-page .mf-social{--panel:#eee9e4;--accent:#ded1c3}
+.ai-page .mf-routine{--panel:#e7efed;--accent:#88b8ae}
+.ai-page .mf-calls{--panel:#e5e1f9;--accent:#ada0de}
+.ai-page .mf-copy{position:relative;z-index:2;min-width:0}
+.ai-page .mf-kicker{font-size:11px;font-weight:750;letter-spacing:.12em;display:inline-flex;gap:8px;align-items:center}
+.ai-page .mf-kicker i{width:9px;height:9px;border-radius:50%;background:#101110}
+.ai-page .mf-copy h3{font-weight:700;line-height:.94;letter-spacing:-.072em;text-transform:none;font-size:clamp(60px,7vw,112px);margin:23px 0 20px}
+.ai-page .mf-copy p{max-width:360px;font-size:clamp(17px,1.65vw,24px);line-height:1.25;letter-spacing:-.035em;margin:0;color:#444941}
+.ai-page .mf-art{min-width:0;position:relative;isolation:isolate;height:clamp(390px,42vw,570px);display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;padding:22px 0 18px}
+.ai-page .mf-art::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse,var(--accent) 0%,transparent 68%);opacity:.42;filter:blur(15px)}
+.ai-page .mf-orbit{position:absolute;z-index:-1;inset:12% 3%;border:1px solid #1417141c;border-radius:48%;transform:rotate(-17deg)}
+.ai-page .mf-orbit::after{content:"";position:absolute;inset:-13% -10%;border:1px solid #14171412;border-radius:50%;transform:rotate(24deg)}
+.ai-page .mf-request{align-self:center;display:flex;align-items:center;gap:10px;max-width:95%;padding:11px 16px 11px 10px;border-radius:14px 14px 4px 14px;background:#d9fdd3;border:1px solid #b7d6b0;box-shadow:0 12px 25px #17261b10;font-size:clamp(14px,1.55vw,19px);font-weight:600;line-height:1.24;z-index:3;white-space:normal}
+.ai-page .mf-wa{flex:none;width:27px;height:27px;border-radius:50%;background:#16785c;color:white;display:grid;place-items:center;font-size:19px;font-weight:700}
+.ai-page .mf-check{margin-left:auto;color:#228cc7;font-size:12px;white-space:nowrap}
+.ai-page .mf-sheet{border:1px solid #e0e1dc;border-radius:19px;background:#fff;color:#1c211b;box-shadow:0 22px 54px #1c251a20,0 3px 8px #1621190a;text-align:left}
+.ai-page .mf-sheet b,.ai-page .mf-sheet strong{font-weight:700}
+.ai-page .mf-sheet small{display:block;color:#6d736d;letter-spacing:0;font-size:12px;font-weight:500}
+.ai-page .mf-symbol{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;flex:none;font-size:25px;font-weight:750;line-height:1}
+.ai-page .mf-symbol.blue{background:#e5efff;color:#3863df}
+.ai-page .mf-symbol.purple{background:#e9e3ff;color:#7556d2}
+.ai-page .mf-symbol.google{background:white;border:1px solid #e0e2e0;color:#4285f4;font-size:29px}
+.ai-page .mf-symbol.small-mr{background:#d3f669;color:#17211a;width:26px;height:26px;border-radius:7px;font-size:13px;letter-spacing:-.09em}
+.ai-page .mf-result{z-index:3;display:flex;align-items:center;gap:9px;max-width:96%;padding:11px 17px;background:#1d251e;color:white;font-weight:600;font-size:clamp(13px,1.4vw,17px);border-radius:50px;box-shadow:0 10px 35px #16261c22;white-space:normal;line-height:1.25}
+.ai-page .mf-result>span{width:23px;height:23px;display:grid;place-items:center;flex:none;border-radius:50%;background:#d3f669;color:#1d251e;font-weight:900}
+.ai-page .mf-bottom{position:absolute;left:max(4.5vw,calc((100vw - 1440px)/2));right:max(4.5vw,calc((100vw - 1440px)/2));bottom:20px;display:flex;align-items:center;justify-content:space-between;color:#454b44;font-size:10px;letter-spacing:.09em;font-weight:700}
+.ai-page .mf-replay{min-height:44px;min-width:44px;display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#151914;background:transparent;border:1px solid #262d2730;border-radius:25px;padding:6px 13px;font-size:19px;letter-spacing:0;cursor:pointer;font-weight:600}
+.ai-page .mf-replay span{font-size:12px}
+.ai-page .mf-replay:hover,.ai-page .mf-replay:focus-visible{background:#ffffff8f}
+.ai-page .mf-replay[hidden]{display:none}
+.ai-page .motion-disclaimer{font-size:12px;color:#656965;text-align:center;padding:16px 18px;margin:0}
+/* EMAIL: a stacked inbox, each unread mark becomes a tick. */
+.ai-page .mail-stack{width:min(90%,420px);position:relative;z-index:1}
+.ai-page .mail-back{position:absolute;inset:4px 14px -11px;background:#e7f0dc;border:1px solid #bacaad;border-radius:18px;transform:rotate(-5deg);z-index:-1}
+.ai-page .mail-back.second{inset:1px 12px -6px;transform:rotate(5deg);background:#f3f8ed}
+.ai-page .mail-sheet{padding:17px 20px;transform:rotate(-1deg)}
+.ai-page .mf-sheet-head{display:flex;align-items:center;gap:12px;font-size:23px;padding-bottom:12px}
+.ai-page .mf-count{margin-left:auto;background:#e8f0ff;color:#3661db;padding:4px 10px;border-radius:8px;font-size:15px}
+.ai-page .mf-mail-row{display:flex;gap:12px;align-items:center;border-top:1px solid #e5e7e5;padding:14px 0;font-size:16px}
+.ai-page .mail-dot{width:10px;height:10px;background:#5b82ea;border-radius:50%;flex:none}
+.ai-page .mf-ready{margin-left:auto;background:#e5f5ca;color:#315d24;display:grid;place-items:center;border-radius:50%;width:25px;height:25px;flex:none}
+/* WEBSITE: a new booking announcement slides into a miniature browser. */
+.ai-page .website-demo{width:min(92%,470px);overflow:hidden;transform:rotate(-3deg)}
+.ai-page .mf-browser{display:flex;gap:5px;align-items:center;padding:12px 13px;background:#fff;color:#6d736d;font-size:11px}
+.ai-page .mf-browser>i{width:8px;height:8px;background:#d1d4d1;border-radius:50%}
+.ai-page .mf-browser>span{margin:0 auto;background:#eeefee;border-radius:6px;font-size:11px;padding:4px 20px}
+.ai-page .mf-webpage{padding:12px;background:#e9e9e4}
+.ai-page .mf-webnav{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.01em;padding:5px 2px 12px}
+.ai-page .mf-webhero{position:relative;overflow:hidden;isolation:isolate;min-height:205px;border-radius:6px;background:#212523;color:white;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.ai-page .mf-webhero>span{letter-spacing:.13em;font-size:9px;font-weight:700}
+.ai-page .mf-webhero>strong{font-size:clamp(28px,4.5vw,55px);line-height:.9;letter-spacing:-.07em;margin-top:10px}
+.ai-page .web-sun{position:absolute;width:170px;height:170px;right:-25px;top:-40px;border:35px solid #c9fa59;border-radius:50%;z-index:-1}
+.ai-page .mf-web-change{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:12px;min-width:50%;background:#d3f669;color:#202421;padding:13px;border-radius:5px;font-size:16px;line-height:1.1;box-shadow:0 5px 14px #0003}
+.ai-page .mf-web-change span{background:#212523;color:white;padding:6px 10px;border-radius:4px;font-size:10px;align-self:flex-start}
+.ai-page .mf-cursor{display:grid;place-items:center;font-size:32px;color:#fff;text-shadow:1px 1px 3px #111,-1px -1px 2px #111;position:absolute;top:62%;right:13%;z-index:4}
+/* INVOICE: items land one by one and the total arrives. */
+.ai-page .invoice-demo{width:min(86%,365px);padding:23px 24px;transform:rotate(2deg)}
+.ai-page .mf-invoice-top{display:flex;gap:12px;align-items:center;margin-bottom:18px;font-size:19px}
+.ai-page .mf-inv-line{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #e5e7e5;font-size:15px}
+.ai-page .mf-inv-sum{background:#d3f669;border-radius:12px;padding:12px 14px;margin-top:12px}
+.ai-page .mf-inv-sum small{font-weight:750;color:#394d22;font-size:10px;letter-spacing:.1em}
+.ai-page .mf-inv-sum strong{display:block;line-height:1;letter-spacing:-.075em;font-size:clamp(42px,5vw,65px)}
+.ai-page .mf-inv-sum strong span{font-size:.55em}
+.ai-page .mf-inv-footer{display:grid;gap:4px;margin-top:14px}
+.ai-page .mf-inv-footer span{height:4px;border-radius:4px;background:#e6e7e5;width:40%}
+.ai-page .mf-inv-footer span:nth-child(2){width:70%}
+/* REVIEWS: stars light up, then a reply unfolds. */
+.ai-page .review-demo{width:min(90%,400px);padding:20px 22px;transform:rotate(-2deg)}
+.ai-page .mf-review-person{display:flex;align-items:center;gap:10px;font-size:17px}
+.ai-page .mf-stars{display:flex;gap:4px;margin:12px 0 8px;color:#e8a81c;line-height:1;font-size:35px;letter-spacing:0}
+.ai-page .mf-stars i{font-style:normal}
+.ai-page .review-demo>strong{font-size:20px;line-height:1.1}
+.ai-page .mf-review-reply{background:#f0f3ec;padding:13px;border-radius:10px;margin-top:13px;border-left:3px solid #add94d}
+.ai-page .mf-review-reply>div{display:flex;gap:7px;align-items:center;font-size:13px}
+.ai-page .mf-review-reply p{font-size:14px;line-height:1.35;color:#384239;margin:7px 0 0}
+/* QUOTES: a waiting document and a ready message, with a moving arrow. */
+.ai-page .mf-quote-stack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;width:min(96%,500px);padding:0 3px}
+.ai-page .quote-card{padding:17px 15px;min-height:200px;display:flex;flex-direction:column;gap:9px}
+.ai-page .quote-card strong{font-size:clamp(21px,2.5vw,29px);line-height:1;letter-spacing:-.05em}
+.ai-page .quote-wait{transform:rotate(-5deg);background:#f8faff}
+.ai-page .quote-done{transform:rotate(4deg);background:white}
+.ai-page .mf-quote-status{display:flex;gap:5px;align-items:center;color:#58615a;font-size:9px;font-weight:750;letter-spacing:.04em;white-space:nowrap}
+.ai-page .mf-quote-status i{width:7px;height:7px;border-radius:50%;background:#e8ad38}
+.ai-page .quote-done .mf-quote-status i{background:#7db23d}
+.ai-page .quote-card p{font-size:14px;line-height:1.3;margin:0}
+.ai-page .mf-lines{display:grid;gap:6px;margin-top:10px}
+.ai-page .mf-lines span{height:5px;width:80%;background:#dce2f3;border-radius:3px}
+.ai-page .mf-lines span+span{width:55%}
+.ai-page .mf-tiny-tick{align-self:flex-end;margin-top:auto;background:#d3f669;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.ai-page .mf-move{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:35px;height:35px;background:#22292e;color:white;display:grid;place-items:center;border-radius:50%;font-size:24px}
+/* SOCIAL: graphic design and caption appear in a familiar post. */
+.ai-page .post-demo{width:min(82%,340px);padding:13px;transform:rotate(-2deg)}
+.ai-page .mf-post-top{display:flex;align-items:center;gap:9px;line-height:1.1;font-size:14px;margin-bottom:10px}
+.ai-page .mf-post-top>span:last-child{margin-left:auto;font-size:11px}
+.ai-page .mf-symbol.fb{width:35px;height:35px;background:#1877f2;color:#fff;border-radius:50%;font-size:32px}
+.ai-page .mf-post-top small{font-size:10px;margin-top:4px}
+.ai-page .mf-post-image{position:relative;isolation:isolate;overflow:hidden;background:#232723;color:#d3f669;min-height:185px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;border-radius:8px}
+.ai-page .mf-post-image>span{font-size:13px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.ai-page .mf-post-image b{font-size:clamp(42px,4vw,62px);line-height:.85;letter-spacing:-.09em;display:block;margin-top:5px}
+.ai-page .mf-post-image small{font-size:9px;letter-spacing:.04em;color:#e5eddd;font-weight:700}
+.ai-page .post-shape{position:absolute;right:-35px;top:-15px;width:180px;height:180px;border:32px solid #8b9c6b;border-radius:50%;transform:rotate(-30deg) scaleY(.75);z-index:-1}
+.ai-page .mf-post-caption{padding:8px 3px 0;font-size:12px;line-height:1.3}
+.ai-page .mf-post-actions{font-size:18px;color:#788079;border-top:1px solid #e6e8e6;margin-top:7px;padding-top:5px}
+/* SCHEDULE: a real clock face and weekday routine. */
+.ai-page .schedule-demo{display:flex;gap:0;flex-direction:column;align-items:center;width:min(92%,410px)}
+.ai-page .mf-clock{position:relative;border-radius:50%;height:176px;width:176px;background:#fdfdfb;box-shadow:0 18px 32px #20362d24,inset 0 0 0 7px #27352f;z-index:2;margin-bottom:-20px}
+.ai-page .clock-marks{position:absolute;inset:15px;background:repeating-conic-gradient(from -1deg,#66736c 0deg 2deg,transparent 2deg 30deg);border-radius:50%;mask-image:radial-gradient(circle,transparent 63%,#000 65%)}
+.ai-page .mf-clock b{position:absolute;inset:calc(50% - 6px);width:12px;height:12px;background:#1c2b24;border-radius:50%}
+.ai-page .clock-hour,.ai-page .clock-minute{position:absolute;left:calc(50% - 4px);bottom:50%;width:8px;height:47px;transform-origin:50% 100%;border-radius:8px;background:#223229;transform:rotate(240deg)}
+.ai-page .clock-minute{height:66px;width:5px;left:calc(50% - 2.5px);background:#7da274;transform:rotate(0)}
+.ai-page .schedule-sheet{padding:36px 20px 18px;width:100%;text-align:center}
+.ai-page .mf-sched-title{display:flex;align-items:center;justify-content:center;gap:10px}
+.ai-page .mf-sched-title strong{font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.07em}
+.ai-page .schedule-sheet>small{margin-top:6px}
+.ai-page .mf-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:15px}
+.ai-page .mf-week i{border-radius:9px;background:#d3f669;font-style:normal;font-size:13px;font-weight:700;padding:7px 0}
+.ai-page .mf-week i:nth-last-child(-n+2){background:#ecedeb;color:#7a807a}
+/* CALLS: waveform resolves into a simple job checklist. */
+.ai-page .call-demo{width:min(90%,395px);padding:19px 22px;transform:rotate(2deg)}
+.ai-page .mf-call-head{display:flex;align-items:center;gap:10px;font-size:17px}
+.ai-page .mf-symbol.call-icon{background:#e8e3ff;color:#6a55ce}
+.ai-page .mf-wave{display:flex;gap:5px;justify-content:center;align-items:center;height:65px;margin:5px 0}
+.ai-page .mf-wave i{display:block;width:5px;height:20px;border-radius:5px;background:#9c87e3;transform-origin:center}
+.ai-page .mf-wave i:nth-child(3n){height:42px}.ai-page .mf-wave i:nth-child(4n){height:50px}.ai-page .mf-wave i:nth-child(5n){height:12px}
+.ai-page .mf-call-notes{display:grid;gap:7px;border-top:1px solid #e4e3e8;padding-top:12px;font-size:14px}
+.ai-page .mf-call-notes b{font-size:16px}
+/* A visual is always visible. Independent parallax depths react to scroll and
+   damped momentum; the entrance is a physical overshoot, not a fade. */
+@media (prefers-reduced-motion:no-preference){
+.ai-page .motion-enabled .mf-orbit{translate:0 var(--mf-far,0px);rotate:var(--mf-tilt,0deg)}
+.ai-page .motion-enabled .mf-art::before{translate:0 var(--mf-far,0px)}
+.ai-page .motion-enabled .mf-request{translate:var(--mf-sway,0px) var(--mf-near,0px)}
+.ai-page .motion-enabled .mf-enter{translate:0 var(--mf-mid,0px);rotate:var(--mf-tilt,0deg);transform-origin:50% 55%}
+.ai-page .motion-enabled .mf-result{translate:var(--mf-sway,0px) var(--mf-near,0px)}
+.ai-page .motion-enabled .mf-sheet{box-shadow:0 var(--mf-shadow,24px) 54px #1c251a20,0 3px 8px #1621190a}
+.ai-page .is-playing .mf-request{animation:mfRequestBounce .85s cubic-bezier(.23,.9,.32,1)}
+.ai-page .is-playing .mf-enter{animation:mfObjectSpring 1.45s .08s cubic-bezier(.2,.8,.25,1)}
+.ai-page .is-playing .beat{animation:mfDetailSpring .73s .37s cubic-bezier(.2,.8,.3,1)}
+.ai-page .is-playing .beat.late{animation-delay:.62s}
+.ai-page .is-playing .beat.later{animation-delay:.91s}
+.ai-page .is-playing .beat.final{animation:mfResultBounce .85s 1.18s cubic-bezier(.2,.8,.3,1)}
+.ai-page .is-playing .mf-stars i{animation:mfStarSpring .6s .4s cubic-bezier(.2,.85,.3,1)}
+.ai-page .is-playing .mf-stars i:nth-child(2){animation-delay:.46s}.ai-page .is-playing .mf-stars i:nth-child(3){animation-delay:.52s}.ai-page .is-playing .mf-stars i:nth-child(4){animation-delay:.58s}.ai-page .is-playing .mf-stars i:nth-child(5){animation-delay:.64s}
+.ai-page .is-playing .mf-quote-stack .beat{animation-name:mfDetailSpring}
+.ai-page .is-playing .mf-wave i{animation:mfWave .38s alternate 4 .35s ease-in-out}
+.ai-page .is-playing .mf-wave i:nth-child(2n){animation-delay:.45s}
+.ai-page .is-playing .mf-wave i:nth-child(3n){animation-delay:.55s}
+}
+@keyframes mfRequestBounce{0%,100%{scale:1;rotate:0deg}28%{scale:1.075;rotate:-2deg}55%{scale:.975;rotate:1deg}78%{scale:1.025;rotate:-.4deg}}
+@keyframes mfObjectSpring{
+  0%,100%{scale:1;rotate:var(--mf-tilt,0deg)}
+  30%{scale:1.045;rotate:calc(var(--mf-tilt,0deg) + 2.8deg)}
+  58%{scale:.987;rotate:calc(var(--mf-tilt,0deg) - 1.5deg)}
+  79%{scale:1.012;rotate:calc(var(--mf-tilt,0deg) + .6deg)}
+}
+@keyframes mfDetailSpring{0%,100%{scale:1}32%{scale:1.055}58%{scale:.987}80%{scale:1.015}}
+@keyframes mfResultBounce{0%,100%{scale:1}26%{scale:1.085}50%{scale:.96}77%{scale:1.025}}
+@keyframes mfStarSpring{0%,100%{scale:1;rotate:0deg}35%{scale:1.23;rotate:-9deg}65%{scale:.94;rotate:4deg}}
+@keyframes mfWave{from{scale:1 .5}to{scale:1 1.14}}
+@media(max-width:850px){
+.ai-page .motion-feature{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);padding:clamp(50px,8svh,90px) 18px 68px}
+.ai-page .mf-copy{text-align:center;max-width:100%}
+.ai-page .mf-copy h3{font-size:clamp(46px,12vw,80px);margin:12px 0 8px;line-height:.94}
+.ai-page .mf-copy p{font-size:17px;max-width:320px;margin:auto}
+.ai-page .mf-kicker{font-size:9px;letter-spacing:.1em}
+.ai-page .mf-art{height:auto;min-height:clamp(310px,50svh,470px);width:min(100%,550px);gap:15px;padding:10px 0}
+.ai-page .mf-request{font-size:14px;padding:9px 12px 9px 8px}
+.ai-page .mf-wa{width:24px;height:24px;font-size:16px}
+.ai-page .mf-result{font-size:13px;padding:9px 13px}
+.ai-page .mf-bottom{left:18px;right:18px;bottom:14px}
+.ai-page .mf-bottom span{font-size:9px}
+.ai-page .mf-sheet{border-radius:15px}
+.ai-page .mf-sheet-head{font-size:21px}
+.ai-page .mf-sheet b,.ai-page .mf-sheet strong{overflow-wrap:anywhere}
+.ai-page .mf-mail-row{padding:12px 0;font-size:14px}
+.ai-page .mf-sheet small{font-size:11px}
+.ai-page .mf-webhero{min-height:182px}
+.ai-page .mf-web-change{font-size:14px;padding:10px;gap:8px}
+.ai-page .mf-invoice-top{margin-bottom:10px}
+.ai-page .mf-inv-line{padding:9px 0}
+.ai-page .mf-inv-sum strong{font-size:49px}
+.ai-page .mf-stars{font-size:30px}
+.ai-page .quote-card{padding:14px 10px;min-height:190px}
+.ai-page .quote-card p{font-size:13px}
+.ai-page .quote-card strong{font-size:23px}
+.ai-page .mf-post-image{min-height:170px}
+.ai-page .mf-clock{width:147px;height:147px}
+.ai-page .clock-hour{height:39px}.ai-page .clock-minute{height:55px}
+.ai-page .schedule-sheet{padding:31px 15px 14px}
+.ai-page .mf-week{gap:4px}
+.ai-page .mf-sched-title strong{font-size:39px}
+.ai-page .mf-wave{height:56px}
+.ai-page .mf-review-reply p{font-size:13px}
+}
+@media(max-width:380px){.ai-page .motion-feature{padding-left:13px;padding-right:13px;gap:12px}.ai-page .mf-copy h3{font-size:clamp(41px,12vw,46px)}.ai-page .mf-copy p{font-size:15px}.ai-page .mf-art{gap:13px}.ai-page .mail-sheet{padding:14px}.ai-page .mf-sheet-head{padding-bottom:8px}.ai-page .mf-mail-row{gap:8px;padding:10px 0}.ai-page .mf-request{font-size:13px}.ai-page .mf-result{font-size:12px}.ai-page .quote-card{min-height:175px}.ai-page .mf-invoice-top{margin-bottom:8px}.ai-page .invoice-demo{padding:17px}.ai-page .mf-bottom{bottom:10px}}
+@media (prefers-reduced-motion:reduce){.ai-page .motion-feature *{animation:none!important}.ai-page .mf-replay{display:none!important}}
+.ai-page .mf-wa svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ai-page .mf-wa svg path+path{fill:currentColor;stroke:none}
+@media(max-width:850px){
+.ai-page .motion-feature{padding-top:max(84px,8svh)}
+}
+@media(max-width:600px) and (max-height:740px){
+.ai-page .motion-feature{padding:82px 13px 58px;gap:9px}
+.ai-page .mf-copy h3{font-size:clamp(38px,11vw,48px);margin:8px 0 6px}
+.ai-page .mf-copy p{font-size:15px;line-height:1.2}
+.ai-page .mf-art{min-height:0;gap:10px;padding:5px 0}
+.ai-page .mf-request{font-size:13px;padding:7px 10px 7px 7px}
+.ai-page .mf-result{font-size:12px;padding:7px 10px}
+.ai-page .mf-sheet{border-radius:12px}
+.ai-page .mf-symbol{height:34px;width:34px;font-size:21px}
+.ai-page .mail-sheet{padding:12px 15px}
+.ai-page .mf-sheet-head{padding-bottom:6px;font-size:19px}
+.ai-page .mf-mail-row{padding:10px 0;font-size:13px;gap:8px}
+.ai-page .mf-browser{padding:7px 9px}
+.ai-page .mf-webpage{padding:8px}
+.ai-page .mf-webnav{padding:4px 2px 8px}
+.ai-page .mf-webhero{min-height:145px;padding:12px}
+.ai-page .mf-web-change{font-size:12px;padding:8px}
+.ai-page .invoice-demo{padding:13px 17px}
+.ai-page .mf-invoice-top{margin-bottom:7px}
+.ai-page .mf-inv-line{padding:7px 0;font-size:13px}
+.ai-page .mf-inv-sum{margin-top:7px;padding:8px 11px}
+.ai-page .mf-inv-sum strong{font-size:42px}
+.ai-page .mf-inv-footer{margin-top:8px}
+.ai-page .review-demo{padding:14px 17px}
+.ai-page .mf-stars{font-size:27px;margin:8px 0 6px}
+.ai-page .review-demo>strong{font-size:17px}
+.ai-page .mf-review-reply{padding:8px;margin-top:8px}
+.ai-page .mf-review-reply p{font-size:12px}
+.ai-page .quote-card{min-height:158px;padding:11px;gap:6px}
+.ai-page .quote-card strong{font-size:20px}
+.ai-page .quote-card p{font-size:12px}
+.ai-page .post-demo{width:min(78%,300px);padding:9px}
+.ai-page .mf-post-image{min-height:124px;padding:11px}
+.ai-page .mf-post-image b{font-size:39px}
+.ai-page .mf-post-caption{font-size:11px;padding-top:5px}
+.ai-page .mf-post-actions{font-size:14px;margin-top:4px;padding-top:3px}
+.ai-page .mf-post-top{margin-bottom:6px}
+.ai-page .mf-clock{width:117px;height:117px;margin-bottom:-17px}
+.ai-page .clock-hour{height:30px}
+.ai-page .clock-minute{height:43px}
+.ai-page .schedule-sheet{padding:25px 14px 12px}
+.ai-page .mf-sched-title strong{font-size:35px}
+.ai-page .mf-week{margin-top:9px}
+.ai-page .call-demo{padding:13px 17px}
+.ai-page .mf-wave{height:45px}
+.ai-page .mf-wave i:nth-child(4n){height:36px}
+.ai-page .mf-call-notes{gap:5px;padding-top:8px;font-size:12px}
+.ai-page .mf-bottom{bottom:7px}
+}
+.ai-page .mf-quote-stack{gap:23px}
+.ai-page .mf-move{width:28px;height:28px;font-size:20px}
+.ai-page .motion-feature[id]{scroll-margin-top:0}
+.ai-page .mf-move{left:calc(50% - 14px);top:calc(50% - 14px);translate:none}
+
+/* Real-world example screens, all illustrative and never interactive account controls. */
+.ai-page .mf-copy h3{font-size:clamp(54px,6.3vw,100px)}
+.ai-page .mf-copy p{max-width:430px}
+.ai-page .real-inbox{width:min(98%,540px)}
+.ai-page .gmail-window{border-radius:14px;padding:0;overflow:hidden;background:#f7faff;font-family:Arial,sans-serif;letter-spacing:0;transform:rotate(-1.5deg);box-shadow:0 24px 65px #24332622}
+.ai-page .gmail-top{display:flex;align-items:center;gap:9px;padding:12px 12px;background:#f7faff;border-bottom:1px solid #e9eef6;font-size:20px;color:#5f6368}
+.ai-page .gmail-menu{font-size:16px}
+.ai-page .gmail-mark{width:28px;height:24px;flex:none}
+.ai-page .gmail-top>b{font-size:20px;font-weight:500}
+.ai-page .gmail-search{display:flex;flex:1;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;background:#eaf1fb;border-radius:20px;font-size:11px;color:#4f565f;padding:8px 10px}
+.ai-page .gmail-account{display:grid;place-items:center;border-radius:50%;height:26px;width:26px;color:white;background:#315ba8;font-size:14px;flex:none}
+.ai-page .gmail-main{display:flex;align-items:stretch;min-width:0}
+.ai-page .gmail-rail{display:flex;align-items:center;flex-direction:column;gap:8px;width:42px;padding:10px 3px;color:#505965;font-size:15px;flex:none}
+.ai-page .gmail-rail>span{width:31px;height:27px;display:grid;place-items:center}
+.ai-page .gmail-rail>span:first-child{background:#c2e7ff;border-radius:8px;height:33px}
+.ai-page .gmail-rail .gmail-active{background:#d3e3fd;border-radius:20px;color:#174ea6}
+.ai-page .gmail-content{background:#fff;flex:1;min-width:0;border-radius:12px 0 0 0;padding-bottom:10px}
+.ai-page .gmail-tabs{display:flex;gap:16px;border-bottom:1px solid #e7ebef;padding:9px 9px 0;font-size:11px;color:#606770;white-space:nowrap}
+.ai-page .gmail-tabs>b{color:#0b57d0;border-bottom:3px solid #0b57d0;padding-bottom:7px}
+.ai-page .gmail-row{display:grid;grid-template-columns:auto 1fr auto;gap:7px;background:#f5f8fc;border-bottom:1px solid #e2e7ed;padding:9px 7px;align-items:start;font-size:11px;line-height:1.22}
+.ai-page .gmail-row>span{color:#656c73;font-size:13px;white-space:nowrap}
+.ai-page .gmail-row>div{min-width:0}
+.ai-page .gmail-row strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-page .gmail-row small{font:10px/1.3 Arial,sans-serif;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-page .gmail-row time{font-size:10px;color:#61666b}
+.ai-page .gmail-draft{margin:9px 8px 1px;border:1px solid #d9e0ef;border-radius:7px;box-shadow:0 5px 12px #1820380c;background:#fff;overflow:hidden}
+.ai-page .gmail-draft>div{display:flex;align-items:center;justify-content:space-between;background:#f2f6fc;padding:6px 8px;font-size:10px;line-height:1}
+.ai-page .gmail-draft>div span{color:#687882;font-size:9px}
+.ai-page .gmail-draft p{font:12px/1.3 Arial,sans-serif;margin:8px;color:#30343a;letter-spacing:0}
+.ai-page .gmail-send{display:inline-block;background:#0b57d0;color:#fff;font-size:10px;border-radius:16px;padding:5px 13px;margin:0 5px 7px 8px}
+.ai-page .gmail-draft small{display:inline;font-size:9px;letter-spacing:0}
+.ai-page .real-laptop{width:min(100%,570px);position:relative;transform:rotate(-3deg);text-align:center}
+.ai-page .laptop-screen{width:91%;margin:auto;position:relative;border:5px solid #282b2b;background:#141515;border-radius:13px 13px 5px 5px;padding:7px 3px 4px;box-shadow:0 18px 30px #242b3436;overflow:hidden}
+.ai-page .laptop-camera{position:absolute;width:50px;height:6px;border-radius:0 0 7px 7px;background:#151616;left:50%;top:0;transform:translateX(-50%);z-index:3}
+.ai-page .laptop-browser{display:flex;align-items:center;gap:4px;background:#f2f2f1;color:#666;padding:5px 8px;font:10px/1 Arial,sans-serif}
+.ai-page .laptop-browser i{height:6px;width:6px;border-radius:50%;background:#bbb}
+.ai-page .laptop-browser i:first-child{background:#ff5f57}.ai-page .laptop-browser i:nth-child(2){background:#febc2e}.ai-page .laptop-browser i:nth-child(3){background:#28c840}
+.ai-page .laptop-browser span{flex:1;background:#e4e5e5;margin:0 10px;border-radius:3px;padding:4px;text-align:center}
+.ai-page .laptop-page{position:relative;overflow:hidden;background:#151515}
+.ai-page .laptop-page img{display:block;width:100%;height:auto;margin:0;aspect-ratio:8/5;object-fit:cover}
+.ai-page .laptop-change{position:absolute;bottom:7%;right:4%;width:54%;background:#ffb000;color:#151515;border-radius:4px;text-align:left;padding:9px 10px;box-shadow:0 7px 24px #0005;line-height:1.1}
+.ai-page .laptop-change>span{font-size:8px;font-weight:700;letter-spacing:.05em;display:block;margin-bottom:4px}
+.ai-page .laptop-change>b{font-size:clamp(13px,2vw,23px);font-weight:800;display:block;letter-spacing:-.04em}
+.ai-page .laptop-change>small{display:inline-block;font-size:9px;background:#181818;color:white;padding:4px 6px;margin-top:5px;border-radius:2px}
+.ai-page .laptop-base{position:relative;background:linear-gradient(#c5c8cb,#f1f4f5 50%,#858b8e);border-radius:2px 2px 50% 50%;height:12px;width:100%;margin:auto;box-shadow:0 14px 24px #363a4640}
+.ai-page .laptop-base i{position:absolute;width:15%;left:42.5%;top:0;background:#858a8d;height:4px;border-radius:0 0 6px 6px}
+.ai-page .laptop-label{display:block;margin:10px 0 0;color:#565b62;font-size:9px;font-weight:600;letter-spacing:0}
+.ai-page .real-paper{width:min(91%,390px);border-radius:3px;background:#fff;padding:19px 21px;transform:rotate(2deg);position:relative;font-family:Arial,sans-serif;letter-spacing:0}
+.ai-page .real-paper:after{content:"";position:absolute;inset:0 0 auto;height:5px;background:#123647}
+.ai-page .paper-header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;border-bottom:1px solid #d7e1e4;gap:7px}
+.ai-page .paper-brand{display:flex;gap:6px;align-items:center;color:#123647;font-size:13px;line-height:1}
+.ai-page .paper-brand>b{letter-spacing:.015em;font-weight:800}
+.ai-page .paper-brand small{font-size:7px;letter-spacing:.1em;font-weight:700;color:#365362;margin-top:3px}
+.ai-page .paper-logo{display:grid;place-items:center;width:26px;height:28px;background:#123647;color:white}
+.ai-page .paper-logo svg{width:19px;height:19px}
+.ai-page .paper-invoice{font-size:21px;font-weight:700;color:#123647;letter-spacing:-.05em}
+.ai-page .paper-details{display:flex;justify-content:space-between;padding:13px 0;line-height:1.25;gap:10px;font-size:11px}
+.ai-page .paper-details div{display:flex;flex-direction:column;gap:4px}
+.ai-page .paper-details div+div{text-align:right}
+.ai-page .paper-details small{font-size:8px;font-weight:700;letter-spacing:.04em}
+.ai-page .paper-details span{font-size:9px;color:#59676b}
+.ai-page .paper-table{border-bottom:1px solid #dfe5e7}
+.ai-page .paper-cols,.ai-page .paper-line{display:grid;grid-template-columns:1fr 32px 67px;gap:6px;align-items:center}
+.ai-page .paper-cols{background:#123647;color:white;font-size:8px;font-weight:700;padding:9px 7px}
+.ai-page .paper-cols span:last-child,.ai-page .paper-line b{text-align:right}
+.ai-page .paper-line{padding:12px 7px;border-top:1px solid #e0e7e7;font-size:11px;line-height:1.15}
+.ai-page .paper-line:nth-child(odd){background:#f6f8f8}
+.ai-page .paper-total{display:flex;align-items:center;justify-content:space-between;background:#e8f0f0;color:#123647;padding:10px 9px;margin:12px 0 14px;gap:8px}
+.ai-page .paper-total span{font-size:10px;font-weight:700}
+.ai-page .paper-total b{font-size:25px;letter-spacing:-.05em;white-space:nowrap}
+.ai-page .paper-foot{display:flex;justify-content:space-between;color:#68797d;font-size:8px;align-items:center;padding-bottom:5px}
+.ai-page .paper-foot>span:last-child{border:1px solid #a1a9a9;padding:4px 6px;letter-spacing:.08em}
+.ai-page .google-review-demo{width:min(94%,430px);padding:0;border-radius:10px;font-family:Arial,sans-serif;letter-spacing:0;overflow:hidden;transform:rotate(-1deg)}
+.ai-page .google-review-top{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e7e8e8;padding:12px 13px;color:#5f6368;font-size:15px}
+.ai-page .google-g{width:22px;height:22px;flex:none}
+.ai-page .google-review-top>b{font-weight:500;color:#5f6368;font-size:16px}
+.ai-page .google-review-top>span{font-size:13px}
+.ai-page .google-review-title{display:flex;justify-content:space-between;padding:10px 15px 8px;font-size:17px;color:#202124;font-weight:600}
+.ai-page .google-review-author{display:flex;align-items:center;gap:9px;margin:4px 15px 0;font-size:13px;color:#202124}
+.ai-page .google-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#7e57c2;color:white;font-size:17px;font-weight:500;flex:none}
+.ai-page .google-review-author small{font:10px/1.3 Arial,sans-serif;color:#5f6368;margin-top:3px}
+.ai-page .google-more{margin-left:auto;color:#5f6368;font-size:18px}
+.ai-page .google-rating{display:flex;align-items:center;gap:8px;margin:9px 15px 5px}
+.ai-page .google-rating .mf-stars{margin:0;font-size:22px;color:#f9ab00;gap:0}
+.ai-page .google-rating small{font:11px Arial,sans-serif;color:#5f6368}
+.ai-page .google-review-text{font:13px/1.3 Arial,sans-serif;margin:4px 15px 11px;color:#202124;letter-spacing:0}
+.ai-page .google-reply{margin:0 15px 13px;border:1px solid #dadce0;border-radius:8px;padding:10px 11px}
+.ai-page .google-reply>b{font-size:11px;color:#1a73e8}
+.ai-page .google-reply p{font:12px/1.4 Arial,sans-serif;color:#202124;letter-spacing:0;margin:6px 0 8px}
+.ai-page .google-reply>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ai-page .google-reply>div>span{background:#1a73e8;border-radius:4px;padding:6px 11px;color:white;font-size:10px}
+.ai-page .google-reply small{font-size:9px}
+.ai-page .followup-demo{width:min(94%,420px);padding:18px;border-radius:14px;transform:rotate(-1.7deg)}
+.ai-page .followup-top{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.15}
+.ai-page .followup-file{width:40px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #c7d5e8;color:#4b6eb2;background:#eef4fe;border-radius:5px;font-size:27px;font-weight:700}
+.ai-page .followup-top small{font-size:11px;margin-top:4px}
+.ai-page .followup-top>strong{margin-left:auto;font-size:24px;letter-spacing:-.055em}
+.ai-page .followup-status{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #e2e5e8;border-bottom:1px solid #e2e5e8;padding:10px 0;margin-top:13px}
+.ai-page .followup-status>span{display:flex;gap:6px;align-items:center;color:#935d05;font-size:12px;font-weight:700;background:#fff3d6;border-radius:5px;padding:5px 7px}
+.ai-page .followup-status i{width:7px;height:7px;border-radius:50%;background:#e5a52d}
+.ai-page .followup-status small{font-size:10px}
+.ai-page .followup-thread{background:#ece8df;padding:11px;border-radius:9px;margin-top:13px;background-image:radial-gradient(#bbc4b94a 1px,transparent 1px);background-size:12px 12px}
+.ai-page .followup-mini{font-size:10px;font-weight:700;color:#53665b}
+.ai-page .followup-message{background:#d9fdd3;padding:10px;border-radius:8px 8px 2px 8px;font-size:14px;line-height:1.35;margin-top:6px;color:#19271d}
+.ai-page .followup-message span{float:right;color:#168aca;font-size:11px;margin-left:5px}
+.ai-page .real-post{width:min(90%,375px);border-radius:11px;transform:rotate(-1.5deg);font-family:Arial,sans-serif;padding:10px;letter-spacing:0}
+.ai-page .real-post .mf-post-top{margin-bottom:9px}
+.ai-page .real-post .mf-post-top small{font-size:10px}
+.ai-page .trade-ad{min-height:0;position:relative;background:#172a41;color:white;border-radius:2px;overflow:hidden}
+.ai-page .trade-ad-top{position:relative;padding:11px 15px 9px;display:grid;gap:5px;background:#12263b}
+.ai-page .trade-ad-top>span:first-child{color:#ffd342;font-size:9px;font-weight:700;letter-spacing:.08em}
+.ai-page .trade-ad-top>b{font-size:clamp(34px,4vw,50px);line-height:.86;letter-spacing:-.06em;font-weight:900}
+.ai-page .trade-ad-top>span:last-child{font-size:12px;font-weight:600}
+.ai-page .trade-ad-photo{height:145px;background-image:url('/assets/home/ai-examples/driveway-ad.webp');background-size:cover;background-position:center 60%}
+.ai-page .trade-ad-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 9px;background:#eabf36;color:#14273b}
+.ai-page .trade-ad-foot span{font-size:7px;font-weight:800}
+.ai-page .trade-ad-foot b{font-size:9px;white-space:nowrap}
+.ai-page .real-post .mf-post-caption{padding:8px 2px 0;font:12px/1.3 Arial,sans-serif;letter-spacing:0}
+.ai-page .fb-actions{border-top:1px solid #e4e7eb;margin-top:8px;padding:7px 0 0;display:flex;justify-content:space-between;color:#596270;font-size:10px;font-weight:600}
+.ai-page .calendar-mini{display:flex;justify-content:center;align-items:center;gap:5px;margin:8px 0 0;color:#5f6368;font:11px/1.3 Arial,sans-serif}
+.ai-page .calendar-mark{width:19px;height:19px;display:grid;place-items:center;background:#4285f4;color:white;border-right:4px solid #34a853;border-bottom:3px solid #fbbc05;border-radius:2px;font-weight:700}
+.ai-page .calendar-mark i{font-style:normal;font-size:9px}
+@media(max-width:850px){
+.ai-page .mf-copy h3{font-size:clamp(42px,10.6vw,70px);line-height:.96;letter-spacing:-.065em}
+.ai-page .mf-copy p{font-size:16px;max-width:100%;margin:auto}
+.ai-page .mf-art{gap:13px;min-height:clamp(290px,46svh,440px)}
+.ai-page .gmail-window{transform:rotate(-1deg)}
+.ai-page .gmail-top{padding:9px 8px;gap:6px}
+.ai-page .gmail-top>b{font-size:16px}
+.ai-page .gmail-mark{width:23px;height:20px}
+.ai-page .gmail-search{font-size:9px;padding:6px 7px}
+.ai-page .gmail-menu{font-size:13px}
+.ai-page .gmail-account{width:22px;height:22px;font-size:11px}
+.ai-page .gmail-rail{width:33px;padding:7px 2px;gap:5px}
+.ai-page .gmail-rail>span{width:25px;height:23px;font-size:12px}
+.ai-page .gmail-rail>span:first-child{height:29px}
+.ai-page .gmail-tabs{gap:10px;font-size:10px;padding:6px 6px 0}
+.ai-page .gmail-row{padding:7px 5px;gap:5px;font-size:10px}
+.ai-page .gmail-row>span{font-size:11px}
+.ai-page .gmail-row strong{font-size:11px}
+.ai-page .gmail-row small{font-size:9px}
+.ai-page .gmail-row time{font-size:9px}
+.ai-page .gmail-draft p{font-size:11px}
+.ai-page .real-paper{padding:15px 16px}
+.ai-page .paper-header{padding-bottom:10px}
+.ai-page .paper-details{padding:10px 0}
+.ai-page .paper-line{padding:10px 5px}
+.ai-page .paper-total{margin:9px 0 10px}
+.ai-page .paper-foot{font-size:8px}
+.ai-page .google-review-top{padding:10px 12px}
+.ai-page .google-review-title{padding:8px 12px 5px}
+.ai-page .google-review-author{margin:4px 12px 0}
+.ai-page .google-rating{margin:7px 12px 4px}
+.ai-page .google-review-text{margin:4px 12px 9px}
+.ai-page .google-reply{margin:0 12px 11px;padding:8px 9px}
+.ai-page .trade-ad-photo{height:112px}
+.ai-page .trade-ad-top>b{font-size:34px}
+.ai-page .trade-ad-top{padding:9px 12px 8px}
+.ai-page .trade-ad-foot{padding:7px 8px}
+.ai-page .followup-top>strong{font-size:21px}
+.ai-page .followup-top{font-size:15px;gap:7px}
+}
+@media(max-width:600px) and (max-height:740px){
+.ai-page .mf-copy h3{font-size:clamp(35px,10.4vw,43px);margin:8px 0 5px}
+.ai-page .mf-copy p{font-size:14px}
+.ai-page .mf-art{min-height:0;gap:9px}
+.ai-page .gmail-top{padding:6px 8px}
+.ai-page .gmail-rail{gap:3px}
+.ai-page .gmail-tabs{padding-top:4px}
+.ai-page .gmail-row{padding:5px}
+.ai-page .gmail-draft{margin-top:6px}
+.ai-page .gmail-draft p{margin:6px;font-size:10px}
+.ai-page .real-paper{padding:10px 13px}
+.ai-page .paper-header{padding-bottom:8px}
+.ai-page .paper-details{padding:7px 0}
+.ai-page .paper-line{padding:8px 5px}
+.ai-page .paper-total{margin:6px 0;padding:7px}
+.ai-page .paper-total b{font-size:22px}
+.ai-page .google-review-top{padding:8px 11px}
+.ai-page .google-review-title{font-size:15px;padding-top:6px}
+.ai-page .google-review-text{font-size:12px}
+.ai-page .google-reply p{font-size:11px}
+.ai-page .google-reply{padding:7px}
+.ai-page .real-post{width:min(90%,310px);padding:8px}
+.ai-page .trade-ad-top>b{font-size:30px}
+.ai-page .trade-ad-photo{height:86px}
+.ai-page .trade-ad-top{gap:3px;padding:7px 10px}
+.ai-page .trade-ad-top>span:last-child{font-size:11px}
+.ai-page .real-post .mf-post-caption{font-size:11px;padding:5px 2px 0}
+.ai-page .fb-actions{margin-top:5px;padding-top:5px}
+.ai-page .followup-demo{padding:12px}
+.ai-page .followup-thread{margin-top:9px;padding:8px}
+.ai-page .followup-message{font-size:12px}
+.ai-page .followup-status{padding:7px 0;margin-top:8px}
+}
+.ai-page .calendar-demo{width:min(95%,450px);padding:0;overflow:hidden;border-radius:12px;transform:rotate(-1.3deg);font-family:Arial,sans-serif;letter-spacing:0}
+.ai-page .calendar-toolbar{display:flex;align-items:center;gap:8px;padding:12px 13px;border-bottom:1px solid #e2e6e8;font-size:16px;font-weight:500;color:#5f6368}
+.ai-page .calendar-toolbar .calendar-mark{width:26px;height:26px}
+.ai-page .calendar-toolbar .calendar-mark i{font-size:13px}
+.ai-page .calendar-toolbar>span:last-child{margin-left:auto;font-size:18px}
+.ai-page .calendar-week-title{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;gap:8px;color:#202124}
+.ai-page .calendar-week-title strong{font-size:17px;font-weight:500}
+.ai-page .calendar-week-title span{border:1px solid #dadce0;padding:5px 7px;border-radius:4px;font-size:10px;color:#5f6368}
+.ai-page .calendar-week-grid{margin:0 10px;display:grid;grid-template-columns:37px repeat(5,minmax(0,1fr));grid-template-rows:34px 28px 52px 28px;border-bottom:1px solid #e0e3e7;color:#5f6368;line-height:1}
+.ai-page .calendar-week-grid>div:not(.cal-time){font-size:9px;display:flex;align-items:center;flex-direction:column;gap:5px}
+.ai-page .calendar-week-grid>div:not(.cal-time) span{font-size:16px;color:#202124}
+.ai-page .calendar-week-grid .cal-time{font-size:9px;padding-top:6px;color:#5f6368}
+.ai-page .calendar-week-grid>i{border-left:1px solid #e1e4e8;border-top:1px solid #e1e4e8}
+.ai-page .cal-event{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#d2e3fc;color:#174ea6;border-radius:4px;margin:2px;padding:4px 3px;gap:4px;font-size:14px;overflow:hidden;line-height:1}
+.ai-page .cal-event small{font:9px Arial,sans-serif;white-space:nowrap;color:#174ea6}
+.ai-page .cal-reminder{display:flex;align-items:center;gap:10px;border:1px solid #d3e3fd;background:#f5f9ff;padding:9px 11px;margin:10px;border-radius:7px;font-size:13px;color:#202124}
+.ai-page .calendar-clock{font-size:26px;color:#1a73e8;line-height:1}
+.ai-page .cal-reminder small{font:10px/1.4 Arial,sans-serif;margin-top:2px}
+.ai-page .cal-repeat{margin-left:auto;font-size:18px;color:#1a73e8}
+.ai-page .real-call{width:min(94%,400px);padding:14px;border-radius:18px;transform:rotate(1.2deg);background:#f7f7fb}
+.ai-page .phone-call-log{display:flex;align-items:center;gap:9px;color:#1b1b1d;font-size:17px;line-height:1.15}
+.ai-page .call-phone-icon{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:9px;background:linear-gradient(#6cde77,#25be47);color:#fff;font-size:24px}
+.ai-page .phone-call-log small{font-size:10px;color:#5f6368}
+.ai-page .phone-call-log>span:last-child{font-size:11px;color:#777;margin-left:auto}
+.ai-page .call-entry{display:flex;align-items:center;gap:9px;margin:12px 0 0;border-top:1px solid #e0e1e5;border-bottom:1px solid #e0e1e5;padding:9px 0;font-size:14px}
+.ai-page .call-portrait{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d7dae1;color:#6b7280;font-size:17px;flex:none}
+.ai-page .call-entry small{font-size:10px;margin-top:3px}
+.ai-page .call-info{color:#007aff;margin-left:auto;font-size:20px}
+.ai-page .call-record{display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;margin:9px 0 4px;padding:0 8px;font-size:12px;color:#42464e}
+.ai-page .call-record .mf-wave{height:43px;margin:0;flex:1;gap:4px}
+.ai-page .call-record .mf-wave i{background:#6b717a;width:3px;max-height:32px}
+.ai-page .call-note{font-size:9px;color:#666;line-height:1.25}
+.ai-page .call-whatsapp{background:#e7e6de;border-radius:9px;padding:8px;margin-top:8px}
+.ai-page .call-whatsapp>span{font-size:10px;color:#4a6555;font-weight:700}
+.ai-page .call-whatsapp>div{background:#d9fdd3;padding:9px 11px;border-radius:8px 8px 2px 8px;margin-top:5px;display:grid;gap:5px;font-size:12px;line-height:1.25}
+.ai-page .call-whatsapp b{font-size:13px}
+@media(max-width:600px) and (max-height:740px){
+.ai-page .calendar-toolbar{padding:8px 10px;font-size:14px}
+.ai-page .calendar-week-title{padding:7px 10px}
+.ai-page .calendar-week-grid{grid-template-rows:28px 23px 43px 23px}
+.ai-page .cal-reminder{padding:7px 8px;margin:7px}
+.ai-page .real-call{padding:10px}
+.ai-page .call-entry{margin-top:8px;padding:6px 0}
+.ai-page .call-record{margin:6px 0 3px}
+.ai-page .call-record .mf-wave{height:33px}
+.ai-page .call-whatsapp{margin-top:6px;padding:6px}
+.ai-page .call-whatsapp>div{padding:7px;gap:3px}
+}
+
+@media(max-width:850px){
+.ai-page .motion-enabled .mf-request,.ai-page .motion-enabled .mf-result{transform-origin:center}
+}
+@media(max-width:600px) and (max-height:740px){
+.ai-page .motion-enabled .mf-request,.ai-page .motion-enabled .mf-result{translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){
+.ai-page .motion-feature .mf-orbit,.ai-page .motion-feature .mf-art::before,.ai-page .motion-feature .mf-request,.ai-page .motion-feature .mf-enter,.ai-page .motion-feature .mf-result{translate:none;rotate:none;animation:none!important}
+}
