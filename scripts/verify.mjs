@@ -61,5 +61,15 @@ if(production){
  if(!/href="\/menus\/"/.test(hospitality.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0]||''))errors.push('Hospitality content must link to the standalone online menus');
  const previewFunction=fs.readFileSync('netlify/functions/preview.mts','utf8');
  if(!/const RESERVED_SLUGS = new Set\(\[[\s\S]*?"menus"[\s\S]*?\]\)/.test(previewFunction)||!/excludedPath:\s*\[[\s\S]*?"\/menus"[\s\S]*?\]/.test(previewFunction))errors.push('/menus must be excluded from dynamic client previews');
+ const aiFile=path.join(root,'ai/index.html');
+ if(!fs.existsSync(aiFile)||!sitemapRoutes.has('/ai/'))errors.push('Missing Made Real AI page or sitemap entry');
+ else{
+  const ai=fs.readFileSync(aiFile,'utf8'),contact='https://wa.me/message/6KIH4X5JNMV7F1';
+  if(!ai.includes('COMING SOON')||!ai.includes('speak directly to Dom'))errors.push('/ai/ must explain that the agent is not publicly available');
+  if(!ai.includes(`href="${contact}"`)||[...ai.matchAll(/href="(https:\/\/wa\.me[^" ]+)"/g)].some(m=>m[1]!==contact))errors.push('/ai/ WhatsApp links must use the existing Made Real contact');
+  if(/\/demo\/|\/checkout\/|\+15556498928|127\.0\.0\.1/.test(ai))errors.push('/ai/ must not expose pilot or simulated billing routes');
+  if(!homeHeader.includes('href="/ai/"')||!homeFooter.includes('href="/ai/"'))errors.push('Homepage must link to /ai/');
+  if(!/const RESERVED_SLUGS = new Set\(\[[\s\S]*?"ai"[\s\S]*?\]\)/.test(previewFunction)||!/excludedPath:\s*\[[\s\S]*?"\/ai"[\s\S]*?\]/.test(previewFunction))errors.push('/ai must be excluded from dynamic client previews');
+ }
 }
 console.log(`Checked ${htmlFiles.length} pages and ${sitemapUrls.length} sitemap URLs: ${errors.length} errors${production?' (production release gate)':''}.`);if(errors.length){console.error([...new Set(errors)].join('\n'));process.exitCode=1;}

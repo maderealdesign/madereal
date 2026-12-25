@@ -286,3 +286,6 @@
  .map-place>span:last-child{font-size:12px}
  .area-page-example{padding:17px}.area-page-example h3{font-size:24px}
 }
+
+/* Keep the full service menu accessible on tablets after adding the AI page. */
+@media(min-width:851px) and (max-width:1000px){.header-inner{height:85px}.brand{font-size:29px}.brand small{font-size:6px;letter-spacing:1.6px}.header-cta{margin-left:auto}.menu-toggle{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink)}.menu-toggle span{height:1.5px;width:20px;background:currentColor}.dark-top .menu-toggle{color:white;border-color:#414b3b}.site-header nav{position:absolute;top:84px;left:0;right:0;background:white;color:var(--ink);display:none;flex-direction:column;align-items:stretch;padding:20px 28px 30px;border-bottom:1px solid var(--line);box-shadow:0 15px 20px #0001;font-size:18px;gap:0}.site-header nav.is-open{display:flex}.site-header nav a{padding:12px}.dark-top .site-header nav a:hover{color:#4b660d}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}}

@@ -18,6 +18,7 @@ const header = `<header>
       <a href="#work">Our work <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="/local-seo/">Local SEO plans <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="/menus/">Online menus <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="/ai/">Made Real AI <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#about">About Dom <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#preview">Free preview <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="https://wa.me/message/6KIH4X5JNMV7F1">WhatsApp Dom <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-5 4v-4H3ZM7 9h10M7 12h6"/></svg></a>
@@ -37,6 +38,7 @@ const footer = `<div class="footer-scene">
       <a href="#website">£197 websites</a>
       <a href="/local-seo/">Local SEO from £19</a>
       <a href="/menus/">MadeReal Menus</a>
+      <a href="/ai/">Made Real AI</a>
       <a href="/work/">Our work</a>
     </div>
     <div><p class="label">Contact</p>
@@ -93,5 +95,20 @@ export function localSeoPage() {
     body: homeLinks(header).replace('href="/#preview">Free preview', 'href="#plans">See plans')
       + seoContent()
       + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top', 'href="#top">Back to top')
+  });
+}
+
+export function aiPage() {
+  const path = '/ai/';
+  const homeLinks = html => html.replaceAll('href="#top"', 'href="/"').replaceAll('href="#', 'href="/#');
+  return layout({
+    path,
+    title: 'Made Real AI | WhatsApp business assistant, coming soon',
+    description: 'A new WhatsApp-based AI assistant for UK small businesses. Explore planned email, Google review, website, invoice and social media tools, and register interest with Dom.',
+    breadcrumbs: [{name:'Made Real AI',url:path}],
+    customHead: head + '<link rel="stylesheet" href="/assets/home/ai.css?v=1">',
+    body: homeLinks(header).replace('href="/#preview">Free preview', `href="${site.whatsappLink}">WhatsApp Dom`)
+      + partial('ai.html')
+      + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top','href="#top">Back to top')
   });
 }

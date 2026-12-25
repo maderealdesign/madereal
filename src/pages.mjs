@@ -5,7 +5,7 @@ import {site,projects,esc,arrow,icon,cta,layout,intro,closing,projectImage,proje
 import {servicePages} from './services.mjs';
 import {informationPages} from './information.mjs';
 import {lightStage,lightField,particleBenefit} from './home-motion.mjs';
-import {homePage, localSeoPage} from './storefront/index.mjs';
+import {homePage, localSeoPage, aiPage} from './storefront/index.mjs';
 import {menusPage} from './menus.mjs';
 import {menuIntakePages} from './menu-intake.mjs';
 import {menuCataloguePage} from './menu-catalogue.mjs';
@@ -20,6 +20,7 @@ const carousel=`<div class="showreel" role="region" aria-label="MadeReal website
 const sectors=`<section class="sectors section wrap"><div class="section-heading"><div><p class="eyebrow">BUILT AROUND WHAT YOU DO</p><h2>Whatever your business,<br>we can build your website.</h2></div><p>Trades, local shops, cafés and more.</p></div><div class="sector-links">${[['01','Trades & construction','trades','Show your work and let customers ask for a quote.'],['02','Local & small businesses','small-business','Make it easy to choose you and get in touch.'],['03','Food & hospitality','hospitality','A website with a menu you can log in and update yourself.']].map(([n,h,s,p])=>`<a href="/websites/${s}/"><span>${n}</span><div><h3>${h}</h3><p>${p}</p></div>${arrow}</a>`).join('')}</div></section>`;
 pages['/']=homePage();
 pages['/local-seo/']=localSeoPage();
+pages['/ai/']=aiPage();
 const oneOffQuestions=[
  ['Is the homepage preview really free?','Yes. We design your first homepage for free. You pay nothing unless you like it and ask us to finish the website.'],
  ['What do I get for £197?','A website designed for your business, service pages, eight genuine local area pages to start, a contact form, tap-to-call details and search-friendly foundations. We agree the exact pages with you before you pay.'],
