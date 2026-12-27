@@ -112,3 +112,21 @@ export function aiPage() {
       + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top','href="#top">Back to top')
   });
 }
+
+export function billboardPage() {
+  const path = '/billboards/';
+  const homeLinks = html => html.replaceAll('href="#top"', 'href="/"').replaceAll('href="#', 'href="/#');
+  return layout({
+    path,
+    title: 'Digital Billboard Advertising in Colne from £300 | MadeReal',
+    description: 'Advertise your local business on a digital roadside billboard in Colne. Two-week packages from £300. Ask Dom about availability.',
+    breadcrumbs: [{name:'Billboard advertising',url:path}],
+    customHead: head + '<link rel="stylesheet" href="/assets/home/billboard/billboard.css?v=1"><script defer src="/assets/home/billboard/billboard.js?v=1"></script>',
+    body: homeLinks(header).replace('href="/#preview">Free preview', 'href="https://wa.me/message/6KIH4X5JNMV7F1">WhatsApp Dom')
+      + partial('billboards.html')
+      + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top','href="#top">Back to top')
+        .replace('Websites for local businesses.','Design and advertising for local businesses.')
+        .replace('Get your free homepage preview.','Ask about billboard availability.')
+        .replace('href="/#preview">Start my preview','href="https://wa.me/message/6KIH4X5JNMV7F1">WhatsApp Dom')
+  });
+}

@@ -5,7 +5,7 @@ import {site,projects,esc,arrow,icon,cta,layout,intro,closing,projectImage,proje
 import {servicePages} from './services.mjs';
 import {informationPages} from './information.mjs';
 import {lightStage,lightField,particleBenefit} from './home-motion.mjs';
-import {homePage, localSeoPage, aiPage} from './storefront/index.mjs';
+import {homePage, localSeoPage, aiPage, billboardPage} from './storefront/index.mjs';
 import {menusPage} from './menus.mjs';
 import {menuIntakePages} from './menu-intake.mjs';
 import {menuCataloguePage} from './menu-catalogue.mjs';
@@ -21,6 +21,7 @@ const sectors=`<section class="sectors section wrap"><div class="section-heading
 pages['/']=homePage();
 pages['/local-seo/']=localSeoPage();
 pages['/ai/']=aiPage();
+pages['/billboards/']=billboardPage();
 const oneOffQuestions=[
  ['Is the homepage preview really free?','Yes. We design your first homepage for free. You pay nothing unless you like it and ask us to finish the website.'],
  ['What do I get for £197?','A website designed for your business, service pages, eight genuine local area pages to start, a contact form, tap-to-call details and search-friendly foundations. We agree the exact pages with you before you pay.'],

@@ -1,4 +1,8 @@
 {
+  "/billboard": "/billboards/",
+  "/billboard/": "/billboards/",
+  "/billboard.html": "/billboards/",
+  "/billboards.html": "/billboards/",
   "/menu": "/menus/",
   "/menu.html": "/menus/",
   "/index.html": "/",
