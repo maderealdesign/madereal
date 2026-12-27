@@ -1,15 +1,8 @@
 .bb-hero-actions{display:flex;align-items:center;justify-content:center;gap:10px}
 .billboard-page .bb-hero-actions .bb-cta{min-width:0;gap:15px;padding:0 24px}
 .billboard-page .bb-hero-actions .green:hover{background:#bee553}
-.billboard-page .uk{background:#f2f4ef;padding:clamp(50px,5vw,90px) 0 42px;scroll-margin-top:68px}
 .uk{--line:#dde1d8;--ink:#181b17;--green:#536c15;--shadow:0 3px 18px #27302117,0 1px 3px #29361e14;font:500 15px/1.3 DM,Arial,sans-serif;letter-spacing:-.018em}
 .uk [hidden]{display:none!important}
-.uk-inner{width:min(94%,1440px);margin:auto}
-.uk-heading{display:flex;align-items:end;gap:30px;justify-content:space-between;margin-bottom:32px}
-.uk-heading>.bb-kicker,.uk-heading .bb-kicker{margin-bottom:12px}
-.uk-heading>p{font-size:clamp(16px,1.35vw,20px);max-width:410px;letter-spacing:-.025em}
-.uk .uk-heading h2{font-size:clamp(52px,5.4vw,89px)}
-.uk-heading em{font-style:normal;color:var(--green)}
 .uk button,.uk select,.uk input{border:0;outline-offset:2px;border-radius:10px;color:inherit;background:none;padding:0;min-width:0;font:inherit;letter-spacing:inherit}
 .uk button,.uk select{cursor:pointer;font-weight:700}
 .uk button:focus-visible,.uk input:focus-visible,.uk select:focus-visible,.uk a:focus-visible,.uk .leaflet-marker-icon:focus-visible{outline:3px solid #4c62cd;outline-offset:1px}
@@ -17,7 +10,6 @@
 .uk a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .uk select{appearance:none;background:url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%2321271e' fill='none' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center no-repeat;padding:0 33px 0 14px;text-overflow:ellipsis}
 #uk-loading{display:grid;place-content:center;height:420px;text-align:center;background:white;border-radius:20px}
-#uk-app{border-radius:24px;background:white;border:1px solid #dce1d6;padding:13px;box-shadow:0 16px 44px #272c2110;--height:clamp(610px,71svh,810px)}
 .uk-tools,.uk-filters,.uk-search>div:first-child,.uk-filters button,.uk-bulk,.uk-tabs,.uk-actions,.uk-frequency,.uk-total,.uk-map-tools,.uk-map-tools button,.uk-zoom button,.uk-area>div,.uk-row-foot{display:flex;align-items:center}
 .uk-tools{gap:12px;padding:2px 3px 14px}
 .uk-search{flex:1;position:relative;z-index:4}
@@ -54,7 +46,6 @@
 .uk-zoom button{width:42px;padding:0;font:500 26px/1 DM}
 .uk-zoom .ico{width:21px}
 .uk-scene:has(.uk-popup) .uk-zoom{visibility:hidden}
-#uk-big{margin-bottom:7px}
 .uk-zoom button:not(:disabled):hover,.uk-map-tools button:hover{background:#f5f8ed}
 #uk-drop{background:var(--ink);color:white;gap:7px}
 #uk-drop .ico{color:var(--bb-lime)}
@@ -148,24 +139,17 @@
 #uk-dialog input{display:block;width:100%;background:#f0f2ed;border:1px solid var(--line);font-size:16px;font-weight:500;margin-top:6px;padding:11px 12px}
 #uk-dialog button[type=submit]{width:100%;margin-top:20px}
 #uk-reply:empty{display:none}
-body.uk-open{overflow:hidden}
-body.uk-open header{visibility:hidden}
-#uk-app.uk-expanded{position:fixed;inset:0;z-index:100;border:0;border-radius:0;overflow:auto;--height:calc(100dvh - 96px)}
 @media(max-width:930px){
   .uk-grid{grid-template-columns:minmax(0,1fr) 331px}
   .uk-filters select{width:150px}
   .uk-filters button{padding:0 10px;gap:4px}
-  .uk-heading{display:block}
-  .uk-heading>p{max-width:600px;margin-top:12px}
   .uk-map-tools{left:10px;top:10px;gap:4px}
   .uk-map-tools button{padding:0 11px}
   .uk-zoom{top:10px;right:10px}
 }
 @media(max-width:810px){
-  .uk-inner{width:calc(100% - 28px)}
   .uk-grid{grid-template-columns:1fr;gap:12px}
   .uk-scene{height:clamp(386px,55svh,540px)}
-  #uk-app{padding:8px;border-radius:18px}
   .uk-side{height:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto 302px;padding:0;min-width:0}
   .uk-cost{grid-row:1;margin:0 0 10px;padding:12px 14px}
   .uk-total{margin:10px 0 4px}
@@ -182,10 +166,6 @@ body.uk-open header{visibility:hidden}
   .uk-zoom button{height:39px;width:39px}
   .uk-notes{display:block;font-size:12px}
   .uk-notes p+p{margin-top:12px}
-  .uk-heading{margin:0 5px 22px}
-  .uk .uk-heading h2{font-size:clamp(36px,9.6vw,57px)}
-  .uk-heading .bb-kicker{font-size:14px}
-  #uk-app.uk-expanded .uk-scene{height:clamp(380px,calc(100dvh - 314px),780px)}
   .uk-side .uk-row{padding-left:6px;padding-right:6px}
 }
 @media(max-width:700px){

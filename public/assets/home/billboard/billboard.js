@@ -17,7 +17,7 @@
  reduced.addEventListener('change',()=>{finish();if(replay)replay.hidden=reduced.matches});
  if('IntersectionObserver'in window&&!reduced.matches){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('bb-reveal');observer.unobserve(entry.target);}}),{threshold:.15});
-  root.querySelectorAll('.bb-map-frame,.bb-step-object').forEach(el=>observer.observe(el));
+  root.querySelectorAll('.bb-step-object').forEach(el=>observer.observe(el));
   const priceObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){start();priceObserver.disconnect();}}},{threshold:.45});
   if(loops[0]?.[0])priceObserver.observe(loops[0][0].parentElement);
  }

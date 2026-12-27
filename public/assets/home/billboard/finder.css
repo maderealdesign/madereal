@@ -1,0 +1,116 @@
+.billboard-page .uk{background:#f8f8f3;padding:clamp(42px,5vw,90px) 0}
+.finder{width:min(91%,1240px);margin:auto;display:grid;grid-template-columns:44% 56%;align-items:center;scroll-margin-top:120px}
+.finder-copy,.finder-visual{min-width:0}
+.finder-copy{grid-area:1/1}
+.finder-price,.finder-actions,.finder-meta,#finder-more,#finder-search{display:flex;align-items:center}
+.finder-price{gap:9px;font-size:clamp(17px,1.65vw,23px);letter-spacing:-.03em}
+.finder-price span:last-child::before{content:"·";margin-right:9px}
+.finder-price span:last-child{color:#555b4f;font-size:.78em;letter-spacing:-.015em}
+#finder-icon{display:flex}
+#finder-icon .uk-board{width:1.65em}
+#finder-name{margin:20px 0 12px;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(50px,7vw,97px)}
+#finder-name[data-length=mid]{font-size:clamp(45px,5.7vw,80px)}
+#finder-name[data-length=long]{font-size:clamp(37px,4.7vw,65px)}
+#finder-context{font-size:clamp(21px,2.15vw,31px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.finder-meta{flex-wrap:wrap;margin-top:4px;gap:2px 9px;font-size:clamp(15px,1.3vw,18px);color:#555b4f}
+#finder-distance:not(:empty)::before{content:"·";margin-right:9px}
+#finder-warning{margin-top:6px;font-size:14px;color:#755416}
+.finder-actions{gap:12px;margin:clamp(21px,2.5vw,35px) 0 10px;--button:clamp(52px,5vw,66px)}
+#finder-more,#finder-street{height:var(--button);border-radius:100px;transition:background .18s,transform .18s}
+#finder-more{gap:22px;font-size:clamp(17px,1.65vw,22px);padding:0 25px;background:var(--bb-lime);letter-spacing:-.035em}
+#finder-more .ico{width:24px;height:24px;stroke-width:2.3}
+#finder-street{position:relative;display:grid;place-items:center;background:white;width:var(--button);box-shadow:var(--shadow);text-decoration:none}
+#finder-street .ico{width:27px;height:27px;stroke-width:1.9}
+#finder-street span{position:absolute;white-space:nowrap;bottom:calc(100% + 8px);padding:8px 12px;border-radius:30px;background:var(--ink);color:white;font-size:13px;opacity:0;visibility:hidden;transition:opacity .18s}
+#finder-street:is(:hover,:focus-visible) span{opacity:1;visibility:visible}
+#finder-more:hover,#finder-street:hover{background:#c4ed49;transform:translateY(-2px)}
+#finder-review{font-size:16px;min-height:42px;letter-spacing:-.025em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a5ad97;overflow-wrap:anywhere}
+#finder-review:hover{text-decoration-color:currentColor}
+#finder-search{position:relative;z-index:1;width:min(95%,375px);margin:0 auto;background:white;padding:7px 7px 7px 20px;gap:12px;border-radius:50px;box-shadow:0 5px 24px #27302112,0 1px 4px #2730210a}
+#finder-search:focus-within{box-shadow:0 0 0 2px #6e891d,0 6px 22px #27302112}
+#finder-search .ico{width:22px;height:22px;flex-shrink:0}
+#finder-input{flex:1;width:100%;font-size:17px;outline:none;font-weight:500;letter-spacing:-.025em}
+#finder-input::placeholder{color:#555b4f;opacity:1}
+#finder-search button[type=submit]{display:grid;place-items:center;background:var(--bb-lime);width:44px;height:44px;border-radius:50%;flex-shrink:0}
+#finder-search button[type=submit]:hover{background:#b9e239}
+#finder-places,#finder-status{position:absolute;inset:calc(100% + 9px) 0 auto;border-radius:22px;background:white;box-shadow:0 12px 40px #27302120;padding:7px}
+#finder-status{padding:14px 18px;font-size:15px}
+#finder-places button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:16px;padding:12px 15px;width:100%;border-radius:15px}
+#finder-places small{font-weight:500;text-align:right;color:#53584e}
+#finder-places button:is(:hover,[aria-selected=true]){background:#effbcf}
+
+/* The map and pin share a square projection at every breakpoint. */
+#finder-map{position:relative;width:min(100%,650px,67svh);aspect-ratio:1;margin:6px auto 0;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+#finder-map.ready{cursor:crosshair}
+#finder-map img{display:block;width:100%;height:auto;pointer-events:none}
+.finder-cities{position:absolute;inset:0;pointer-events:none}
+.finder-cities span{position:absolute;font-size:clamp(11px,1vw,14px);font-weight:700;letter-spacing:-.02em;color:#51564f;text-shadow:0 0 3px white,0 1px 4px white,0 0 10px white;pointer-events:auto;cursor:pointer;padding:6px 7px}
+.finder-cities span:hover{color:black;text-decoration:underline}
+.finder-cities span::before{content:"";position:absolute;width:5px;height:5px;background:#656a62;top:50%;margin-top:-2.5px;border-radius:50%;box-shadow:0 0 0 1.5px #fffd}
+.finder-cities .west{transform:translate(-100%,-50%)}
+.finder-cities .west::before{right:-2.5px}
+.finder-cities .east{transform:translateY(-50%)}
+.finder-cities .east::before{left:-2.5px}
+#finder-pin{position:absolute;transform:translate(-50%,-100%);width:clamp(40px,4vw,58px);aspect-ratio:62/77;touch-action:none;cursor:grab;line-height:1}
+#finder-pin:disabled{display:none}
+.finder-drop{display:block;width:100%;filter:drop-shadow(4px 6px 5px #30331040);transform-origin:50% 100%;transition:transform .2s}
+#finder-pin::before{content:"";position:absolute;bottom:-7%;left:20%;width:60%;height:16%;background:#252e0f4d;border-radius:50%;filter:blur(3px)}
+#finder-pin span{position:absolute;left:95%;top:12%;display:block;font-size:clamp(13px,1.1vw,16px);font-weight:700;white-space:nowrap;background:white;border-radius:30px;padding:12px 17px;box-shadow:0 6px 25px #33372526;max-width:145px;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+#finder-pin.flip span{left:auto;right:95%}
+#finder-pin.down{transform:translate(-50%,0)}
+#finder-pin.down .finder-drop{rotate:180deg;transform-origin:center}
+#finder-pin.down::before{bottom:auto;top:-7%}
+#finder-pin.down span{top:30%}
+#finder-pin.silent:not(:is(:hover,:focus-visible)) span,#finder-map.held #finder-pin span{opacity:0;pointer-events:none}
+#finder-map.held,#finder-map.held *{cursor:grabbing}
+#finder-pin:hover .finder-drop,#finder-map.held .finder-drop{transform:scale(1.09)}
+
+body:has(#uk-planner[open],#uk-dialog[open]){overflow:hidden}
+#uk-planner{background:white;margin:auto;border:0;border-radius:24px;width:min(96vw,1450px);max-width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:0 18px 20px;color:var(--ink)}
+#uk-planner::backdrop{background:#1619178c;backdrop-filter:blur(5px)}
+.uk-heading{position:sticky;top:0;z-index:10;background:white;display:flex;align-items:center;justify-content:space-between;padding:14px 2px}
+#uk-title{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.05em}
+#uk-done{display:flex;align-items:center;gap:12px;padding:0 16px;height:40px;background:#f1f3ef;border-radius:32px}
+#uk-done span{font-size:22px}
+#uk-done:hover{background:var(--bb-lime)}
+#uk-app{box-shadow:none;border:none;padding:0;--height:clamp(508px,calc(94dvh - 154px),780px)}
+@media(max-width:810px){
+  #uk-planner{width:100vw;max-height:98dvh;padding:0 10px 16px;border-radius:17px}
+  .uk-heading{padding:9px 2px}
+  #uk-planner .uk-scene{height:clamp(326px,46svh,465px)}
+}
+@media(max-width:740px){
+  .billboard-page .uk{padding:32px 0 38px}
+  .finder{grid-template-columns:100%;width:min(90%,510px);scroll-margin-top:94px}
+  .finder-copy{grid-area:2/1;text-align:center}
+  .finder-visual{grid-row:1}
+  #finder-search{width:min(100%,370px);padding:5px 5px 5px 15px;gap:9px}
+  #finder-input{font-size:16px}
+  #finder-map{width:min(100%,46svh);margin:4px auto}
+  #finder-pin{width:36px}
+  #finder-pin span{padding:10px 12px;max-width:min(120px,31vw);display:block}
+  .finder-cities span{font-size:11px}
+  .finder-actions,.finder-meta,.finder-price{justify-content:center}
+  #finder-name{font-size:clamp(35px,10.8vw,53px);margin:10px 0 6px}
+  #finder-name[data-length=mid]{font-size:clamp(33px,9.6vw,47px)}
+  #finder-name[data-length=long]{font-size:clamp(29px,8.6vw,43px)}
+  #finder-context{font-size:20px}
+  .finder-meta{font-size:14px;gap:2px 7px}
+  .finder-actions{margin:18px 0 5px;gap:10px}
+  #finder-more{padding:0 20px;gap:14px}
+  #finder-street span{right:0}
+  #finder-review{font-size:15px}
+}
+@media(max-width:369px){
+  .finder-price{gap:6px;font-size:16px}
+  .finder-meta{font-size:13px}
+}
+@media(max-width:740px) and (max-height:700px){
+  .billboard-page .uk{padding:17px 0}
+  #finder-map{width:min(100%,39svh)}
+  .finder-actions{margin-top:12px}
+  #finder-pin{width:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  #finder-more,#finder-street,.finder-drop,#finder-pin span{transition:none}
+}

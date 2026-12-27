@@ -1,3 +1,5 @@
+import {finder} from './finder.js';
+import {locate} from './finder-geo.js';
 import {Campaign,getScreens,street,csv} from './campaign.js';
 
 const el = id=>document.getElementById('uk-'+id);
@@ -15,18 +17,58 @@ function css() {
 }
 async function start() {
   try {
-    const [directory,places,land,{createMap}]=await Promise.all([
-      json('screens.json'),json('places.json'),json('isles.json'),import('./screen-map.js'),
-      css(),import('./lib/leaflet.js'),import('./lib/supercluster.js')
-    ]);
-    el('app').hidden=false;
-    mount(directory,places,land,createMap);
-    el('loading').hidden=true;
+    const [directory,places]=await Promise.all([json('screens.json'),json('places.json')]);
+    const plan=new Campaign(getScreens(directory));
+    const enquire=setupEnquiry(plan);
+    let controls,loading=false;
+    const modal=el('planner');
+    function ask(s) {
+      const single=new Campaign([s]);
+      single.frequency=plan.frequency;
+      single.periods=plan.periods;
+      single.include([s]);
+      enquire(single);
+    }
+    async function openCampaign(s) {
+      if(loading||modal.open)return;
+      if(s&&!plan.selected.has(s))plan.include([s]);
+      modal.showModal();
+      modal.scrollTop=0;
+      if(!controls) {
+        loading=true;
+        try {
+          const [land,{createMap}]=await Promise.all([
+            json('isles.json'),import('./screen-map.js?v=2'),
+            css(),import('./lib/leaflet.js'),import('./lib/supercluster.js')
+          ]);
+          if(!modal.open)return;
+          el('app').hidden=false;
+          el('loading').hidden=true;
+          controls=mount(directory,places,land,createMap,plan);
+        } catch(error) {
+          console.error('Campaign map',error);
+          el('app').hidden=true;
+          el('loading').hidden=false;
+          el('loading').innerHTML='The full map could not load. <a href="https://wa.me/message/6KIH4X5JNMV7F1">Ask Dom for help</a>.';
+          return;
+        } finally {loading=false}
+      }
+      controls(s);
+    }
+    const refresh=finder({plan,places,board,openCampaign,ask});
+    el('done').onclick=()=>modal.close();
+    modal.onclose=refresh;
+    modal.addEventListener('click',e=>{
+      if(e.target!==modal)return;
+      const box=modal.getBoundingClientRect();
+      if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close();
+    });
   } catch(error) {
-    console.error('UK map',error);
-    el('app').hidden=true;
-    el('loading').innerHTML='The map could not load. <button type="button">Try again</button> or <a href="https://wa.me/message/6KIH4X5JNMV7F1">ask Dom for help</a>.';
-    el('loading').querySelector('button').onclick=()=>location.reload();
+    console.error('UK finder',error);
+    const status=document.getElementById('finder-status');
+    status.hidden=false;
+    status.innerHTML='The directory could not load. <button type="button">Try again</button>';
+    status.querySelector('button').onclick=()=>location.reload();
   }
 }
 const target=document.getElementById('nationwide');
@@ -48,8 +90,8 @@ function board(format) {
       <path stroke="#171a14" stroke-width="2.6" fill="none" d="${wide?'M7 8h19M7 13h15M7 18h12M31 15h10m-5-5 5 5-5 5':'M7 9h12M7 14h10M7 19h7M9 27h10m-4-4 4 4-4 4'}"/>
     </g></svg>`;
 }
-function mount(directory,places,land,createMap) {
-  const screens=getScreens(directory), plan=new Campaign(screens);
+function mount(directory,places,land,createMap,plan) {
+  const screens=plan.screens;
   const byId=new Map(screens.map(s=>[s.id,s]));
   for(const s of screens) s.search=norm(`${s.address} ${s.id} ${s.owner}`);
   let selectedTab=false, display=[], visible=[], viewportOnly=false;
@@ -191,7 +233,15 @@ function mount(directory,places,land,createMap) {
   };
   el('coverage').innerHTML=`<b>${num(screens.length)} screens across ${directory.owners.length} providers.</b> Locations from <a href="https://www.route.org.uk/inventory.php">Route Research</a> (${esc(directory.release)}, ${esc(directory.quarter)}), <a href="https://alightmedia.com/locations">Alight Media</a> and <a href="https://www.outdoorplatform.co.uk/locations/">Outdoor Platform</a>. Coverage varies, especially in Northern Ireland. UK places adapted from <a href="https://www.geonames.org/export/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).`;
   setupSearch(plan,places,map);
-  setupEnquiry(plan);
+  return s=>{
+    if(s && (!plan.formats.has(s.format) || (plan.owner && plan.owner!==s.owner))) {
+      // Preserve filtered areas and their prices. An explicit pick remains
+      // selectable even when hidden by the active map filter.
+      map.notify('This board is selected. Change the map filters to see it.');
+    }
+    map.resume(s);
+    tab(plan.selected.size>0);
+  };
 }
 function setupSearch(plan,places,map) {
   const query=el('query'),results=el('results');
@@ -247,11 +297,9 @@ function setupSearch(plan,places,map) {
     const request=++stamp;
     results.innerHTML='<p>Looking up postcode…</p>';
     try {
-      const res=await fetch('https://api.postcodes.io/postcodes/'+item.name,{signal:AbortSignal.timeout(7000)});
-      const {result:r}=await res.json();
-      if(!r?.latitude || !r?.longitude) throw Error();
+      const found=await locate(item.name,AbortSignal.timeout(7000));
       if(stamp!==request)return;
-      options[i]={name:r.postcode,lat:r.latitude,lng:r.longitude,postcode:true};
+      options[i]=found;
       choose(i);
     }catch {
       if(stamp===request)results.innerHTML='<p>Couldn’t find that postcode. Try the town, street or screen ID.</p>';
@@ -272,10 +320,12 @@ function setupSearch(plan,places,map) {
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.uk-search'))close()});
   document.addEventListener('focusin',e=>{if(!e.target.closest('.uk-search'))close()});
 }
-function setupEnquiry(plan) {
+function setupEnquiry(campaign) {
+  let plan=campaign;
   const dialog=el('dialog'),form=dialog.querySelector('form');
   const fileForPlan=()=>new File([csv(plan)],'MadeReal-'+plan.selected.size+'-screens.csv',{type:'text/csv;charset=utf-8'});
   el('csv').onclick=()=>{
+    plan=campaign;
     const data=fileForPlan(),a=document.createElement('a');
     a.href=URL.createObjectURL(data);
     a.download=data.name;
@@ -283,13 +333,16 @@ function setupEnquiry(plan) {
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   };
   el('close').onclick=()=>dialog.close();
-  el('enquire').onclick=()=>{
+  el('enquire').onclick=()=>show(campaign);
+  function show(selection) {
+    plan=selection;
     form.hidden=false;
     el('recap').textContent=`${num(plan.selected.size)} ${plan.selected.size===1?'screen':'screens'} · ${plan.weeks} weeks · ${plan.schedule} · £${num(plan.total)} estimated`;
     form.elements.start.min=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/London'});
     el('reply').textContent='';
+    if(plan.selected.size===1)el('recap').textContent+=' · '+plan.selected.values().next().value.address;
     dialog.showModal();
-  };
+  }
   form.onsubmit=async e=>{
     e.preventDefault();
     const submit=form.querySelector('[type=submit]');
@@ -312,4 +365,5 @@ function setupEnquiry(plan) {
       el('reply').innerHTML='We couldn’t confirm delivery. Download your CSV and email it to <a href="mailto:maderealdesign@gmail.com">maderealdesign@gmail.com</a>.';
     }finally {submit.disabled=false}
   };
+  return show;
 }

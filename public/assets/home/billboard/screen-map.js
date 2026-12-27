@@ -3,7 +3,7 @@ import {miles,edgeOf} from './campaign.js';
 export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onArea}) {
   const L=window.L;
   const root=el('map');
-  const map=L.map(root,{minZoom:4.5,maxZoom:19,zoomSnap:.25,zoomDelta:1,zoomControl:false,scrollWheelZoom:false,
+  const map=L.map(root,{minZoom:4.5,maxZoom:19,zoomSnap:.25,zoomDelta:1,zoomControl:false,scrollWheelZoom:true,
     zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,maxBounds:[[44,-19],[67,10]],maxBoundsViscosity:1});
   map.attributionControl.setPrefix(false);
   const overview=L.geoJSON(land,{interactive:false,style:f=>({stroke:true,weight:1.2,color:'#bbcdc5',
@@ -173,13 +173,7 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
     if(dropping) add({lat:53.85713,lng:-2.16851});
   };
   function scrollToMap() {
-    const r=root.getBoundingClientRect();
-    if(el('app').classList.contains('uk-expanded')){
-      el('app').scrollTop=0;
-    } else if(r.top<80 || r.bottom>innerHeight || el('app').getBoundingClientRect().top<84) {
-      const offset=innerWidth<=810?78:95;
-      window.scrollBy(0,el('app').getBoundingClientRect().top-offset);
-    }
+    el('planner').scrollTop=0;
   }
   function show(s) {
     stopDrop();
@@ -330,24 +324,17 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   function filter() {
     map.closePopup();index();refreshView();areaInfo();
   }
-  const expand=el('big');
-  expand.onclick=()=>{
-    const big=el('app').classList.toggle('uk-expanded');
-    document.body.classList.toggle('uk-open',big);
-    expand.setAttribute('aria-pressed',big);
-    expand.title=big?'Close expanded view':'Expand planner';
-    expand.setAttribute('aria-label',expand.title);
-    expand.firstElementChild.innerHTML=big?'<path d="m5 5 14 14m0-14L5 19"/>':'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>';
-    map.scrollWheelZoom[big?'enable':'disable']();
-    map.invalidateSize({animate:false});
-    if(map.getZoom()<=lastZoom)uk();
-  };
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!el('dialog').open){
-      if(dropping)stopDrop();
-      else if(el('app').classList.contains('uk-expanded'))expand.click();
-    }
+  const dialog=el('planner');
+  dialog.addEventListener('cancel',event=>{
+    if(dropping){event.preventDefault();stopDrop()}
   });
-  new ResizeObserver(()=>map.invalidateSize({animate:false})).observe(root);
-  return {notify,filter,show,find,clear,update,add,dropping:()=>dropping};
+  dialog.addEventListener('close',()=>{map.closePopup();stopDrop()});
+  function resume(s) {
+    map.invalidateSize({animate:false});
+    if(s)map.setView(s,14,{animate:false});
+    refreshView();
+    update();
+  }
+  new ResizeObserver(()=>{if(dialog.open)map.invalidateSize({animate:false})}).observe(root);
+  return {notify,filter,show,find,clear,update,add,resume,dropping:()=>dropping};
 }
