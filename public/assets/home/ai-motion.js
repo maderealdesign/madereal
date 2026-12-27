@@ -1,13 +1,13 @@
-// Scroll is the playhead. Each native sticky scene has its own visual story.
-// No timers, forced scrolling, wheel or touch interception, or autoplay.
+// Each scene plays once on entering the viewport, independent of scrolling.
+// Natural page flow, no pinned scenes, no scroll listeners.
 (() => {
   const page = document.querySelector('.ai-page');
   const tracks = [...document.querySelectorAll('.story-track')];
   const mode = document.querySelector('.story-mode');
-  if (!page || !tracks.length || !mode || !CSS.supports('position','sticky')) return;
+  if (!page || !tracks.length || !mode || !('IntersectionObserver' in window)) return;
   const mobile = matchMedia('(max-width:850px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  let optedOut = false, raf = 0, resizeRaf = 0;
+  let optedOut = false, raf = 0;
   const clamp = n => Math.max(0, Math.min(1,n));
   const phase = (p, a, b) => clamp((p-a)/(b-a));
   const ease = n => n*n*(3-2*n);
@@ -26,7 +26,7 @@
       case 3: return [...list(scene,'.mf-stars i',.06,.18,.07,{scale:.5}),...list(scene,'.google-reply',.46,.82,0,{wipe:true,y:12})];
       case 4: return [...list(scene,'.followup-status',.08,.30,0,{highlight:true}),...list(scene,'.followup-thread',.49,.83,0,{x:65})];
       case 5: return [...list(scene,'.trade-ad-top',.28,.56,0,{y:-22}),...list(scene,'.trade-ad-foot',.48,.68,0,{y:15}),...list(scene,'.mf-post-caption',.68,.86,0,{y:16})];
-      case 6: return [...list(scene,'.cal-event',.16,.29,.105,{scale:.22,y:-12}),...list(scene,'.cal-reminder',.72,.86,0,{y:10})];
+      case 6: return [...list(scene,'.cal-event',.12,.23,.09,{scale:.22,y:-12}),...list(scene,'.cal-reminder',.72,.86,0,{y:10})];
       case 7: return [...list(scene,'.mf-wave',.04,.42,0,{wave:true}),...list(scene,'.call-whatsapp',.46,.64,0,{y:15}),...list(scene,'.call-task',.61,.71,.085,{x:16})];
       default: return [];
     }
@@ -51,15 +51,15 @@
     return {track,scene,art,prompt,artifact,visual,guide,guideLabel,chars:[...text],parts,index,pinned:false,travel:0,lift:0,last:-1,lastCount:-1,lastLabel:''};
   });
   function update(state,p) {
-    if(Math.abs(p-state.last)<.0002) return;
+    if(p!==1&&Math.abs(p-state.last)<.0002) return;
     state.last=p;
     const style=state.scene.style;
-    const typing = state.index===2 ? phase(p,0,.18) : 1;
+    const typing = 1;
     const show = range(p,.04,.60);
     const ready=range(p,.83,.96);
     const count=Math.min(state.chars.length,Math.floor(state.chars.length*typing));
     if(count!==state.lastCount){state.visual.textContent=state.chars.slice(0,count).join('');state.lastCount=count;}
-    state.visual.classList.toggle('typing',state.index===2&&p<.18);
+    state.visual.classList.toggle('typing',false);
     style.setProperty('--story-p',p.toFixed(4));
     style.setProperty('--sent',range(p,.05,.22).toFixed(3));
     style.setProperty('--lid',((1-range(p,0,.39))*-76).toFixed(2)+'deg');
@@ -80,45 +80,57 @@
     const label='';
     if(label!==state.lastLabel){state.guideLabel.textContent=label;state.lastLabel=label;}
   }
-  function paint() {
+  // A scene plays continuously when the reader stops scrolling. Completed content
+  // stays visible; exiting the viewport resets only when fully offscreen.
+  const duration=[2100,2400,2300,2100,2000,2200,2100,2300];
+  function tick(now){
     raf=0;
-    // Read all scroll track geometry before writing styles; native scrolling stays responsive.
-    const positions=states.filter(s=>s.pinned).map(s=>[s,clamp(-s.track.getBoundingClientRect().top/s.travel)]);
-    for(const [state,p] of positions) update(state,p);
+    let active=false;
+    for(const state of states){
+      if(!state.playing)continue;
+      if(state.started===null)state.started=now;
+      const p=clamp((now-state.started)/duration[state.index]);
+      update(state,p);
+      if(p>=1){state.playing=false;state.complete=true;}
+      else active=true;
+    }
+    if(active)raf=requestAnimationFrame(tick);
   }
-  function request(){if(!raf)raf=requestAnimationFrame(paint);}
-  function configure() {
-    resizeRaf=0;
+  function start(state){
+    if(state.playing||state.complete)return;
+    state.track.classList.add('story-playing');
+    state.scene.classList.add('scene-arrived');
+    state.last=-1;
+    update(state,0);
+    state.started=null;
+    state.playing=true;
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  function reset(state){
+    state.playing=false;state.complete=false;state.last=-1;state.started=null;
+    state.track.classList.remove('story-playing');
+    state.scene.classList.remove('scene-arrived','scene-leaving');
+  }
+  const observer=new IntersectionObserver(entries=>{
+    if(!mobile.matches||reduced.matches||optedOut)return;
+    for(const entry of entries){
+      const state=states.find(s=>s.track===entry.target);
+      if(!entry.isIntersecting){reset(state);continue;}
+      if(entry.intersectionRatio>=.18){state.scene.classList.remove('scene-leaving');start(state);}
+      else if(state.complete)state.scene.classList.add('scene-leaving');
+    }
+  },{threshold:[0,.18,.5]});
+  function configure(){
     const active=mobile.matches&&!reduced.matches&&!optedOut;
+    page.classList.toggle('story-on',active);
     mode.hidden=!mobile.matches||reduced.matches;
     mode.textContent=optedOut?'Enable animations':'Skip animations';
-    page.classList.toggle('story-on',active);
-    // Measure laid-out scene, not transforms. A short/large-text viewport can always scroll normally.
-    const viewport=window.innerHeight||document.documentElement.clientHeight;
-    for(const state of states){
-      const h=state.scene.offsetHeight;
-      const canPin=active&&h<=viewport+3&&viewport>=580;
-      if(canPin){
-        state.travel=Math.max(310,Math.round(h*[.62,.68,.72,.53,.61,.76,.63,.65][state.index]));
-        state.lift=Math.max(55,Math.min(210,state.art.offsetHeight/2-state.prompt.offsetHeight/2-10));
-        state.track.style.setProperty('--story-track-height',(h+state.travel)+'px');
-        state.pinned=true;state.track.classList.add('story-pinned');state.guide.hidden=false;
-        state.last=-1;
-      } else {
-        state.pinned=false;state.track.classList.remove('story-pinned');
-        state.track.style.removeProperty('--story-track-height');
-        state.guide.hidden=true;
-      }
-    }
-    paint();
+    observer.disconnect();
+    for(const state of states){ reset(state);state.guide.hidden=true;if(active)observer.observe(state.track); }
+    if(!active&&raf){cancelAnimationFrame(raf);raf=0;}
   }
-  function scheduleResize(){if(!resizeRaf)resizeRaf=requestAnimationFrame(configure);}
   mode.addEventListener('click',()=>{optedOut=!optedOut;configure();});
-  mobile.addEventListener('change',scheduleResize);
-  reduced.addEventListener('change',scheduleResize);
-  window.addEventListener('scroll',request,{passive:true});
-  window.addEventListener('resize',scheduleResize,{passive:true});
-  if('ResizeObserver' in window){const ro=new ResizeObserver(scheduleResize);for(const state of states)ro.observe(state.scene);}
-  if(document.fonts?.ready)document.fonts.ready.then(scheduleResize);
+  mobile.addEventListener('change',configure);
+  reduced.addEventListener('change',configure);
   configure();
 })();
