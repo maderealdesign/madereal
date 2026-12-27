@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {layout, site} from '../components.mjs';
+import {colneOffer} from './colne-offer.mjs';
 import {seoContent, plans} from './plans.mjs';
 
 const partial = name => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -119,11 +120,13 @@ export function billboardPage() {
   return layout({
     path,
     title: 'Digital Billboard Advertising in Colne from £300 | MadeReal',
-    description: 'Advertise on the A56 in Colne from £300 for two weeks. Explore our UK map, select D48 billboards and D6 screens, and estimate your campaign cost.',
+    description: 'Advertise on Skipton Road in Colne from £300 for two weeks. See the A56 billboard in Street View, choose your frequency or plan a wider UK campaign.',
     breadcrumbs: [{name:'Billboard advertising',url:path}],
-    customHead: head + '<link rel="stylesheet" href="/assets/home/billboard/billboard.css?v=3"><link rel="stylesheet" href="/assets/home/billboard/planner.css?v=3"><link rel="stylesheet" href="/assets/home/billboard/finder.css?v=3"><script defer src="/assets/home/billboard/billboard.js?v=2"></script><script type="module" src="/assets/home/billboard/planner.js?v=3"></script>',
+    customHead: head + '<link rel="stylesheet" href="/assets/home/billboard/billboard.css?v=4"><link rel="stylesheet" href="/assets/home/billboard/planner.css?v=3"><link rel="stylesheet" href="/assets/home/billboard/finder.css?v=3"><script defer src="/assets/home/billboard/billboard.js?v=4"></script><script type="module" src="/assets/home/billboard/planner.js?v=3"></script>',
     body: homeLinks(header).replace('href="/#preview">Free preview', 'href="https://wa.me/message/6KIH4X5JNMV7F1">WhatsApp Dom')
-      + partial('billboards.html').replace('<!-- UK planner -->', partial('planner.html'))
+      + partial('billboards.html')
+        .replace('<!-- Colne offer -->', colneOffer(site.whatsappLink))
+        .replace('<!-- UK planner -->', partial('planner.html'))
       + homeLinks(footer).replace('<div id="preview"></div>','').replace('href="/">Back to top','href="#top">Back to top')
         .replace('Websites for local businesses.','Design and advertising for local businesses.')
         .replace('Get your free homepage preview.','Ask about billboard availability.')
