@@ -24,10 +24,10 @@
       case 1: return list(scene,'.laptop-change',.49,.78,0,{x:70,wipe:true});
       case 2: return [...list(scene,'.paper-line',.33,.48,.15,{y:8}),...list(scene,'.paper-total',.70,.88,0,{scale:.86})];
       case 3: return [...list(scene,'.mf-stars i',.06,.18,.07,{scale:.5}),...list(scene,'.google-reply',.46,.82,0,{wipe:true,y:12})];
-      case 4: return [...list(scene,'.followup-status',.08,.30,0,{highlight:true}),...list(scene,'.followup-thread',.49,.83,0,{x:65})];
-      case 5: return [...list(scene,'.trade-ad-top',.28,.56,0,{y:-22}),...list(scene,'.trade-ad-foot',.48,.68,0,{y:15}),...list(scene,'.mf-post-caption',.68,.86,0,{y:16})];
-      case 6: return [...list(scene,'.cal-event',.12,.23,.09,{scale:.22,y:-12}),...list(scene,'.cal-reminder',.72,.86,0,{y:10})];
-      case 7: return [...list(scene,'.mf-wave',.04,.42,0,{wave:true}),...list(scene,'.call-whatsapp',.46,.64,0,{y:15}),...list(scene,'.call-task',.61,.71,.085,{x:16})];
+      case 4: return [...list(scene,'.followup-thread',.30,.66,0,{x:28}),...list(scene,'.example-draft',.68,.88,0,{y:8})];
+      case 5: return [...list(scene,'.premium-brand',.12,.4,0,{y:-8}),...list(scene,'.premium-ad-title',.30,.68,0,{y:18}),...list(scene,'.premium-ad-cta',.66,.88,0,{y:10})];
+      case 6: return list(scene,'.morning-notification',.38,.78,0,{y:-24,scale:.94});
+      case 7: return [...list(scene,'.call-received',.04,.30,0,{scale:.92}),...list(scene,'.call-summary',.30,.55,0,{y:15}),...list(scene,'.call-task',.50,.66,.09,{x:8})];
       default: return [];
     }
   }
