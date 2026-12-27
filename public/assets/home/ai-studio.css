@@ -1,0 +1,143 @@
+.ai-page .studio {
+  --paper: #fff;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow: clip;
+  background: var(--paper);
+  color: #090909;
+  text-align: center;
+  padding-top: clamp(46px, 12vw, 84px);
+  scroll-margin-top: 80px;
+}
+.ai-page .studio-mail { --paper: #e5f0d1 }
+.ai-page .studio-site { --paper: #e6dafe }
+.ai-page .studio-invoice { --paper: #ffedbd }
+.ai-page .studio-social { --paper: #ffd5bf }
+.ai-page .studio-copy { width: 100%; position: relative; z-index: 1 }
+.ai-page .studio h3, .ai-page .studio h1 {
+  font: 700 clamp(30px, 10.5vw, 68px)/.98 DM, sans-serif;
+  text-transform: none;
+  letter-spacing: -.067em;
+  color: inherit;
+  margin: 0;
+  text-wrap: balance;
+}
+.ai-page .studio-social h3 { font-size: clamp(28px, 9.5vw, 62px) }
+.ai-page .studio .studio-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: .68em;
+  background: white;
+  color: #101010;
+  font-size: clamp(11px, 3.55vw, 21px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+  max-width: 94%;
+  border-radius: 1.12em;
+  padding: .52em .85em;
+  margin: clamp(24px, 6.5vw, 42px) auto 0;
+  box-shadow: 0 9px 25px #28201d0a;
+}
+.studio-wa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.85em;
+  aspect-ratio: 1;
+  color: white;
+  background: #059548;
+  border-radius: 50%;
+}
+.studio-wa svg, .studio-answer > svg {
+  width: 70%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.studio-answer > svg { flex: none; width: 1.06em; color: #008e50; stroke-width: 2.6 }
+.ai-page .studio > img {
+  display: block;
+  width: min(100%, 660px);
+  height: auto;
+  margin-top: 10px;
+  mask-image: linear-gradient(transparent, black 2%);
+}
+.ai-page .studio-hero { padding-top: 108px }
+.studio-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7em;
+  font-size: clamp(10px, 2.65vw, 14px);
+  letter-spacing: .15em;
+  color: #505050;
+  font-weight: 700;
+}
+.studio-label .dot { width: .9em; height: .9em; background: #8cc500; border-radius: 50% }
+.ai-page .studio h1 { font-size: min(14vw, 94px); margin: .4em 0 .3em; line-height: .93 }
+.ai-page .studio h1 em { font-style: normal; position: relative; color: inherit }
+.ai-page .studio h1 em::after {
+  content: "";
+  position: absolute;
+  inset: auto 1% 8%;
+  height: .085em;
+  border-radius: 50%;
+  transform: rotate(-1deg);
+  background: #c1fc29;
+  z-index: -1;
+}
+.ai-page .studio-hero p { color: #515151; margin: 0 auto; font-size: min(4.17vw,22px); letter-spacing: -.035em }
+.ai-page .studio-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  font-size: clamp(17px,4.9vw,24px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  font-weight: 700;
+  background: #c4fa37;
+  color: black;
+  padding: .72em 1.24em;
+  border-radius: 1.2em;
+  margin: 1em auto .4em;
+  text-decoration: none;
+}
+.studio-cta:hover, .studio-cta:focus-visible { filter: brightness(.93) }
+@media (min-width: 851px) {
+  .ai-page .studio {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 max(0px, (100vw - 1520px)/2);
+  }
+  .ai-page .studio-hero { padding-top: 84px }
+  .ai-page .studio-copy { padding-block: 60px }
+  .ai-page .studio h3 { font-size: min(5.35vw, 82px) }
+  .ai-page .studio-social h3 { font-size: min(4.95vw, 75px) }
+  .ai-page .studio h1 { font-size: min(7vw, 106px) }
+  .ai-page .studio-hero p { font-size: min(2vw, 26px) }
+  .ai-page .studio .studio-answer { font-size: min(1.7vw, 23px) }
+  .ai-page .studio > img {
+    width: 100%;
+    align-self: end;
+    margin-top: 6%;
+    mask-image: linear-gradient(90deg, transparent, black 3%), linear-gradient(transparent, black 2%);
+    mask-composite: intersect;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ai-page.story-on article.studio > img {
+      animation: studio-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+  @keyframes studio-arrive {
+    from { opacity: .4; transform: translateY(24px) scale(.97) }
+    to { opacity: 1; transform: none }
+  }
+}

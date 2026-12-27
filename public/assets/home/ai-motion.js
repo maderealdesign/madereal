@@ -31,7 +31,9 @@
       default: return [];
     }
   }
-  const states = tracks.map((track,index)=>{
+  // Keep scene timings stable when illustrated panels replace interactive scenes.
+  const states = tracks.map(track=>{
+    const index = [...track.parentElement.children].indexOf(track);
     const scene=track.querySelector('.motion-feature'), art=scene.querySelector('.mf-art');
     const prompt=scene.querySelector('.mf-request'), artifact=scene.querySelector('.mf-enter');
     const guide=scene.querySelector('.story-guide'), guideLabel=guide.querySelector('.story-guide-label');
