@@ -23,7 +23,7 @@ for(const f of htmlFiles){
  if(noindex!==(preview||utility.has(route)||hidden.has(route)))errors.push(route+' robots meta disagrees with build mode');
  if(!utility.has(route)&&!hidden.has(route)&&!sitemapRoutes.has(route))errors.push(route+' missing from sitemap');
  if(hidden.has(route)&&sitemapRoutes.has(route))errors.push(route+' hidden route appears in sitemap');
- for(const m of html.matchAll(/<source[^>]*(?:srcset|data-srcset)="(\/[^"]+)"/g))if(!fs.existsSync(path.join(root,m[1])))errors.push(route+' missing responsive image '+m[1]);
+ for(const m of html.matchAll(/<source[^>]*(?:srcset|data-srcset)="(\/[^"]+)"/g))if(!fs.existsSync(path.join(root,m[1].split(/[?#]/,1)[0])))errors.push(route+' missing responsive image '+m[1]);
 }
 if(!preview&&!robots.includes('Sitemap: https://madereal.uk/sitemap.xml'))errors.push('Production robots missing sitemap declaration');
 if(production){

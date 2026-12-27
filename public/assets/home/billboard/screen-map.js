@@ -6,8 +6,19 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   const map=L.map(root,{minZoom:4.5,maxZoom:19,zoomSnap:.25,zoomDelta:1,zoomControl:false,scrollWheelZoom:true,
     zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,maxBounds:[[44,-19],[67,10]],maxBoundsViscosity:1});
   map.attributionControl.setPrefix(false);
+  // Centre the chosen site in the unobscured part of the map, including when
+  // the floating list is docked on the right. Mobile stacks the list below.
+  const side=el('app').querySelector('.uk-side');
+  function inset() {
+    const panel=side.getBoundingClientRect(),scene=root.getBoundingClientRect();
+    return Math.round(panel.left>scene.left+100 ? Math.max(0,scene.right-panel.left+15):0);
+  }
+  function centre(point,zoom) {
+    const origin=map.project(L.latLng(point),zoom).add([inset()/2,0]);
+    map.setView(map.unproject(origin,zoom),zoom,{animate:false});
+  }
   const overview=L.geoJSON(land,{interactive:false,style:f=>({stroke:true,weight:1.2,color:'#bbcdc5',
-    fillColor:f.id==='826'?'#fdfdf7':'#e8efea',fillOpacity:1})});
+    fillColor:f.id==='826'?'#fffefa':'#e4e3df',fillOpacity:1})});
   const roads=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxNativeZoom:19,maxZoom:19,noWrap:true,keepBuffer:2,
     attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -110,7 +121,7 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
     shown=items;
     const small=map.getSize().x<480;
     popup=L.popup({minWidth:Math.min(255,map.getSize().x-60),maxWidth:Math.min(312,map.getSize().x-42),
-      autoPanPaddingTopLeft:[8,63],autoPanPaddingBottomRight:[8,active?108:23],
+      autoPanPaddingTopLeft:[8,63],autoPanPaddingBottomRight:[8+inset(),active?108:23],
       offset:[0,-14],className:'uk-popup',closeOnClick:false});
     popup.setLatLng(point).setContent(details(items)).openOn(map);
     const content=popup.getElement().querySelector('.uk-details');
@@ -131,13 +142,13 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
       const items=cluster?tree.getLeaves(f.id,Infinity).map(x=>x.properties.s):[f.properties.s];
       const size=items.length>=1000?52:items.length>=100?44:items.length>=10?37:33;
       const badge=cluster?icon('uk-group',`<span>${num(items.length)}</span>`,size):
-        icon('uk-marker',board(items[0].format),42,38);
+        icon('uk-marker',board(items[0].format),32,42,[16,41]);
       const marker=pin([lat,lng],{icon:badge});
       marker.on('click',e=>{
         if(dropping)return add(cluster&&e.originalEvent?.clientX?map.mouseEventToLatLng(e.originalEvent):{lat,lng});
         if(cluster && z<19 && !items.every(s=>s.lat===items[0].lat&&s.lng===items[0].lng)) {
           map.closePopup();
-          map.setView([lat,lng],Math.min(19,Math.max(z+2,tree.getClusterExpansionZoom(f.id))));
+          centre([lat,lng],Math.min(19,Math.max(z+2,tree.getClusterExpansionZoom(f.id))));
         } else open(items,[lat,lng]);
       });
       marker.addTo(markers);
@@ -149,27 +160,34 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   function refreshView() {
     drawLand();
     drawMarkers();
-    onViewport(map.getBounds(),map.getZoom()<=lastZoom+.01 && map.getBounds().contains([[50.1,-6.67],[57.69,1.75]]));
+    const size=map.getSize();
+    const view=L.latLngBounds(map.containerPointToLatLng([0,0]),map.containerPointToLatLng([size.x-inset(),size.y]));
+    onViewport(view,map.getZoom()<=lastZoom+.01 && view.contains([[50.1,-6.67],[57.69,1.75]]));
     el('in').disabled=map.getZoom()>=19;
     el('out').disabled=map.getZoom()<=map.getMinZoom();
   }
   function uk() {
     map.closePopup();
     const bounds=L.latLngBounds([[49.8,-8.45],[58.9,2.15]]);
-    const zoom=map.getBoundsZoom(bounds,false,[35,80]);
+    const zoom=map.getBoundsZoom(bounds,false,[35+inset(),80]);
     lastZoom=zoom;
-    map.setView([54.65,-3.18],zoom,{animate:false});
+    centre([54.65,-3.18],zoom);
   }
   index();
   uk();
   map.on('moveend',refreshView);
   refreshView();
   el('reset').onclick=uk;
-  el('in').onclick=()=>map.zoomIn();
-  el('out').onclick=()=>map.zoomOut();
+  function zoomBy(delta){
+    const size=map.getSize();
+    const point=map.containerPointToLatLng([(size.x-inset())/2,size.y/2]);
+    centre(point,Math.min(map.getMaxZoom(),Math.max(map.getMinZoom(),map.getZoom()+delta)));
+  }
+  el('in').onclick=()=>zoomBy(1);
+  el('out').onclick=()=>zoomBy(-1);
   el('colne').onclick=()=>{
     map.closePopup();
-    map.fitBounds([[53.846,-2.199],[53.863,-2.159]],{padding:[36,54],maxZoom:15,animate:false});
+    map.fitBounds([[53.846,-2.199],[53.863,-2.159]],{paddingTopLeft:[36,54],paddingBottomRight:[36+inset(),54],maxZoom:15,animate:false});
     if(dropping) add({lat:53.85713,lng:-2.16851});
   };
   function scrollToMap() {
@@ -177,14 +195,14 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   }
   function show(s) {
     stopDrop();
-    map.setView(s,17,{animate:false});
+    centre(s,17);
     open([s],s);
     scrollToMap();
   }
   function find(s) {
     map.closePopup();
     if(s.name==='Colne' && Math.abs(s.lat-53.857)<.02)el('colne').click();
-    else map.setView(s,s.postcode?15:12,{animate:false});
+    else centre(s,s.postcode?15:12);
     scrollToMap();
   }
   const panel=el('app').querySelector('.uk-area');
@@ -197,7 +215,7 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   el('drop').onclick=e=>{
     if(dropping)return stopDrop();
     map.closePopup();
-    if(e.detail===0){add(map.getCenter());return}
+    if(e.detail===0){add(map.containerPointToLatLng([(map.getSize().x-inset())/2,map.getSize().y/2]));return}
     dropping=true;
     el('drop').setAttribute('aria-pressed','true');
     el('drop').querySelector('span').textContent='Cancel';
@@ -240,7 +258,7 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
     if(fit) {
       map.closePopup();
       const pad=Math.min(72,map.getSize().x*.17);
-      map.fitBounds(a.circle.getBounds(),{paddingTopLeft:[pad,76],paddingBottomRight:[pad,122],maxZoom:17,animate:false});
+      map.fitBounds(a.circle.getBounds(),{paddingTopLeft:[pad,76],paddingBottomRight:[pad+inset(),122],maxZoom:17,animate:false});
     }
   }
   function recalc(reset=false) {
@@ -255,6 +273,25 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
     a.circle.setRadius(a.radius*1609.344);
     if(!drag)a.handle.setLatLng(edgeOf(a));
     recalc();
+  }
+  function ripple(area) {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const center=map.latLngToContainerPoint(area);
+    const wave=document.createElement('i');
+    wave.className='uk-impact';
+    const pane=map.getPane('overlayPane');
+    const location=map.containerPointToLayerPoint(center);
+    wave.style.left=location.x+'px';
+    wave.style.top=location.y+'px';
+    pane.append(wave);
+    setTimeout(()=>wave.remove(),800);
+    for(const {marker,node} of groups){
+      const distance=center.distanceTo(map.latLngToContainerPoint(marker.getLatLng()));
+      if(distance>104)continue;
+      node.style.setProperty('--delay',Math.round(distance*4)+'ms');
+      node.classList.add('uk-lit');
+      setTimeout(()=>node.classList.remove('uk-lit'),1000);
+    }
   }
   function add(point) {
     stopDrop();map.closePopup();
@@ -273,10 +310,10 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
       a.lat=p.lat;a.lng=p.lng;
       a.circle.setLatLng(p);a.handle.setLatLng(edgeOf(a));
       recalc();
-    }).on('dragend',()=>{a.name=areaName(a);areaInfo()});
+    }).on('dragend',()=>{a.name=areaName(a);areaInfo();ripple(a)});
     a.handle.on('click dragstart',select).on('drag',()=>setRadius(a,miles(a,a.handle.getLatLng()),true))
       .on('dragend',()=>{a.handle.setLatLng(edgeOf(a));choose(a,true)});
-    recalc(true);choose(a,true);
+    recalc(true);choose(a,true);ripple(a);
     scrollToMap();
   }
   el('range').oninput=e=>setRadius(active,500*(Number(e.target.value)/1000)**2);
@@ -331,7 +368,7 @@ export function createMap({el,plan,places,land,board,esc,num,row,onViewport,onAr
   dialog.addEventListener('close',()=>{map.closePopup();stopDrop()});
   function resume(s) {
     map.invalidateSize({animate:false});
-    if(s)map.setView(s,14,{animate:false});
+    if(s)centre(s,15);
     refreshView();
     update();
   }

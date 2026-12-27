@@ -1,8 +1,8 @@
 import {miles} from './campaign.js';
 
-// Orthographic relief artwork uses a latitude-adjusted horizontal scale.
+// Square relief artwork uses a latitude-adjusted horizontal scale.
 // Keep search, keyboard navigation and pointer placement in the same space.
-const scale = lat=>Math.cos(lat*Math.PI/180)/.574*.8/12.3;
+const scale = lat=>Math.cos(lat*Math.PI/180)/12.3;
 export function position({lat,lng}) {
   return {x:.5+(lng+3.25)*scale(lat),y:(61.45-lat)/12.3};
 }
@@ -22,6 +22,13 @@ export function nearest(screens,point) {
     }
   }
   return {screen,distance};
+}
+export function ranked(screens,point) {
+  // Measure once per screen. Only sort the new rows so campaign selections
+  // keep their original screen references and directory order.
+  const rows=Array.from(screens,screen=>({screen,distance:miles(point,screen)}));
+  return rows.sort((a,b)=>a.distance-b.distance ||
+    (a.screen.id<b.screen.id ? -1 : a.screen.id>b.screen.id ? 1 : 0));
 }
 export function postcode(value) {
   const code=value.replace(/\s/g,'').toUpperCase();

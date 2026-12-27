@@ -4,9 +4,9 @@ The Colne page at `/billboards/#nationwide` uses a static list for planning. No 
 
 ## Nearest screen
 
-The fixed finder starts on Gordon Street, frame 2000204191. Searching, tapping or dragging previews the nearest listed screen by straight-line distance. The postcode position is the postcode centre. At equal coordinates, the lowest frame ID wins, and the detailed map lets people choose individual faces. Opening the campaign with the add button includes that screen once. Opening the campaign summary only reviews existing choices. Selections last for the current page visit.
+The fixed finder starts on Gordon Street, frame 2000204191. Searching, tapping or dragging previews the nearest listed screen by straight-line distance. The postcode position is the postcode centre. The title scrolls or swipes through all frames in unrounded distance order, with equal distances ordered by frame ID. The pin stays in place until the next search or move. The short pulse groups visually overlapping points at national scale. Each face remains individually selectable. Add board toggles a single selection. Add & plan includes the current screen once and opens the detailed map. The campaign summary reviews existing choices. The selected list uses the last finder pin for distance ordering. Options contains format, provider and bulk controls. Selections last for the current page visit.
 
-Keep the square crop and orientation of `uk-relief.webp` aligned with `position` and `coordinates` in `finder-geo.js`. The raised artwork combines the UK outline from Natural Earth with [NOAA ETOPO1](https://doi.org/10.7289/V5C8276M). It spans 61.45°N to 49.15°N, centred on 3.25°W. The artwork and its labels use the same latitude-dependent horizontal scale.
+Keep the square crop and orientation of `uk-relief.webp` aligned with `position` and `coordinates` in `finder-geo.js`. The raised artwork combines the UK outline from Natural Earth with [NOAA ETOPO1](https://doi.org/10.7289/V5C8276M). It spans 61.45°N to 49.15°N, centred on 3.25°W. The horizontal scale is cos(latitude) divided by the latitude span, with the same physical distance per pixel on each axis along the central meridian.
 
 ## Directory refresh
 

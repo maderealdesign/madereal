@@ -9,7 +9,9 @@
         <p id="finder-status" role="status" hidden></p>
       </form>
       <div id="finder-map" role="group" aria-label="Fixed UK map. Click a location or drag the pin to find the nearest screen.">
-        <img src="/assets/home/billboard/uk-relief.webp" alt="White relief map of the United Kingdom" width="1500" height="1500" loading="lazy" draggable="false">
+        <img src="/assets/home/billboard/uk-relief.webp?v=3" alt="White relief map of the United Kingdom" width="1500" height="1500" loading="lazy" draggable="false">
+        <div id="finder-wave" aria-hidden="true"></div>
+        <div id="finder-spot" hidden aria-hidden="true"></div>
         <div class="finder-cities" aria-hidden="true"></div>
         <button type="button" id="finder-pin" aria-label="Drag me or use the arrow keys to move the pin. Press Enter to search by postcode." disabled>
           <svg class="finder-drop" viewBox="0 0 62 77" aria-hidden="true">
@@ -27,15 +29,26 @@
       </div>
     </div>
     <div class="finder-copy">
-      <div class="finder-result" aria-live="polite" aria-atomic="true">
+      <div class="finder-result">
         <p class="finder-price"><span id="finder-icon" aria-hidden="true"></span><strong id="finder-rate">£300 for 2 weeks</strong> <span>estimate</span></p>
-        <h2 id="finder-name">2 Gordon Street</h2>
-        <p id="finder-context">Colne, BB8 0NE</p>
-        <p class="finder-meta"><span id="finder-format">D48 billboard</span><span id="finder-distance"></span></p>
-        <p id="finder-warning" hidden></p>
+        <div class="finder-browser">
+          <div id="finder-reel" role="group" tabindex="0" aria-label="Screens nearest first. Scroll, swipe or use the arrow keys to browse.">
+            <div id="finder-slide" aria-live="polite" aria-atomic="true">
+              <h2 id="finder-name">2 Gordon Street</h2>
+              <p id="finder-context">Colne, BB8 0NE</p>
+              <p class="finder-meta"><span id="finder-rank">Nearest</span><span id="finder-format">D48 billboard</span><span id="finder-distance"></span></p>
+              <p id="finder-warning" hidden></p>
+            </div>
+          </div>
+          <div class="finder-pager">
+            <button id="finder-prev" type="button" disabled aria-label="Previous screen" title="Previous screen"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button id="finder-next" type="button" disabled aria-label="Next nearest screen" title="Next nearest screen"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
       </div>
       <div class="finder-actions">
-        <button id="finder-more" aria-haspopup="dialog" aria-controls="uk-planner" disabled><span>Add more boards</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+        <button id="finder-pick" type="button" aria-pressed="false" disabled><span>Add board</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+        <button id="finder-more" type="button" aria-haspopup="dialog" aria-controls="uk-planner" disabled><span>Add &amp; plan</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg></button>
         <a id="finder-street" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.85890891%2C-2.16291929&amp;heading=30.737&amp;pitch=-2.77&amp;fov=65" aria-label="Open Street View near 2 Gordon Street" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="5.2" r="3"/><path d="M11.5 21v-5H9V11a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5h-2.5v5zM6 18c-2 .7-3.5 1.7-3.5 3 0 2.4 5.2 4.3 11.5 4.3s11.5-1.9 11.5-4.3c0-1.3-1.5-2.3-3.5-3"/></svg>
           <span>Street View ↗</span>
@@ -47,23 +60,31 @@
   </div>
   <dialog id="uk-planner" aria-labelledby="uk-title">
     <div class="uk-heading">
-      <h2 id="uk-title">Your campaign</h2>
-      <button type="button" id="uk-done" autofocus>Done <span aria-hidden="true">×</span></button>
+      <h2 id="uk-title">Digital billboards</h2>
+      <div class="uk-tools" hidden>
+        <div class="uk-search">
+          <div><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="uk-query" placeholder="Town, postcode or ID" aria-label="Find a town, street, postcode or screen ID" autocomplete="off" aria-controls="uk-results" aria-expanded="false" role="combobox" aria-autocomplete="list"></div>
+          <div id="uk-results" role="listbox" aria-label="Suggested locations" hidden></div>
+        </div>
+        <button id="uk-options" type="button" aria-label="Options for filtering and selecting screens" aria-controls="uk-settings" aria-expanded="false">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Options
+        </button>
+        <div id="uk-settings" hidden>
+          <strong>Screen filters</strong>
+          <div class="uk-filters">
+            <button data-format="D48" type="button" aria-pressed="true" aria-label="D48 billboards" title="Landscape billboards">D48</button>
+            <button data-format="D6" type="button" aria-pressed="true" aria-label="D6 screens" title="Portrait screens">D6</button>
+            <select id="uk-owner" aria-label="Filter by media owner"><option value="">All providers</option></select>
+          </div>
+          <strong>Manage selection</strong>
+          <div class="uk-bulk"><button id="uk-here" hidden>Select in view</button><button id="uk-all">Select all screens</button><button id="uk-clear" aria-label="Clear selection">Clear</button></div>
+        </div>
+      </div>
+      <button type="button" id="uk-done" aria-label="Done, close campaign" autofocus>Done <span aria-hidden="true">×</span></button>
     </div>
     <p id="uk-loading" role="status">Loading your campaign…</p>
     <div id="uk-app" hidden>
-      <div class="uk-tools">
-        <div class="uk-search">
-          <div><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" id="uk-query" placeholder="Town, postcode or screen ID" aria-label="Find a town, street, postcode or screen ID" autocomplete="off" aria-controls="uk-results" aria-expanded="false" role="combobox" aria-autocomplete="list"></div>
-          <div id="uk-results" role="listbox" aria-label="Suggested locations" hidden></div>
-        </div>
-        <div class="uk-filters">
-          <button data-format="D48" type="button" aria-pressed="true" aria-label="D48 billboards" title="Landscape billboards">D48</button>
-          <button data-format="D6" type="button" aria-pressed="true" aria-label="D6 screens" title="Portrait screens">D6</button>
-          <select id="uk-owner" aria-label="Filter by media owner"><option value="">All providers</option></select>
-        </div>
-      </div>
       <div class="uk-grid">
         <div class="uk-scene">
           <div id="uk-map" aria-label="UK screen map. Search for a location or choose screens from the list." role="region"></div>
@@ -89,7 +110,6 @@
             <button id="uk-browse" aria-pressed="true">Browse <span></span></button>
             <button id="uk-selected" aria-pressed="false">Selected <span>0</span></button>
           </div>
-          <div class="uk-bulk"><button id="uk-here" hidden>Select in view</button><button id="uk-all">Select all screens</button><button id="uk-clear" aria-label="Clear selection">Clear</button></div>
           <div id="uk-list" role="list" aria-label="Screens" tabindex="0"><div></div></div>
           <div class="uk-cost">
             <div class="uk-frequency">
@@ -101,21 +121,23 @@
             <div class="uk-total" aria-live="polite" aria-atomic="true">
               <div>Planning estimate<small id="uk-breakdown"></small></div><strong id="uk-price">£0</strong>
             </div>
-            <p>Dom will confirm pricing and availability.</p>
+            <p>Dom will confirm prices and availability.</p>
             <div class="uk-actions">
-              <button id="uk-enquire" disabled>Check availability <span aria-hidden="true">↗</span></button>
-              <button id="uk-csv" aria-label="Download screen list as CSV" title="Download screen list as CSV" disabled><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CSV</button>
+              <button id="uk-enquire" disabled>Check availability <span aria-hidden="true">→</span></button>
+              <button id="uk-csv" aria-label="Download screen list as CSV" title="Download screen list as CSV" disabled><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
             </div>
           </div>
         </div>
       </div>
     </div>
+    <details class="uk-about"><summary>Coverage, pricing and map credits</summary>
     <div class="uk-notes">
       <p id="uk-coverage"></p>
       <p>Estimates use £300 per screen for two weeks, or £600 at double frequency. Each screen counts once, even where areas overlap. Map positions are indicative. Street View shows nearby imagery where available.</p>
     </div>
     <p class="uk-credits">GB postcode lookup by <a href="https://postcodes.io/docs/licences/">Postcodes.io</a>. Contains OS, National Statistics and NRS data © Crown copyright and database right 2025 and Royal Mail data © Royal Mail copyright and database right 2025.</p>
     <p class="uk-credits">UK outline from Natural Earth. Elevation adapted from <a href="https://doi.org/10.7289/V5C8276M">NOAA NCEI ETOPO1</a>.</p>
+    </details>
   </dialog>
   <dialog id="uk-dialog" aria-labelledby="uk-dialog-title">
     <button type="button" id="uk-close" aria-label="Close enquiry">×</button>

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {getScreens} from '../public/assets/home/billboard/campaign.js';
-import {coordinates, locate, nearest, position, postcode} from '../public/assets/home/billboard/finder-geo.js';
+import {getScreens, miles} from '../public/assets/home/billboard/campaign.js';
+import {coordinates, locate, nearest, position, postcode, ranked} from '../public/assets/home/billboard/finder-geo.js';
 import {screenLabel} from '../public/assets/home/billboard/screen-label.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../public/assets/home/billboard/'+name+'.json', import.meta.url)));
@@ -62,6 +62,66 @@ test('exact ties resolve by screen ID regardless of input order, even across pro
     }
   }
   assert.deepEqual(nearest([],{lat:53,lng:-2}),{screen:null,distance:Infinity});
+});
+
+test('ranking keeps all 15,909 original screen references in increasing distance and ID order', () => {
+  const origin=Object.freeze({lat:53.856798,lng:-2.167686});
+  const source=Object.freeze(screens.map(s=>Object.freeze({...s})));
+  const rows=ranked(source,origin);
+  assert.equal(rows.length,15909);
+  assert.deepEqual(rows[0],nearest(source,origin));
+  const pending=new Set(source);
+  for (const [i,{screen,distance}] of rows.entries()) {
+    assert.ok(pending.delete(screen),'Unexpected screen or repeated reference '+screen.id);
+    assert.equal(distance,miles(origin,screen));
+    if (!i) continue;
+    const prev=rows[i-1];
+    assert.ok(prev.distance<distance || (prev.distance===distance && prev.screen.id<screen.id),screen.id);
+  }
+  assert.equal(pending.size,0);
+});
+
+test('moving the pin changes the nearest results without changing a previous ranking', () => {
+  const point={lat:53.856798,lng:-2.167686};
+  const colne=ranked(screens,point);
+  const previous=colne.map(r=>[r.screen.id,r.distance]);
+  assert.deepEqual(previous.slice(0,4).map(([id])=>id),['2000357541','1234852220','2000204191','1234852536']);
+  for (const [lat,lng,id] of [[54.59682,-5.92541,'op-botanic-avenue-screen'],[60.15339,-1.14427,'1235192086']]) {
+    Object.assign(point,{lat,lng});
+    const rows=ranked(screens,point);
+    assert.deepEqual(rows[0],nearest(screens,point));
+    assert.equal(rows[0].screen.id,id);
+    assert.equal(rows.length,screens.length);
+  }
+  assert.deepEqual(colne.map(r=>[r.screen.id,r.distance]),previous);
+});
+
+test('ranking resolves exact ties by ID and never ranks rounded distances', () => {
+  const pin={lat:51.58799,lng:-0.62767};
+  const tied=screens.filter(s=>s.lat===pin.lat && s.lng===pin.lng).toReversed();
+  const rows=ranked(tied,pin);
+  assert.equal(rows.length,6);
+  assert.ok(rows.every(r=>r.distance===0));
+  assert.deepEqual(rows.map(r=>r.screen.id),tied.map(s=>s.id).sort());
+  assert.deepEqual(rows[0],nearest(tied,pin));
+  // A pin by the higher ID puts it closer by less than a metre.
+  const pair=['1234934675','1234934676'].map(id=>byId.get(id));
+  const close=ranked(pair,pair[1]);
+  assert.equal(close[0].screen,pair[1]);
+  assert.ok(close[1].distance>0 && close[1].distance<0.001);
+  assert.deepEqual(ranked([],pin),[]);
+});
+
+test('equal distances east and north have the same map scale on the central meridian', () => {
+  for (const lat of [51,55,59]) {
+    const center={lat,lng:-3.25};
+    const north={lat:lat+0.01,lng:center.lng};
+    const east={lat,lng:center.lng+0.01/Math.cos(lat*Math.PI/180)};
+    assert.ok(Math.abs(miles(center,east)-miles(center,north))<1e-7);
+    const p=position(center);
+    assert.equal(p.x,0.5);
+    assert.ok(Math.abs((position(east).x-p.x)-(p.y-position(north).y))<1e-12);
+  }
 });
 
 test('all screens fit the map and pointer projection reverses accurately', () => {

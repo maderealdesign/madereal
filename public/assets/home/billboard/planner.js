@@ -1,5 +1,5 @@
-import {finder} from './finder.js';
-import {locate} from './finder-geo.js';
+import {finder} from './finder.js?v=3';
+import {locate,ranked,nearest} from './finder-geo.js?v=3';
 import {Campaign,getScreens,street,csv} from './campaign.js';
 
 const el = id=>document.getElementById('uk-'+id);
@@ -29,7 +29,7 @@ async function start() {
       single.include([s]);
       enquire(single);
     }
-    async function openCampaign(s) {
+    async function openCampaign(s,origin) {
       if(loading||modal.open)return;
       if(s&&!plan.selected.has(s))plan.include([s]);
       modal.showModal();
@@ -38,7 +38,7 @@ async function start() {
         loading=true;
         try {
           const [land,{createMap}]=await Promise.all([
-            json('isles.json'),import('./screen-map.js?v=2'),
+            json('isles.json'),import('./screen-map.js?v=3'),
             css(),import('./lib/leaflet.js'),import('./lib/supercluster.js')
           ]);
           if(!modal.open)return;
@@ -53,7 +53,7 @@ async function start() {
           return;
         } finally {loading=false}
       }
-      controls(s);
+      controls(s,origin);
     }
     const refresh=finder({plan,places,board,openCampaign,ask});
     el('done').onclick=()=>modal.close();
@@ -96,7 +96,30 @@ function mount(directory,places,land,createMap,plan) {
   for(const s of screens) s.search=norm(`${s.address} ${s.id} ${s.owner}`);
   let selectedTab=false, display=[], visible=[], viewportOnly=false;
   const list=el('list'), layer=list.firstElementChild;
-  const rowHeight=128;
+  const rowHeight=108;
+  const towns=places.map(([name,lat,lng])=>({name,lat,lng}));
+  let origin=null,firstView=true,ordered=[];
+  const options=el('options'),panel=el('settings'),dialog=el('planner');
+  dialog.querySelector('.uk-tools').hidden=false;
+  function settings(open) {
+    panel.hidden=!open;
+    options.setAttribute('aria-expanded',String(open));
+  }
+  options.onclick=()=>settings(panel.hidden);
+  dialog.addEventListener('pointerdown',e=>{
+    if(!panel.contains(e.target)&&!options.contains(e.target))settings(false);
+  });
+  dialog.addEventListener('focusin',e=>{
+    if(!panel.contains(e.target)&&!options.contains(e.target))settings(false);
+  });
+  dialog.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden){e.preventDefault();settings(false);options.focus()}
+  });
+  dialog.addEventListener('close',()=>settings(false));
+  function mapPin(format) {
+    return '<svg class="uk-drop-icon" aria-hidden="true" viewBox="0 0 32 42"><path d="M16 40C12 32 2 23 2 15a14 14 0 1 1 28 0c0 8-10 17-14 25Z" fill="#d0f44e" stroke="#25261b" stroke-width="1.8"/>'+
+      (format==='D48'?'<circle cx="16" cy="15" r="5.3"/>':'<rect x="12.3" y="8.5" width="7.4" height="13" rx="1.8"/>')+'</svg>';
+  }
   const tabs=[el('browse'),el('selected')];
   function row(s,i) {
     const active=plan.selected.has(s);
@@ -105,7 +128,7 @@ function mount(directory,places,land,createMap,plan) {
       s.sharedOwner?'<span class="uk-confirm" title="Multiple providers at these coordinates">Check site</span>':'';
     return `<div class="uk-row" ${i===undefined?'':`role="listitem" aria-posinset="${i+1}" aria-setsize="${display.length}" style="top:${i*rowHeight}px"`} data-id="${s.id}">
       <button type="button" class="uk-locate" data-go="${s.id}" title="View on map · ${esc(s.address)}">
-        ${board(s.format)}<span><b>${s.format}</b> · ${esc(ref)}<strong>${esc(s.address)}</strong></span>
+        ${mapPin(s.format)}<span><strong>${esc(s.address)}</strong><b>${s.format}</b> ${s.format==='D48'?'digital billboard':'digital screen'} · ${esc(ref)}</span>
       </button>
       <button type="button" class="uk-pick" data-toggle="${s.id}" aria-label="${active?'Remove':'Add'} ${s.format} ${esc(ref)}" aria-pressed="${active}">${active?'✓':'+'}</button>
       <div class="uk-row-foot"><span>${esc(s.owner)}</span>${note}
@@ -152,7 +175,7 @@ function mount(directory,places,land,createMap,plan) {
       btn.setAttribute('aria-pressed',selectedTab===(i===1));
       btn.querySelector('span').textContent=num(i?count:visible.length);
     });
-    display=selectedTab?Array.from(plan.selected):visible;
+    display=selectedTab?ordered.filter(s=>plan.selected.has(s)):visible;
     layer.style.height=display.length*rowHeight+'px';
     if(reset)list.scrollTop=0;
     paint(true);
@@ -165,11 +188,17 @@ function mount(directory,places,land,createMap,plan) {
     if(el('here').hidden)el('all').textContent='Select '+el('all').textContent.replace('All','all');
     el('all').disabled=!total || (count>=total && plan.matching.every(s=>plan.selected.has(s)));
   }
-  const map=createMap({el,plan,places,land,board,esc,num,row,
+  const map=createMap({el,plan,places,land,board:mapPin,esc,num,row,
     onViewport(bounds,overview) {
       viewportOnly=!overview;
-      visible=overview?plan.matching:plan.matching.filter(s=>bounds.contains(s));
-      tabs[0].firstChild.nodeValue=viewportOnly?'In view ':'Browse ';
+      const center=bounds.getCenter();
+      const town=nearest(towns,center);
+      const prefix=!overview && town.distance<5 && town.screen.name.length<19 ? town.screen.name:'UK';
+      el('title').textContent=prefix+' digital billboards';
+      const inView=overview?plan.matching:plan.matching.filter(s=>bounds.contains(s));
+      const reference=origin&&bounds.contains(origin)?origin:center;
+      visible=ranked(inView,reference).map(r=>r.screen);
+      tabs[0].firstChild.nodeValue=viewportOnly?'In view ':'Our screens ';
       render(!selectedTab);
     },
     onArea(reset) {selectedTab=true;render(reset)}
@@ -179,6 +208,7 @@ function mount(directory,places,land,createMap,plan) {
   tabs[1].onclick=()=>tab(true);
   function changeFilter() {
     plan.owner=el('owner').value;
+    options.classList.toggle('filtered',!!plan.owner||plan.formats.size<2);
     plan.filter();
     map.filter();
     if(selectedTab&&!plan.areas.length)tab(false);
@@ -211,16 +241,19 @@ function mount(directory,places,land,createMap,plan) {
     if(button.dataset.go)map.show(byId.get(button.dataset.go));
   });
   el('all').onclick=()=>{
+    settings(false);
     plan.include(plan.matching);
     map.update();
     tab(true);
   };
   el('here').onclick=()=>{
+    settings(false);
     plan.include(visible);
     map.update();
     tab(true);
   };
   el('clear').onclick=()=>{
+    settings(false);
     map.clear();
     plan.clear();
     map.update();
@@ -233,14 +266,18 @@ function mount(directory,places,land,createMap,plan) {
   };
   el('coverage').innerHTML=`<b>${num(screens.length)} screens across ${directory.owners.length} providers.</b> Locations from <a href="https://www.route.org.uk/inventory.php">Route Research</a> (${esc(directory.release)}, ${esc(directory.quarter)}), <a href="https://alightmedia.com/locations">Alight Media</a> and <a href="https://www.outdoorplatform.co.uk/locations/">Outdoor Platform</a>. Coverage varies, especially in Northern Ireland. UK places adapted from <a href="https://www.geonames.org/export/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).`;
   setupSearch(plan,places,map);
-  return s=>{
-    if(s && (!plan.formats.has(s.format) || (plan.owner && plan.owner!==s.owner))) {
+  return (s,point)=>{
+    origin=point;
+    ordered=ranked(screens,origin).map(r=>r.screen);
+    const filtered=s && (!plan.formats.has(s.format) || (plan.owner && plan.owner!==s.owner));
+    if(filtered) {
       // Preserve filtered areas and their prices. An explicit pick remains
       // selectable even when hidden by the active map filter.
       map.notify('This board is selected. Change the map filters to see it.');
     }
-    map.resume(s);
-    tab(plan.selected.size>0);
+    map.resume(s || (firstView?plan.selected.values().next().value:null));
+    firstView=false;
+    tab(Boolean(filtered || !s));
   };
 }
 function setupSearch(plan,places,map) {

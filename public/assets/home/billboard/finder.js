@@ -1,4 +1,5 @@
-import {position,coordinates,nearest,postcode,locate} from './finder-geo.js';
+import {position,coordinates,nearest,ranked,postcode,locate} from './finder-geo.js?v=3';
+import {pinMotion,browse,locateElement} from './finder-motion.js';
 import {street} from './campaign.js';
 import {screenLabel} from './screen-label.js';
 
@@ -12,11 +13,20 @@ export function finder({plan,places,board,openCampaign,ask}) {
   const status=get('status'),review=get('review'),more=get('more'),streetLink=get('street');
   const tabs=stage.querySelector('.finder-cities');
   const towns=places.map(([name,lat,lng,region])=>({name,lat,lng,region,key:norm(name)}));
-  let current,point,xy,drag,raf,request,options=[],focus=-1;
-  function locateElement(node,pos) {
-    node.style.left=pos.x*100+'%';
-    node.style.top=pos.y*100+'%';
+  const pick=get('pick'),prev=get('prev'),next=get('next');
+  const motion=pinMotion(stage,pin,get('wave'),get('spot'));
+  let current,point,xy,drag,raf,request,options=[],focus=-1,rows=[],index=0;
+  const name=get('name');
+  function fitTitle(){
+    name.style.fontSize='';
+    let size=parseFloat(getComputedStyle(name).fontSize);
+    while(size>23 && name.offsetHeight>size*2.05) {
+      size=Math.max(23,Math.floor(size*.92));
+      name.style.fontSize=size+'px';
+    }
   }
+  new ResizeObserver(fitTitle).observe(get('reel'));
+  document.fonts.ready.then(fitTitle);
   for(const name of cities) {
     const town=towns.find(t=>t.name===name);
     if(!town)continue;
@@ -31,20 +41,24 @@ export function finder({plan,places,board,openCampaign,ask}) {
   function summary() {
     const count=plan.selected.size;
     const included=plan.selected.has(current);
-    more.firstElementChild.textContent=count&&!included?'Add this board':'Add more boards';
+    pick.setAttribute('aria-pressed',String(included));
+    pick.firstElementChild.textContent=included?'Added':'Add board';
+    pick.title=included?'Remove this board from your campaign':'Add this board to your campaign';
+    pick.querySelector('path').setAttribute('d',included?'M4 12l5 5L20 6':'M12 4v16M4 12h16');
+    more.firstElementChild.textContent=included?'Open map':'Add & plan';
+    more.title=included?'Open campaign map':'Add this board and open the campaign map';
     review.textContent=count?`View campaign · ${count.toLocaleString('en-GB')} ${count===1?'board':'boards'} · £${plan.total.toLocaleString('en-GB')}`:'Check availability ↗';
     get('rate').textContent=`£${(plan.rate*plan.periods).toLocaleString('en-GB')} for ${plan.weeks} weeks`;
   }
-  function result(p,{start=false}={}) {
-    const {screen:s,distance}=nearest(plan.screens,p);
+  function result({screen:s,distance},{start=false,live=false}={}) {
     if(current!==s) {
       current=s;
       const {title,context}=screenLabel(s);
-      const name=get('name');
       name.textContent=title;
       name.title=s.address;
       name.dataset.id=s.id;
       name.dataset.length=title.length>24?'long':title.length>17?'mid':'short';
+      fitTitle();
       get('icon').innerHTML=board(s.format);
       // Some listings supply only a postcode district. Use the board's
       // location rather than the search term to give the visitor context.
@@ -64,9 +78,34 @@ export function finder({plan,places,board,openCampaign,ask}) {
       summary();
     }
     const format=s.format==='D48'?'D48 billboard':'D6 screen';
-    get('format').textContent=start?format:'Nearest '+format;
+    get('format').textContent=format;
     get('distance').textContent=start?'':formatDistance(distance)+' from pin';
-    pin.setAttribute('aria-description',`${s.address}, nearest screen, ${formatDistance(distance)} away`);
+    const rank=index+1;
+    const suffix=rank%100>=11 && rank%100<=13?'th':({1:'st',2:'nd',3:'rd'}[rank%10]||'th');
+    get('rank').textContent=index?rank.toLocaleString('en-GB')+suffix+' nearest':'Nearest';
+    // Adjacent faces often share the same street name and coordinates.
+    if(!live && [rows[index-1],rows[index+1]].some(r=>r && screenLabel(r.screen).title===name.textContent)) {
+      get('format').textContent=s.format+' · '+s.id.replace(/^op-/,'').replaceAll('-',' ');
+    }
+    prev.disabled=live||index===0;
+    next.disabled=live||index===rows.length-1;
+    if(index===0)pin.setAttribute('aria-description',s.address+', nearest screen, '+formatDistance(distance)+' away');
+  }
+  browse(get('reel'),prev,next,delta=>{
+    if(!rows.length||drag)return false;
+    const target=clamp(index+delta,0,rows.length-1);
+    if(target===index)return false;
+    index=target;
+    result(rows[index]);
+    motion.focus(current);
+    return true;
+  });
+  function settle(start=false) {
+    cancelAnimationFrame(raf);
+    rows=ranked(plan.screens,point);
+    index=0;
+    result(rows[0],{start});
+    if(!start)motion.land(xy,rows);
   }
   function place(p,{start=false,live=false}={}) {
     point=p;
@@ -80,11 +119,13 @@ export function finder({plan,places,board,openCampaign,ask}) {
     pin.classList.toggle('silent',!start&&!p.name&&!live);
     for(const child of tabs.children) {
       const c=position(child.point);
-      child.hidden=Math.abs(c.x-xy.x)<.21 && Math.abs(c.y-xy.y)<.105;
+      child.hidden=Math.abs(c.x-xy.x)<.122 && Math.abs(c.y-xy.y)<.107;
     }
-    if(raf)cancelAnimationFrame(raf);
-    if(live)raf=requestAnimationFrame(()=>result(point));
-    else result(point,{start});
+    if(live){
+      cancelAnimationFrame(raf);
+      index=0;
+      raf=requestAnimationFrame(()=>result(nearest(plan.screens,point),{live:true}));
+    } else settle(start);
   }
   function move({x,y},live) {
     place(coordinates({x:clamp(x,.075,.925),y:clamp(y,.04,.965)}),{live});
@@ -172,7 +213,7 @@ export function finder({plan,places,board,openCampaign,ask}) {
     const grab=pin.contains(e.target);
     drag={id:e.pointerId,origin,base:grab?xy:origin,grab,city:e.target.point};
     stage.setPointerCapture(e.pointerId);
-    if(grab)stage.classList.add('held');
+    if(grab)motion.lift();
   };
   function moved(e,live) {
     if(!drag||drag.id!==e.pointerId)return;
@@ -185,12 +226,13 @@ export function finder({plan,places,board,openCampaign,ask}) {
       if(drag.city)return use(drag.city);
     }
     if(!drag.grab && e.pointerType==='touch' && Math.hypot(dx,dy)*stage.clientWidth>12)return;
+    if(live&&!drag.moved&&!drag.grab)motion.lift();
     drag.moved=true;
-    stage.classList.add('held');
     input.value='';
     move({x:drag.base.x+dx,y:drag.base.y+dy},live);
   }
   function stop() {
+    if(drag && stage.classList.contains('held'))settle();
     if(!point.name && drag?.moved)pin.classList.add('silent');
     drag=null;
     stage.classList.remove('held');
@@ -207,11 +249,12 @@ export function finder({plan,places,board,openCampaign,ask}) {
     input.value='';
     move({x:xy.x+dx*amount,y:xy.y+dy*amount},false);
   };
-  more.onclick=()=>openCampaign(current);
-  review.onclick=()=>plan.selected.size?openCampaign():ask(current);
+  pick.onclick=()=>{plan.toggle(current);summary();motion.focus(current)};
+  more.onclick=()=>openCampaign(current,point);
+  review.onclick=()=>plan.selected.size?openCampaign(null,point):ask(current);
   const first=plan.screens.find(s=>s.id==='2000204191')||plan.screens[0];
   place({lat:first.lat,lng:first.lng},{start:true});
-  get('search').querySelector('[type=submit]').disabled=pin.disabled=more.disabled=review.disabled=input.disabled=false;
+  get('search').querySelector('[type=submit]').disabled=pin.disabled=pick.disabled=more.disabled=review.disabled=input.disabled=false;
   stage.classList.add('ready');
   return summary;
 }

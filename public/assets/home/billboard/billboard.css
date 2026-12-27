@@ -98,7 +98,7 @@
  .billboard-page h1 em{display:block}
  .billboard-page .bb-lede{font-size:18px;margin:14px auto 15px}
  .billboard-page .bb-hero-art{margin:4px 0 0}
- .billboard-page .bb-hero-art img{height:clamp(280px,86vw,430px);object-position:65% 60%}
+ .billboard-page .bb-hero-art img{height:clamp(280px,86vw,430px);object-position:79% 60%}
  .billboard-page .bb-hero-label{position:absolute;bottom:55px;right:17px;font-size:12px;padding:7px 10px}
  .billboard-page .bb-hero-art figcaption{font-size:10px}
  .billboard-page .bb-plan .bb-price{font-size:75px}
@@ -198,5 +198,5 @@
 @media(min-width:701px){
  .billboard-page .bb-hero{padding-top:122px}
  .billboard-page .bb-hero-copy h1{font-size:clamp(72px,9.1vw,132px);letter-spacing:-.062em}
- .billboard-page .bb-hero-art img{height:clamp(410px,calc(100svh - 365px),560px);object-position:50% 69%}
+ .billboard-page .bb-hero-art img{height:clamp(420px,calc(100svh - 365px),630px);object-position:50% 66%}
 }
