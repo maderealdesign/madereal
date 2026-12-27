@@ -203,6 +203,20 @@
 .billboard-page .bb-pricing h2 span{color:var(--bb-lime)}
 .billboard-page .bb-loop[data-loop="1"] span.bb-yours{background:var(--bb-lime);color:#151915;border-color:#151915}
 .billboard-page .bb-replay[hidden]{display:none!important}
+/* Equal-width slots must fit the card, even with WebKit's intrinsic grid sizing. */
+.billboard-page .bb-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.billboard-page .bb-plan,.billboard-page .bb-frequency{min-width:0}
+.billboard-page .bb-loop{grid-template-columns:repeat(6,minmax(0,1fr));width:100%;min-width:0;gap:12px 7px}
+.billboard-page .bb-loop span{min-width:0;width:100%;min-height:0}
+.billboard-page .bb-loop::before{inset:24% 0}
+.billboard-page .bb-loop span.bb-yours{font-size:clamp(9px,1vw,13px)}
+.billboard-page .bb-loop span.bb-current{outline-offset:0;outline-width:2px}
+@media(max-width:700px){
+ .billboard-page .bb-plans{grid-template-columns:minmax(0,1fr)}
+ .billboard-page .bb-loop{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;padding:6px 0}
+ .billboard-page .bb-loop::before{display:none}
+ .billboard-page .bb-loop span.bb-yours{font-size:clamp(10px,3vw,13px)}
+}
 @media(min-width:701px){
  .billboard-page .bb-hero{padding-top:122px}
  .billboard-page .bb-hero-copy h1{font-size:clamp(72px,9.1vw,132px);letter-spacing:-.062em}
