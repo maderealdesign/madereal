@@ -718,3 +718,46 @@
  .ai-page .morning-clock{margin:9px 0 15px}
  .ai-page .morning-clock b{font-size:52px}
 }
+
+/* Image-led everyday examples: photographic objects backed by accessible HTML. */
+.ai-page .mf-site,.ai-page .mf-calls{--panel:#e2daf7;--accent:#cabce9}
+.ai-page .mf-routine{--panel:#dcece5;--accent:#bbd7cd}
+.ai-page :is(.mf-site,.mf-routine,.mf-calls) .mf-art::before,.ai-page :is(.mf-site,.mf-routine,.mf-calls) .mf-orbit{display:none}
+.ai-page :is(.mf-site,.mf-routine,.mf-calls) .mf-art{height:auto;min-height:0;gap:12px}
+.ai-page .photo-stage{width:min(100%,580px);margin:0;position:relative;isolation:isolate;clip-path:none!important;translate:none!important}
+.ai-page .photo-frame{width:100%;position:relative;container-type:inline-size;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 96%,transparent 100%)}
+.ai-page .scene-photo{display:block;width:100%;height:auto;object-fit:contain}
+.ai-page .scene-credit{font:500 11px/1.3 Arial,sans-serif;text-align:center;color:#514b5d;margin-top:2px}
+.ai-page .laptop-website{position:absolute;inset:0;clip-path:polygon(5.4% 4.9%,77.9% 9.8%,81.2% 67%,8.0% 70.1%);background:linear-gradient(90deg,#141514 7%,#171817e9 33%,#14151432 77%),url('/assets/home/ai-examples/driveway-ad.webp') center right/100% auto no-repeat;color:white;transform:none;text-align:left}
+.ai-page .laptop-site-brand{position:absolute;left:10.5%;top:12.5%;display:flex;gap:1.3cqw;align-items:center;font-size:2.2cqw;font-weight:700;color:#fff}
+.ai-page .laptop-site-brand img{width:7.5cqw;height:7.5cqw;object-fit:contain}
+.ai-page .laptop-site-copy{position:absolute;left:11%;top:25%;width:60%;font-size:7.6cqw;line-height:.94;letter-spacing:-.045em;color:#fff;text-shadow:0 1px 4px #0007}
+.ai-page .laptop-site-copy em{color:#f6bc42;font-style:normal}
+.ai-page .laptop-site-button{display:inline-block;background:#edb532;color:#171717;font-size:2.65cqw;font-weight:800;padding:1.6cqw 3cqw;letter-spacing:-.01em;margin-top:3cqw;text-shadow:none;border-radius:.55cqw}
+.ai-page .morning-screen-shade{position:absolute;inset:0;clip-path:polygon(14.6% 24%,77.9% 19.7%,100% 72.5%,100% 86%,34.3% 87%);background:linear-gradient(164deg,#526678 23%,#687685 43%,#a7a5ac 63%,#ba9c90 78%,transparent 88%);mask-image:linear-gradient(#000 0%,#000 72%,transparent 88%)}
+.ai-page .morning-real-clock{position:absolute;left:26%;top:25%;font:300 15cqw/.95 Arial,sans-serif;letter-spacing:-.065em;color:#fff;transform:rotate(-8deg);text-shadow:0 1px 3px #5f677688}
+.ai-page .morning-real-notification{position:absolute;left:25%;top:45%;width:65%;padding:3.3cqw;border-radius:4cqw;background:#ece7e9ed;color:#1c2120;transform:rotate(-8deg);font:500 3.9cqw/1.25 Arial,sans-serif;box-shadow:0 3px 10px #28364222;text-align:left}
+.ai-page .morning-real-notification>div{display:flex;gap:1.5cqw;align-items:center;font-size:3.6cqw;letter-spacing:-.03em}
+.ai-page .morning-real-notification .morning-wa{width:6cqw;height:6cqw;border-radius:1.6cqw}
+.ai-page .morning-real-notification .morning-wa svg{width:4.8cqw;height:4.8cqw}
+.ai-page .morning-real-notification small{margin-left:auto;color:#78767c;font-size:2.8cqw}
+.ai-page .morning-real-notification p{font:500 3.9cqw/1.33 Arial,sans-serif;margin:2cqw 0 0}
+@media(max-width:850px){
+ .ai-page .photo-stage{width:min(100%,510px)}
+ .ai-page :is(.mf-site,.mf-routine,.mf-calls) .mf-art{gap:9px}
+ .ai-page :is(.mf-site,.mf-routine,.mf-calls) .mf-response{max-width:94%;border-radius:14px;background:#fff;box-shadow:0 6px 24px #3929620d}
+ .ai-page .scene-credit{font-size:10px}
+}
+@media(max-width:380px) and (max-height:740px){.ai-page .photo-stage{width:min(95%,350px)}}
+@media(prefers-reduced-motion:no-preference){
+ .ai-page .mf-site.scene-arrived .laptop-stage{animation:mrPhotoLaptop 1.2s .1s cubic-bezier(.22,.75,.15,1) both}
+ .ai-page .mf-routine.scene-arrived .morning-stage{animation:mrPhotoMorning 1.15s .12s cubic-bezier(.22,.75,.15,1) both}
+ .ai-page .mf-calls.scene-arrived .house-stage{animation:mrPhotoHouse 1.24s .08s cubic-bezier(.18,.8,.25,1) both}
+}
+@keyframes mrPhotoLaptop{from{transform:perspective(850px) rotateY(18deg) rotateZ(4deg) scale(.91);opacity:.45}to{transform:none;opacity:1}}
+@keyframes mrPhotoMorning{from{transform:translateY(20px) scale(.93);opacity:.45}to{transform:none;opacity:1}}
+@keyframes mrPhotoHouse{from{transform:translateY(28px) scale(.87);opacity:.5}to{transform:none;opacity:1}}
+.ai-page .photo-frame{mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 96%,transparent 100%),linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);mask-composite:intersect}
+.ai-page .laptop-site-button{display:block;width:max-content;margin-top:2.6cqw}
+.ai-page .morning-screen-shade{mask-image:linear-gradient(to bottom,transparent 0%,transparent 19%,#000 25%,#000 72%,transparent 88%)}
+.ai-page .morning-real-clock{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:250;font-size:16.7cqw;left:30%;top:26%}
