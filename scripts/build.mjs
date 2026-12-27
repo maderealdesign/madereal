@@ -9,6 +9,15 @@ const output=path.resolve('dist');
 if(path.basename(output)!=='dist'||fs.existsSync(output)&&fs.lstatSync(output).isSymbolicLink())throw new Error('Unsafe output directory');
 fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output,{recursive:true});
 fs.cpSync('public',output,{recursive:true,filter:source=>!['base.css','seamless-initial.jpg'].includes(path.basename(source))});
+// Load the map locally, only when the planner is near the viewport.
+const mapLib = path.join(output, 'assets/home/billboard/lib');
+fs.mkdirSync(mapLib, {recursive:true});
+for (const asset of ['leaflet.js', 'leaflet.css', 'images']) {
+  fs.cpSync('node_modules/leaflet/dist/'+asset, path.join(mapLib, asset), {recursive:true});
+}
+fs.copyFileSync('node_modules/supercluster/dist/supercluster.min.js', path.join(mapLib,'supercluster.js'));
+fs.writeFileSync(path.join(mapLib, 'licences.txt'), ['leaflet','supercluster','kdbush'].map(name =>
+  name + '\n' + fs.readFileSync('node_modules/'+name+'/LICENSE','utf8')).join('\n'));
 const css=fs.readFileSync('public/styles.css','utf8'),js=fs.readFileSync('public/app.js','utf8'),motion=fs.readFileSync('public/light-field.js','utf8');
 const hash=createHash('sha256').update(css+js+motion).digest('hex').slice(0,12);
 fs.writeFileSync(path.join(output,`styles.${hash}.css`),css);fs.writeFileSync(path.join(output,`app.${hash}.js`),js);fs.writeFileSync(path.join(output,`light-field.${hash}.js`),motion);

@@ -1,0 +1,92 @@
+<section id="nationwide" class="bb-section uk" aria-labelledby="uk-title">
+  <div class="uk-inner">
+    <div class="uk-heading">
+      <div><p class="bb-kicker"><i></i> Nationwide advertising</p>
+        <h2 id="uk-title">Pick your <em>screens.</em></h2>
+      </div>
+      <p>Choose individual screens or drop a pin and drag the circle. Add as many areas as you like.</p>
+    </div>
+    <div id="uk-loading" role="status">Loading the UK map…<noscript> Enable JavaScript to plan a campaign or <a href="https://wa.me/message/6KIH4X5JNMV7F1">ask Dom for a quote</a>.</noscript></div>
+    <div id="uk-app" hidden>
+      <div class="uk-tools">
+        <div class="uk-search">
+          <div><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="uk-query" placeholder="Town, postcode or screen ID" aria-label="Find a town, street, postcode or screen ID" autocomplete="off" aria-controls="uk-results" aria-expanded="false" role="combobox" aria-autocomplete="list"></div>
+          <div id="uk-results" role="listbox" aria-label="Suggested locations" hidden></div>
+        </div>
+        <div class="uk-filters">
+          <button data-format="D48" type="button" aria-pressed="true" aria-label="D48 billboards" title="Landscape billboards">D48</button>
+          <button data-format="D6" type="button" aria-pressed="true" aria-label="D6 screens" title="Portrait screens">D6</button>
+          <select id="uk-owner" aria-label="Filter by media owner"><option value="">All providers</option></select>
+        </div>
+      </div>
+      <div class="uk-grid">
+        <div class="uk-scene">
+          <div id="uk-map" aria-label="UK screen map. Search for a location or choose screens from the list." role="region"></div>
+          <div class="uk-map-tools">
+            <button type="button" id="uk-drop" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Drop a pin</span></button>
+            <button type="button" id="uk-reset">UK view</button>
+            <button type="button" id="uk-colne">Colne</button>
+          </div>
+          <div class="uk-zoom">
+            <button id="uk-big" aria-label="Expand planner" aria-pressed="false" title="Expand planner"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+            <button id="uk-in" aria-label="Zoom in">+</button><button id="uk-out" aria-label="Zoom out">−</button>
+          </div>
+          <div id="uk-tip" role="status" hidden></div>
+          <div class="uk-area" hidden>
+            <div><select id="uk-areas" aria-label="Select area"></select>
+              <label><input id="uk-distance" type="number" min="0.1" max="500" step="0.1" value="5" aria-label="Radius in miles"> mi</label>
+              <button type="button" id="uk-remove" aria-label="Remove this area" title="Remove this area">×</button>
+            </div>
+            <input id="uk-range" type="range" min="1" max="1000" step="1" aria-label="Adjust radius">
+          </div>
+        </div>
+        <div class="uk-side" role="region" aria-label="Campaign screens">
+          <div class="uk-tabs">
+            <button id="uk-browse" aria-pressed="true">Browse <span></span></button>
+            <button id="uk-selected" aria-pressed="false">Selected <span>0</span></button>
+          </div>
+          <div class="uk-bulk"><button id="uk-here" hidden>Select in view</button><button id="uk-all">Select all screens</button><button id="uk-clear" aria-label="Clear selection">Clear</button></div>
+          <div id="uk-list" role="list" aria-label="Screens" tabindex="0"><div></div></div>
+          <div class="uk-cost">
+            <div class="uk-frequency">
+              <select id="uk-freq" aria-label="Advertising frequency"><option value="1">Standard</option><option value="2">Double frequency</option></select>
+              <select id="uk-duration" aria-label="Campaign duration">
+                <option value="1">2 weeks</option><option value="2">4 weeks</option><option value="3">6 weeks</option><option value="4">8 weeks</option><option value="5">10 weeks</option><option value="6">12 weeks</option>
+              </select>
+            </div>
+            <div class="uk-total" aria-live="polite" aria-atomic="true">
+              <div>Planning estimate<small id="uk-breakdown"></small></div><strong id="uk-price">£0</strong>
+            </div>
+            <p>Dom will confirm pricing and availability.</p>
+            <div class="uk-actions">
+              <button id="uk-enquire" disabled>Check availability <span aria-hidden="true">↗</span></button>
+              <button id="uk-csv" aria-label="Download screen list as CSV" title="Download screen list as CSV" disabled><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="uk-notes">
+      <p id="uk-coverage"></p>
+      <p>Estimates use £300 per screen for two weeks, or £600 at double frequency. Each screen counts once, even where areas overlap. Map positions are indicative. Street View shows nearby imagery where available.</p>
+    </div>
+    <p class="uk-credits">GB postcode lookup by <a href="https://postcodes.io/docs/licences/">Postcodes.io</a>. Contains OS, National Statistics and NRS data © Crown copyright and database right 2025 and Royal Mail data © Royal Mail copyright and database right 2025.</p>
+  </div>
+  <dialog id="uk-dialog" aria-labelledby="uk-dialog-title">
+    <button type="button" id="uk-close" aria-label="Close enquiry">×</button>
+    <h3 id="uk-dialog-title">Check availability</h3>
+    <p id="uk-recap"></p>
+    <form name="Billboard Campaign" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="Billboard Campaign">
+      <input type="hidden" name="campaign"><input type="file" name="screens" hidden>
+      <label hidden>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Preferred start date (optional)<input name="start" type="date"></label>
+      <p>Dom will receive your screen list and contact details to check dates and prices. This is an enquiry only.</p>
+      <button type="submit">Send my screen list <span aria-hidden="true">↗</span></button>
+    </form>
+    <p role="status" id="uk-reply"></p>
+  </dialog>
+</section>
