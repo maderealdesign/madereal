@@ -1,3 +1,4 @@
+import {routeProjects} from './route.mjs';
 import fs from 'node:fs';
 import {layout, site} from '../components.mjs';
 import {colneOffer} from './colne-offer.mjs';
@@ -59,21 +60,28 @@ const footer = `<div class="footer-scene">
 const service = name => ({'@type':'Service', name, provider:{'@id':site.url+'/#organization'}});
 
 export function homePage() {
+  const homeFooter = footer
+    .replace('Get your free homepage preview.', 'See what your website could look like.')
+    .replace('Start my preview', 'Get my free preview')
+    .replace('Local SEO from £19</a>', 'Local SEO from £19 a month</a>');
   return layout({
     path: '/',
     title: '£197 websites for local businesses | MadeReal, Colne',
-    description: 'See a free homepage preview before you decide. £197 to build your business website, with optional local SEO from £19 a month.',
+    description: 'Get a free homepage preview. Pay £197 once for your website if you go ahead. No subscription required. Optional local SEO from £19 a month.',
     socialImage: '/assets/og-197-one-off-v1.jpg',
     socialImageAlt: 'MadeReal: a business website for £197 with a free homepage preview.',
     customHead: `<link rel="preload" href="/assets/home/colne.webp" as="image" fetchpriority="high">` + head + `
       <link rel="stylesheet" href="/assets/home/request.css">
       <script defer src="/assets/home/request.js"></script>
-      <script defer src="/assets/home/motion.js?v=projects-6"></script>
-      <script defer src="/assets/home/hotel.js"></script>`,
+      <script defer src="/assets/home/motion.js?v=route1"></script>
+      <link rel="stylesheet" href="/assets/home/near/near.css?v=route1">
+      <script type="module" src="/assets/home/near/load.js?v=route1"></script>
+      <link rel="stylesheet" href="/assets/home/gallery/gallery.css?v=route1">
+      <script type="module" src="/assets/home/gallery/gallery.js?v=route1"></script>`,
     schema: [{...service('Local business website'), offers: {
       '@type': 'Offer', price: site.oneOffPrice, priceCurrency: site.currency, url: site.url+'/'
     }}],
-    body: header + partial('home.html') + footer + partial('preview-request.html')
+    body: header + partial('home.html').replace('<!-- route-projects -->',routeProjects()) + homeFooter + partial('preview-request.html')
   });
 }
 

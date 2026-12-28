@@ -1,0 +1,50 @@
+[
+  {
+    "title": "George Entwistle",
+    "category": "Driveways & paving",
+    "kind": "Website",
+    "href": "https://entwistlepaving.co.uk/",
+    "mobile": "/assets/home/selected/george-entwistle.jpg",
+    "desktop": "/assets/home/selected/george-entwistle-wide.jpg"
+  },
+  {
+    "title": "Skipton Cheese Stall",
+    "category": "Food & retail",
+    "kind": "Website",
+    "href": "https://skiptoncheese.co.uk/",
+    "mobile": "/assets/home/selected/skipton-cheese-stall.jpg",
+    "desktop": "/assets/home/selected/skipton-cheese-stall-wide.jpg"
+  },
+  {
+    "title": "A. Coffey Construction",
+    "category": "Building & renovations",
+    "kind": "Website",
+    "href": "https://acoffeyconstruction.co.uk/",
+    "mobile": "/assets/home/selected/a-coffey-construction.jpg",
+    "desktop": "/assets/home/selected/a-coffey-construction-wide.jpg"
+  },
+  {
+    "title": "Matt’s Travel",
+    "category": "Airport transfer bookings",
+    "kind": "Custom website",
+    "href": "https://mattstravel.co.uk/",
+    "mobile": "/assets/latest-matts-travel-mobile.webp",
+    "desktop": "/assets/latest-matts-travel-desktop.webp"
+  },
+  {
+    "title": "Little Italy",
+    "category": "Italian restaurant",
+    "kind": "Online menu",
+    "href": "https://littleitaly.madereal.uk/",
+    "mobile": "/assets/hospitality/littleitaly-mobile.webp",
+    "desktop": "/assets/hospitality/littleitaly-desktop.webp"
+  },
+  {
+    "title": "DWE Landscapes & Design",
+    "category": "Garden design & landscaping",
+    "kind": "Website",
+    "href": "https://dwelandscapesdesign.co.uk/",
+    "mobile": "/assets/portfolio-dwe-landscapes-mobile.webp",
+    "desktop": "/assets/portfolio-dwe-landscapes-desktop.webp"
+  }
+]
