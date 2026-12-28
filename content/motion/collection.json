@@ -1,0 +1,426 @@
+{
+  "id": "collection",
+  "completed": "2026-12-28T18:09:04Z",
+  "name": "More website concepts",
+  "intro": "What do your customers need?",
+  "detail": "It might be a quote, a booking or a way to see how you work. Tell us what you want people to do on your website and we’ll design a free homepage preview around it.",
+  "scenes": [
+    {
+      "id": "four-strokes",
+      "theme": "ink",
+      "subject": "Four strokes",
+      "headline": [
+        "K.S Plastering",
+        "Four strokes"
+      ],
+      "alt": "Four strokes — Projected hand tool on chalk and warm gypsum.",
+      "caption": "Kevin Smith’s plastering concept follows the blade into the detail of the finished moulding.",
+      "beats": [
+        "Hold the red grip above rough white plaster.",
+        "Lift the blade and bring up four ridges.",
+        "Settle on the original photograph of the finished coving."
+      ]
+    },
+    {
+      "id": "wipe-the-glass",
+      "theme": "ink",
+      "subject": "Wipe the glass",
+      "headline": [
+        "Murphy’s Commercial Cleaning",
+        "Wipe the glass"
+      ],
+      "alt": "Wipe the glass — Macro product demonstration in clear blue light.",
+      "caption": "One pass of a window cleaner’s blade clears a path through the water.",
+      "beats": [
+        "Show the water droplets as the tool enters.",
+        "Seat the rubber edge and catch a reflection in the metal.",
+        "Let the blade leave the glass with droplets still visible beside its path."
+      ]
+    },
+    {
+      "id": "windows",
+      "theme": "ink",
+      "subject": "Shop windows",
+      "headline": [
+        "MadeReal · Web design",
+        "Shop windows"
+      ],
+      "alt": "Shop windows — Plaster high street with painted fascia signs.",
+      "caption": "Walk along a row of local businesses. Each window opens onto a different website design.",
+      "beats": [
+        "Face the first shop window.",
+        "Reveal the neighbouring façades.",
+        "Square up to the final display."
+      ]
+    },
+    {
+      "id": "route",
+      "theme": "ink",
+      "subject": "The lime van",
+      "headline": [
+        "MadeReal · Web design",
+        "The lime van"
+      ],
+      "alt": "The lime van — A winding road in a miniature contour model.",
+      "caption": "Follow the van between six examples of websites designed for phones.",
+      "beats": [
+        "Open at an upright phone beside the road.",
+        "Follow the courier through stepped terrain.",
+        "Park on the final phone."
+      ]
+    },
+    {
+      "id": "lens",
+      "theme": "ink",
+      "subject": "Through the lens",
+      "headline": [
+        "MadeReal · Web design",
+        "Through the lens"
+      ],
+      "alt": "Through the lens — A glass lens over printed pages.",
+      "caption": "See where a customer can make an enquiry, read a menu or take the next step.",
+      "beats": [
+        "Align the lens with the first action.",
+        "Use the distortion peak to exchange designs.",
+        "Resolve the last page and action."
+      ]
+    },
+    {
+      "id": "blocks",
+      "theme": "ink",
+      "subject": "Building blocks",
+      "headline": [
+        "MadeReal · Web design",
+        "Building blocks"
+      ],
+      "alt": "Building blocks — A web page split into bevelled blocks.",
+      "caption": "Watch the pieces of one business website turn and fit together as another.",
+      "beats": [
+        "Hold an unbroken page.",
+        "Expose the thickness of the blocks at mid-turn.",
+        "Restore the last page in full."
+      ]
+    },
+    {
+      "id": "high-street",
+      "theme": "ink",
+      "subject": "High Street",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "High Street"
+      ],
+      "alt": "High Street — White porcelain town with a lime shop and van.",
+      "caption": "A town in miniature shows how a local search can lead to a phone call or a visit.",
+      "beats": [
+        "Frame the opening message above the high street.",
+        "Trace the flying folds into an envelope.",
+        "Pass the pin and settle at the rising report."
+      ]
+    },
+    {
+      "id": "signal",
+      "theme": "ink",
+      "subject": "Signal",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Signal"
+      ],
+      "alt": "Signal — Luminous glass panels and a thread of particles.",
+      "caption": "A trail of light connects a Google listing, a quote request and a visit to the business.",
+      "beats": [
+        "Gather light around the opening message.",
+        "Turn the curved display towards the quote panel.",
+        "Bring the report into focus."
+      ]
+    },
+    {
+      "id": "play",
+      "theme": "ink",
+      "subject": "Play",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Play"
+      ],
+      "alt": "Play — Chrome, bright collage and drawing handles.",
+      "caption": "Bright cut-outs turn calls and quote requests into a moving collage.",
+      "beats": [
+        "Introduce oversized lettering with one reflective character.",
+        "Hand the action to a paper envelope.",
+        "Recompose the shapes as a report."
+      ]
+    },
+    {
+      "id": "frost",
+      "theme": "ink",
+      "subject": "Frost",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Frost"
+      ],
+      "alt": "Frost — Cold sculptural landscape and crystalline surfaces.",
+      "caption": "Travel past an ice sculpture for each step, from the first call to a monthly report.",
+      "beats": [
+        "Frame the opening message.",
+        "Arc towards the frozen envelope.",
+        "Finish at the sculpted report."
+      ]
+    },
+    {
+      "id": "press",
+      "theme": "ink",
+      "subject": "Press",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Press"
+      ],
+      "alt": "Press — Mechanical sign with rows of moving discs.",
+      "caption": "A mechanical display flips from a phone call to a quote, a visit and a report.",
+      "beats": [
+        "Set the first pattern to the opening message.",
+        "Pivot the discs into an envelope.",
+        "Turn the last rows into a report."
+      ]
+    },
+    {
+      "id": "fold",
+      "theme": "ink",
+      "subject": "Fold",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Fold"
+      ],
+      "alt": "Fold — Warm paper, red cut-outs and a miniature stage.",
+      "caption": "Open a pop-up book to see how customers find a local business and get in touch.",
+      "beats": [
+        "Raise the opening message out of the spread.",
+        "Turn the sheet and open a quotation.",
+        "Stand the report upright on the page."
+      ]
+    },
+    {
+      "id": "blueprint",
+      "theme": "ink",
+      "subject": "Blueprint",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Blueprint"
+      ],
+      "alt": "Blueprint — White technical drawing on blue.",
+      "caption": "Follow a line drawing from the first customer call to a chart of monthly activity.",
+      "beats": [
+        "Plot the opening message in white ink.",
+        "Rotate through the envelope linework.",
+        "Finish the chart and its construction lines."
+      ]
+    },
+    {
+      "id": "benefits",
+      "theme": "ink",
+      "subject": "Four benefits",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Four benefits"
+      ],
+      "alt": "Four benefits — Dark studio, lime glass and a miniature valley.",
+      "caption": "The model shows what a small business can track, from calls to requests for directions.",
+      "beats": [
+        "Introduce the opening message in reflected light.",
+        "Rotate the envelope forward as the handset dissolves.",
+        "Gather the cloud into a monthly report."
+      ]
+    },
+    {
+      "id": "near-me",
+      "theme": "ink",
+      "subject": "Near me",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Near me"
+      ],
+      "alt": "Near me — Glass location marker above a misty town at night.",
+      "caption": "A map pin leads to three useful actions. Call, ask for a quote or get directions.",
+      "beats": [
+        "Descend towards the layered pin.",
+        "Settle on the second symbol.",
+        "Hold above the final route."
+      ]
+    },
+    {
+      "id": "local-signal",
+      "theme": "ink",
+      "subject": "Local Signal",
+      "headline": [
+        "MadeReal · Web design",
+        "Local Signal"
+      ],
+      "alt": "Local Signal — Bevelled dark metal above lime and violet particles.",
+      "caption": "The MadeReal mark shows how a local website helps people find and contact a business.",
+      "beats": [
+        "Reveal the emblem above the local search route.",
+        "Light the calls path.",
+        "Hold the activated route."
+      ]
+    },
+    {
+      "id": "hotel-street",
+      "theme": "ink",
+      "subject": "The entrance",
+      "headline": [
+        "MadeReal · Web design",
+        "The entrance"
+      ],
+      "alt": "The entrance — Warm miniature lobby seen from the pavement.",
+      "caption": "A florist, a tradesperson and a clinician share one street. Each needs a different website.",
+      "beats": [
+        "Begin with the shopfront and florist.",
+        "The clinician recedes into the entrance.",
+        "Let the worker leave the frame."
+      ]
+    },
+    {
+      "id": "invoice-printer",
+      "theme": "ink",
+      "subject": "Message to invoice",
+      "headline": [
+        "MadeReal AI · Concept",
+        "Message to invoice"
+      ],
+      "alt": "Message to invoice — Pastel product illustration and moving paper.",
+      "caption": "An illustrative invoice draft grows from a short message. This is a product concept.",
+      "beats": [
+        "Frame a blank message and the printer slot.",
+        "Clear the paper mask and settle both lines.",
+        "Hold the finished draft."
+      ]
+    },
+    {
+      "id": "hinged-laptop",
+      "theme": "ink",
+      "subject": "Open for bookings",
+      "headline": [
+        "MadeReal AI · Concept",
+        "Open for bookings"
+      ],
+      "alt": "Open for bookings — Lilac product stage with a dark aluminium hinge.",
+      "caption": "A proposed website assistant turns a short message into a booking update.",
+      "beats": [
+        "Open with a short customer request and an almost closed laptop.",
+        "Settle the open lid before drawing attention to the page.",
+        "Leave the new booking panel in place."
+      ]
+    },
+    {
+      "id": "thighrocks-35mm",
+      "theme": "ink",
+      "subject": "35mm dumbbell",
+      "headline": [
+        "Thighrocks · Concept",
+        "35mm dumbbell"
+      ],
+      "alt": "35mm dumbbell — Technical wireframe, photographic film and kinetic packaging.",
+      "caption": "One grip and six plates represent a seven-gym fitness challenge in Colne.",
+      "beats": [
+        "Frame an assembled object against oversized type.",
+        "Follow a helix of photographs into the surrounding landscape.",
+        "Let labelled blocks tumble, bounce and settle below the final title."
+      ]
+    },
+    {
+      "id": "thighrocks-seven",
+      "theme": "ink",
+      "subject": "The drawn seven",
+      "headline": [
+        "Thighrocks · Concept",
+        "The drawn seven"
+      ],
+      "alt": "The drawn seven — Sports editorial with kinetic typography and a drawn signature.",
+      "caption": "The number seven links one athlete with seven local gyms in this event concept.",
+      "beats": [
+        "Open on a full-bleed portrait and headline.",
+        "Expose two lines travelling in opposite directions behind the portrait.",
+        "Hold the complete mark over the cropped subject."
+      ]
+    },
+    {
+      "id": "under-the-surface",
+      "theme": "ink",
+      "subject": "Under the surface",
+      "headline": [
+        "RBC Surfacing Ltd",
+        "Under the surface"
+      ],
+      "alt": "Under the surface — Isometric material study on dark charcoal.",
+      "caption": "An earlier resin driveway concept shows five courses. The actual build depends on a site survey.",
+      "beats": [
+        "Hold on the bed of compacted stone.",
+        "Place the upper reinforcement.",
+        "Separate the whole stack to compare the five materials."
+      ]
+    },
+    {
+      "id": "hotel-lights",
+      "theme": "ink",
+      "subject": "Lights on",
+      "headline": [
+        "MadeReal · Local SEO concept",
+        "Lights on"
+      ],
+      "alt": "Lights on — Architectural cutaway with amber lights and perspective panels.",
+      "caption": "A hotel lights up room by room as customers discover it, ask questions and find the door.",
+      "beats": [
+        "Frame the opening proposition above the roof.",
+        "Bring visitors through the door with accurate directions.",
+        "Hold at the illuminated pavement as guests cross."
+      ]
+    },
+    {
+      "id": "high-street-canvas",
+      "theme": "ink",
+      "subject": "Meet the high street",
+      "headline": [
+        "MadeReal · Web design",
+        "Meet the high street"
+      ],
+      "alt": "Meet the high street — Illustrated twilight panorama with independent street activity.",
+      "caption": "Menus, bookings and appointments come to life in the windows of five local businesses.",
+      "beats": [
+        "Open on the florist as a courier and van pass.",
+        "Pause at the central hotel and show the booking use case.",
+        "Reach the groomer and its appointment information."
+      ]
+    },
+    {
+      "id": "after-dark",
+      "theme": "ink",
+      "subject": "After dark",
+      "headline": [
+        "MadeReal · Web design",
+        "After dark"
+      ],
+      "alt": "After dark — Night-time architectural illustration with warm threshold lighting.",
+      "caption": "Follow guests through the hotel entrance in this night-time study of a local high street.",
+      "beats": [
+        "Show the illuminated facade in the full-hotel view.",
+        "Watch the street crowd cross in front of the arrival.",
+        "Complete the arrival cycle in the street view."
+      ]
+    },
+    {
+      "id": "phone-handoff",
+      "theme": "ink",
+      "subject": "Made for mobile",
+      "headline": [
+        "MadeReal · Web design",
+        "Made for mobile"
+      ],
+      "alt": "Made for mobile — Product handoff from a local landscape into a black studio.",
+      "caption": "A phone above Colne becomes a working-size preview of a business website.",
+      "beats": [
+        "Open over the surrounding landscape with the large handset and enquiry markers.",
+        "Enter the black showcase as three phones rise behind a larger central screen.",
+        "Settle into three aligned mobile examples with readable labels."
+      ]
+    }
+  ],
+  "digest": "a386cc2bd89c43a8df0e5c0e53261c93107b79df3cc75c76d8d3ee15b9fb17d9"
+}

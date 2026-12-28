@@ -1,0 +1,93 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses CSS inset crop · Counter-moving type · SVG stroke drawing · Responsive masking. The score spans about 1.5 viewport heights.
+0% — Open on a full-bleed portrait and headline.
+30% — Move the headline up and out as the portrait closes in.
+50% — Expose two lines travelling in opposite directions behind the portrait.
+79% — Begin tracing a distinctive mark on desktop. The mobile stroke starts earlier.
+100% — Hold the complete mark over the cropped subject.
+
+Place a full-bleed portrait above two unbroken rows of display type. Use a single normalised progress value to interpolate the image inset, darken the portrait slightly and translate each row by 32vw in opposing directions. Remove the initial copy over the first 30%. Set pathLength to 1 and animate stroke-dashoffset from 1 to 0 over the final 21%. For a new brief choose a subject and an original drawn mark that tell that business’s story.
+
+On phones, keep 70% of the portrait width instead of 33%. Reveal the two lines below it and draw the mark from 28% to 82% of the travel.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:150vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Open on a full-bleed portrait and headline."],[0.3,"Move the headline up and out as the portrait closes in."],[0.5,"Expose two lines travelling in opposite directions behind the portrait."],[0.79,"Begin tracing a distinctive mark on desktop. The mobile stroke starts earlier."],[1,"Hold the complete mark over the cropped subject."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',I='currentColor',close=step(.02,.45,p),race=step(.26,.74,p),trace=step(.69,.97,p);
+ let bars='',stripes='';
+ for(let i=0;i<7;i++)bars+=`<path transform="translate(${47+i*41} 0)" d="M0 110L16 45H41L25 110Z"/>`;
+ for(let j=0;j<2;j++){
+  for(let i=0;i<5;i++)stripes+=`<path d="M${15+i*63+(j?1:-1)*(race-.5)*53} ${188+78*j}l27-31h42l-27 31Z" fill="${j?I:A}"/>`
+ }
+ svg.innerHTML=`<g fill="${I}" opacity="${1-close}" transform="translate(0 ${-close*80})">${bars}</g>
+ <g opacity="${race}">${stripes}</g>
+ <g fill="${I}" transform="translate(176 347) scale(${.78+.34*close})">
+ <path d="M-132 0L-120-68Q-112-101-63-114L-34-127 -27-175H32L43-129 96-109Q126-94 132-47L142 0Z"/>
+ <path fill="${M}" d="M-32-164L34-151 42-125 21-91 -30-127Z"/>
+ <path fill="${P}" d="M-75-115L-52-122Q12-28 62-122L83-114 71-52 91 0H-83L-60-53Z"/>
+ <path fill="${M}" d="M-48-231Q-37-266 13-257L50-232 49-197 59-181 49-177 41-148 24-139 -23-156 -46-189Z"/>
+ <path d="M-44-178Q-77-238-36-262Q10-290 53-249L53-232 23-239 -18-224 -26-189Z"/>
+ <path fill="${P}" d="M-22-221L9-229 32-207 23-187 32-166 12-161 -9-184Z"/>
+ <path d="M13-205L48-201 41-194 19-197Z M37-173H49L39-169Z"/>
+ <path stroke="${A}" fill="none" stroke-width="12" d="M-53-215L47-238"/>
+ <path fill="${M}" d="M-123 0L-109-67 -90-91 -91-34Z M103-94L120-67 132 0 103-40Z"/>
+ </g>
+ <path fill="none" stroke="${A}" stroke-width="35" stroke-linejoin="bevel" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-trace}" d="M59 88H294L137 355"/>`
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

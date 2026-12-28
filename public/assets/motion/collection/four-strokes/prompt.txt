@@ -1,0 +1,100 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Canvas 2D · Oblique projection · Path2D clipping · Procedural grain · Contact shadows · Photo match. The score spans about 2.25 viewport heights.
+0% — Hold the red grip above rough white plaster.
+22% — Drop and twist the blade into contact.
+45% — Lay a smooth swathe along the path of the cutting edge.
+61% — Lift the blade and bring up four ridges.
+82% — Fold the ridges around the angles of the moulding.
+100% — Settle on the original photograph of the finished coving.
+
+Start with a measured silhouette and define the tool pose from absolute progress. Project the endpoints of its contact edge at the current pose and 24 earlier samples. Close a path around those samples and clip the finish texture inside it. Draw a second, slightly wider path beneath the first to form the rough margin. Vary the shadow with lift. As the tool leaves, interpolate several independent contours from a curve to the measured corners in a real detail photograph. Crossfade the photograph only once the angles agree.
+
+On phones, fit the blade to the smaller of the available width and height. Recompute the final photograph crop before plotting the moulding profile.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:225vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Hold the red grip above rough white plaster."],[0.22,"Drop and twist the blade into contact."],[0.45,"Lay a smooth swathe along the path of the cutting edge."],[0.61,"Lift the blade and bring up four ridges."],[0.82,"Fold the ridges around the angles of the moulding."],[1,"Settle on the original photograph of the finished coving."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',drop=step(0,.22,p),pass=step(.21,.51,p),lift=step(.46,.64,p),turn=step(.59,.93,p),finish=step(.83,1,p);
+ let grain='',ridges='';
+ for(let i=0;i<95;i++){
+  const x=48+i*63%264,y=87+i*47%242;
+  grain+=`<path d="M${x} ${y}l${4+i%12} -3" stroke-width="${1+i%4}"/>`
+ }
+ for(let i=0;i<4;i++){
+  const t=step(.42+i*.035,.66+i*.035,p),k=step(.60+i*.023,.87+i*.023,p),y=141+i*14-48*k;
+  ridges+=`<g opacity="${t}"><path stroke="currentColor" stroke-width="13" d="M39 ${y+50*k}L194 ${y} 320 ${y+44*k}"/><path stroke="${P}" stroke-width="11" d="M39 ${y-4+50*k}L194 ${y-4} 320 ${y-4+44*k}"/></g>`
+ }
+ svg.innerHTML=`<path fill="${M}" opacity=".34" d="M37 74H322V336H37Z"/>
+ <g stroke="currentColor" opacity="${.18*(1-turn)}">${grain}</g>
+ <rect x="38" y="126" width="${283*pass}" height="87" fill="${P}"/>
+ <g opacity="${turn}"><path fill="${P}" d="M37 74H322V336H37Z"/><path fill="${M}" opacity=".5" d="M37 149L194 99 322 141V336H37Z"/>
+ <path fill="currentColor" opacity=".16" d="M194 99L322 141V336H194Z"/>
+ <path stroke="currentColor" fill="none" stroke-width="3" d="M38 336V75H322V336Z M194 95V336"/>
+ <g opacity="${finish}"><path fill="currentColor" d="M64 232L169 201V336H64Z"/><path fill="${P}" d="M72 238L111 227V328H72ZM119 225L161 212V328H119Z"/>
+ <path fill="${A}" d="M224 218L292 238V302L224 288Z"/><circle fill="${P}" cx="257" cy="258" r="17"/></g></g>
+ <g fill="none">${ridges}</g>
+ <g opacity="${1-lift}" transform="translate(${71+217*pass} ${116+54*drop-85*lift}) rotate(${-25*(1-drop)+12*lift})">
+ <path fill="currentColor" d="M-37-56L38-45V48L-37 57Z"/>
+ <path fill="${M}" d="M-37-56L32-45V42L-37 51Z"/>
+ <path fill="${P}" opacity=".7" d="M-29 37L26-29V7L-10 43H-29Z"/>
+ <path stroke="currentColor" fill="none" stroke-width="10" d="M12 38V-28Q12-41-2-41H-18V10"/>
+ <rect x="-34" y="-29" width="31" height="72" rx="13" fill="${A}"/>
+ <path stroke="${P}" stroke-width="3" d="M-26-19V22"/></g>`
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

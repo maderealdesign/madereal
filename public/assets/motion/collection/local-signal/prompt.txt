@@ -1,0 +1,90 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Three.js · Extrusion · GLSL point clouds · Bloom · Spline routes. The score spans about 3 viewport heights.
+0% — Reveal the emblem above the local search route.
+22% — Send light through the first path.
+34% — Light the calls path.
+67% — Pulse towards quote requests.
+100% — Hold the activated route.
+
+Extrude an authorised mark or a new abstract shape and give the bevel a distinct reflective material. Sample irregular terrain points from a seeded height field. Send additive sparks along three tube curves and let a radial pulse activate the destination. Keep dust on both sides of the mark to preserve depth. Fit the palette, light direction and path endpoints to a different business.
+
+On phones, reduce the particle count and stack the heading above a centred emblem.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:300vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Reveal the emblem above the local search route."],[0.22,"Send light through the first path."],[0.34,"Light the calls path."],[0.67,"Pulse towards quote requests."],[1,"Hold the activated route."]];
+function draw(p){
+ const t=3*p,k=Math.min(2,Math.floor(t)),f=t-k;
+ let s='<rect x="12" y="25" width="336" height="350" rx="28" fill="currentColor"/>';
+ for(let y=0;y<12;y++)for(let x=0;x<24;x++){
+  const a=31+x*13+Math.sin(x*y)*2,b=214+y*11+12*Math.sin(.45*x+y*.6+p*9)+3*Math.sin(x*43+y);
+  s+=`<circle cx="${a}" cy="${b}" r="${.6+(Math.sin(y*9+x)+1)*.55}" fill="var(--muted)" opacity=".5"/>`;
+ }
+ for(let i=0;i<3;i++){
+  const x=[55,180,305][i],y=[266,329,279][i],active=k===i;
+  const path=`M180 161Q${180+(x-180)*.56} 208 ${x-12} ${y-35}T${x} ${y}`;
+  s+=`<path d="${path}" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+  if(active)s+=`<path d="${path}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="${1-step(0,.65,f)}"/><ellipse cx="${x}" cy="${y}" rx="${8+26*step(.4,1,f)}" ry="${4+13*step(.4,1,f)}" fill="none" stroke="var(--accent)" opacity="${1-step(.55,1,f)}"/>`;
+  s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="6" fill="${active?'var(--accent)':'var(--muted)'}" stroke="var(--paper)"/>`;
+ }
+ const a=Math.sin(p*6.28);
+ s+=`<g transform="translate(180 ${144+Math.cos(t*5)*7}) rotate(${a*21}) scale(${.93+.06*a} 1)">`;
+ for(let j=14;j>=0;j--)s+=`<path d="M0-78 72 0 0 78-72 0Z M0-40 32 0 0 40-32 0Z" fill-rule="evenodd" transform="translate(${-j*(.62+a*.55)} ${j*.85})" fill="${j?'var(--accent)':'var(--paper)'}" stroke="${j?'currentColor':'var(--paper)'}" stroke-opacity=".26"/>`;
+ svg.innerHTML=s+'<path d="M0-78 72 0 32 0 0-40Z" fill="var(--muted)"/></g>';
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

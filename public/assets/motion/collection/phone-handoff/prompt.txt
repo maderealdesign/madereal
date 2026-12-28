@@ -1,0 +1,95 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses CSS device masks · Measured docking · Cosine easing · Perspective by scale · Counter-scaled labels. The score spans about 4 viewport heights.
+0% — Open over the surrounding landscape with the large handset and enquiry markers.
+20% — Shrink and lower the same device towards the offer.
+35% — Hold the preview in its final slot below the offer title.
+64% — Enter the black showcase as three phones rise behind a larger central screen.
+81% — Spread the outer handsets and level their scales.
+100% — Settle into three aligned mobile examples with readable labels.
+
+Place one device at its final layout position and measure both the opening width and destination. At the start translate the handset back to the hero and scale around the top centre. Interpolate with half a cosine and delay the heading until the remaining gap is under 23px. In the second chapter use one shared 2.8-unit timeline. Start the centre device at 1.643 scale and its neighbours at 1.214. Reduce their scale while increasing the lateral separation. Apply the reciprocal transform to captions so they stay legible.
+
+On phones, use 76% of the viewport as an opening width limit. Keep the title, bring the spread to the centre and measure separation as a fraction of phone width.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:400vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Open over the surrounding landscape with the large handset and enquiry markers."],[0.2,"Shrink and lower the same device towards the offer."],[0.35,"Hold the preview in its final slot below the offer title."],[0.64,"Enter the black showcase as three phones rise behind a larger central screen."],[0.81,"Spread the outer handsets and level their scales."],[1,"Settle into three aligned mobile examples with readable labels."]];
+function draw(p){
+ const down=step(.01,.33,p),enter=step(.39,.64,p),spread=step(.59,.94,p);
+ let s='<circle cx="180" cy="184" r="135" fill="var(--muted)" opacity=".21"/>';
+ s+=`<g opacity="${1-enter}"><path d="M21 239 90 147 157 199 233 110 338 227V305H21Z" fill="var(--muted)"/>
+ <path d="M22 246Q121 185 180 255T338 216V322H22Z" fill="currentColor"/>
+ <text x="180" y="85" font-size="27" text-anchor="middle" font-family="sans-serif" font-weight="700" opacity="${step(.25,.33,p)}" fill="currentColor">In your hand</text></g>
+ <rect x="13" y="${mix(382,31,enter)}" width="334" height="${339*enter}" rx="24" fill="currentColor"/>`;
+ for(const j of [-1,1,0]){
+  const x=180+j*109*spread,y=j?mix(263,192,enter):mix(mix(200,211,down),192,enter),z=mix(j?1.214:mix(1.92,1.24,down)+.403*enter,1,spread);
+  const accent=['var(--muted)','var(--accent)','currentColor'][j+1];
+  s+=`<g transform="translate(${x} ${y}) scale(${z}) rotate(${j*(1-spread)*14})" opacity="${j?step(.26,1,enter):1}">
+  <rect x="-47" y="-91" width="94" height="182" rx="16" fill="currentColor" stroke="var(--muted)" stroke-width="2"/>
+  <rect x="-42" y="-86" width="84" height="172" rx="12" fill="var(--paper)"/>
+  <path d="M-14-79H14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <rect x="-35" y="-64" width="70" height="69" rx="7" fill="${accent}"/>
+  <circle cy="-30" r="23" fill="var(--paper)" opacity=".6"/><path d="M-21-12 0-50 23-12Z" fill="var(--paper)"/>
+  <path d="M-32 20H28M-32 30H11M-32 40H22" stroke="currentColor" stroke-width="4"/>
+  <rect x="-33" y="54" width="66" height="20" rx="10" fill="${accent}"/></g>
+  <text x="${x}" y="317" opacity="${spread}" text-anchor="middle" fill="var(--paper)" font-family="sans-serif" font-size="13">${['Explore','Choose','Book'][j+1]}</text>`;
+ }
+ for(const j of [-1,1])s+=`<g transform="translate(${180+117*j} ${187+j*46}) scale(${1-down})"><circle r="24" fill="var(--accent)"/><path d="M-9 0H9M0-9V9" stroke="var(--paper)" stroke-width="3"/></g>`;
+ svg.innerHTML=s;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

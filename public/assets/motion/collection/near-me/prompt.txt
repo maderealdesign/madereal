@@ -1,0 +1,93 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Three.js · Depth fog · Refraction · Particle trails · Camera orbit. The score spans about 4 viewport heights.
+0% — Descend towards the layered pin.
+19% — Trace the illuminated call route.
+34% — Start the next orbit towards quotes.
+53% — Settle on the second symbol.
+67% — Turn the lens towards visits.
+100% — Hold above the final route.
+
+Make three paths converge on one object with nested transparent shells. Render terrain first, use its depth to composite fog, then draw the lens and trails. On each new selection interpolate camera azimuth, elevation and distance from the preceding preset. Keep the route readable while the shell briefly separates. Replace the town and symbol with a setting from the brief.
+
+On phones, centre the pin between the heading and journey caption, with a lower-resolution valley behind it.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:400vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Descend towards the layered pin."],[0.19,"Trace the illuminated call route."],[0.34,"Start the next orbit towards quotes."],[0.53,"Settle on the second symbol."],[0.67,"Turn the lens towards visits."],[1,"Hold above the final route."]];
+function draw(p){
+ const t=p*3,k=Math.min(2,Math.floor(t)),f=t-k,turn=step(0,.44,f),lift=1-step(0,.2,p),av=[0,-32,43];
+ const theta=mix(av[Math.max(0,k-1)],av[k],turn);
+ let s=`<g transform="translate(180 ${245+45*lift}) scale(1 .55) rotate(${theta})">
+ <path d="M-126-130H126V130H-126Z" fill="var(--muted)" opacity=".15"/>`;
+ for(let x=-120;x<120;x+=40)for(let y=-120;y<120;y+=40){
+  s+=`<rect x="${x}" y="${y}" width="34" height="34" rx="3" fill="var(--muted)" opacity="${.25+.22*Math.sin(x+y*13)}"/>`;
+ }
+ for(let i=0;i<3;i++){
+  const d=['M-120 117H-43V33H0V0','M120 75H37V-4H0V0','M-121-84H-42V-5H0V0'][i];
+  s+=`<path d="${d}" stroke="currentColor" stroke-width="9" opacity=".15" fill="none"/>`;
+  if(i===k)s+=`<path d="${d}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-step(0,.67,f)}" fill="none"/>`;
+ }
+ s+='</g>';
+ const peel=Math.sin(Math.PI*turn);
+ s+=`<g transform="translate(180 ${161+lift*28}) scale(${1.3-.34*lift})">`;
+ for(let j=2;j>=0;j--)s+=`<path d="M0 67Q-50 4-50-15A50 50 0 1 1 50-15Q50 4 0 67Z" transform="translate(${(j-1)*(6+peel*26)} ${j*2})" fill="${['var(--accent)','var(--paper)','currentColor'][j]}" opacity="${j?.74:1}" stroke="currentColor" stroke-width="1.5"/>`;
+ s+=`<g transform="translate(${-6-peel*26} -15)"><circle r="33" fill="var(--paper)"/>
+ <path d="${['M-15-11Q-13 10 11 15L16 7 6 3 3 8Q-6 4-8-5L-3-8-8-16Z','M-16-11H16V10H-5L-14 17V10H-16ZM-9-4H9M-9 3H4','M-16 0H15M3-12 15 0 3 12'][k]}" stroke="currentColor" stroke-linejoin="round" stroke-width="3" fill="none"/></g></g>`;
+ svg.innerHTML=s;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

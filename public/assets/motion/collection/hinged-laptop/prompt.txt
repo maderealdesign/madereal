@@ -1,0 +1,94 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses CSS perspective · Hinge rotation · Inset mask · Live typography. The score spans about 1.4 viewport heights.
+0% — Open with a short customer request and an almost closed laptop.
+19% — Rotate the display around the base of the screen.
+39% — Settle the open lid before drawing attention to the page.
+55% — Move an update from the right and clip it within the browser.
+100% — Leave the new booking panel in place.
+
+Use the same hinge for the screen bezel, camera and viewport. Put the origin on the lower edge and project from 700px. Ease the lid from −76 degrees to upright over the first 39% of travel. Hold for one tenth, then pair a short horizontal shift with a right-to-left inset mask until 78%. Keep the base fixed. Choose a physical container and an update appropriate to the new service.
+
+On phones, place the request above the object, centre the stack and trim the heading on short screens. Keep the original object proportions.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:140vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Open with a short customer request and an almost closed laptop."],[0.19,"Rotate the display around the base of the screen."],[0.39,"Settle the open lid before drawing attention to the page."],[0.55,"Move an update from the right and clip it within the browser."],[1,"Leave the new booking panel in place."]];
+function draw(p){
+ const a=.07+step(.02,.4,p)*1.58,h=161*Math.sin(a),w=36*Math.cos(a),t=step(.41,.78,p);
+ let s=`<rect x="64" y="36" width="232" height="42" rx="20" fill="var(--accent)"/><text x="180" y="62" font-size="15" font-weight="bold" fill="var(--paper)" text-anchor="middle">Can people book online?</text>
+ <ellipse cx="180" cy="323" rx="164" ry="19" fill="var(--muted)" opacity=".4"/>
+ <path d="M17 321L44 261H316L343 321V329H17Z" fill="currentColor"/>
+ <path d="M17 321L44 261H316L343 321Z" fill="var(--muted)"/>
+ <path stroke="currentColor" stroke-dasharray="14 3" stroke-width="5" d="M63 275H299M56 284H304M48 293H312"/>
+ <rect x="145" y="301" width="70" height="14" rx="4" fill="var(--paper)"/>
+ <path d="M44 261L${44-w*.55} ${261+w*1.5-h}H${316+w*.55}L316 261Z" fill="currentColor"/>
+ <g transform="translate(180 ${261+w*1.5-h}) scale(${1+w*.003} ${h/161})">
+ <rect x="-136" width="272" height="161" rx="9" fill="currentColor"/>
+ <svg x="-127" y="9" width="254" height="142" overflow="hidden"><rect width="254" height="142" fill="var(--paper)"/>
+ <path stroke="var(--muted)" stroke-width="4" d="M13 14H26M35 14H175"/>
+ <g transform="translate(${-254*t} 0)">
+ <circle cx="184" cy="85" r="44" fill="var(--accent)"/>
+ <path stroke="currentColor" stroke-width="9" d="M16 58H115M16 75H89M16 112H70"/>
+ <g transform="translate(254 0)">
+ <text x="16" y="52" font-size="20" font-weight="bold" fill="currentColor">Pick a time</text>
+ ${['10.00','12.00','15.00'].map((v,i)=>`<g transform="translate(${16+i*76} 66)"><rect width="68" height="28" rx="6" fill="${i===1?'var(--accent)':'currentColor'}"/><text x="34" y="19" text-anchor="middle" fill="var(--paper)" font-size="14">${v}</text></g>`).join('')}
+ <path stroke="var(--muted)" stroke-width="5" d="M16 115H143"/>
+ </g></g></svg></g>`;
+ svg.innerHTML=s;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

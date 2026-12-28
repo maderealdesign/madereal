@@ -1,0 +1,96 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Layered WebP · Isometric cutaway · CSS transforms · Exploded view. The score spans about 2.5 viewport heights.
+0% — Hold on the bed of compacted stone.
+20% — Lower the first mesh.
+40% — Fit the binder layer over the mesh.
+60% — Place the upper reinforcement.
+80% — Settle the pale resin course.
+100% — Separate the whole stack to compare the five materials.
+
+Prepare transparent views of the parts from a single fixed angle with matching widths and origins. Lay them in construction order over one elliptical shadow. For each part subtract its ordinal offset from four times the build fraction, clamp and use that value to lower it onto the previous part. Increase opacity during the first half of its descent. Shift the whole stack down as its height increases. At the end multiply an inspection gap by each part index to expose the section without changing perspective. Measure offsets from image height so the layers stay registered on resize.
+
+On phones, use one fluid image width and a fixed 1.32 stage aspect ratio. Keep every displacement proportional to the cut-out height.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:250vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Hold on the bed of compacted stone."],[0.2,"Lower the first mesh."],[0.4,"Fit the binder layer over the mesh."],[0.6,"Place the upper reinforcement."],[0.8,"Settle the pale resin course."],[1,"Separate the whole stack to compare the five materials."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',I='currentColor',spread=step(.8,1,p);
+ let out='';
+ for(let i=0;i<5;i++){
+  const t=i?step(.2*(i-1),.2*i,p):1,c=[M,I,I,A,P][i],h=[42,6,32,6,22][i],x=40+spread*i*7,y=292-[0,6,38,44,66][i]-(1-t)*156-spread*i*28;
+  let layer='';
+  if(i%2){
+   for(let j=0;j<22;j++)layer+=`M${j*10} 0l43-32M${20+j*10} -15h10`;
+   for(let j=0;j<5;j++)layer+=`M${j*10.75} ${-j*8}h210`;
+   layer=`<path fill="none" stroke-width="2" stroke="${c}" d="${layer}"/><path stroke="${c}" stroke-width="4" d="M0 0h210l43-32"/>`
+  }else{
+   const d=i===4?A:M;
+   for(let j=0;j<28;j++){
+    const a=7+14*(j%14),b=h*(j<14?.29:.73);
+    layer+=`<path transform="translate(${a} ${b}) rotate(${j*71}) scale(${i===4?.46:1})" fill="${j%3?P:I}" opacity=".33" d="M-6 0L-2-5 5-3 6 3 0 5Z"/>`
+   }
+   layer=`<path fill="${c}" stroke="${I}" stroke-width="2" d="M0 0L43-32H253V${h-32}L210 ${h}H0Z"/>
+   <path fill="${d}" d="M0 0L43-32H253L210 0Z"/>
+   <path fill="${I}" opacity=".37" d="M210 0L253-32v${h}l-43 32Z"/>${layer}`
+  }
+  out+=`<g opacity="${step(0,.25,t)}" transform="translate(${x} ${y}) rotate(${(1-t)*-6})">${layer}</g>`
+ }
+ svg.innerHTML=out
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

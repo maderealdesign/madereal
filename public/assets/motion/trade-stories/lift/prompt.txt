@@ -1,0 +1,121 @@
+Help me build an original scrolling website scene inspired by “From a van to a four-storey building”. Ask me the following question first and wait for my reply, unless I’ve already answered it.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+Use what I’ve already told you. Ask only what’s missing, one or two questions at a time. Find out what the business does, who it serves, where this belongs and what visitors should do next. If the visual direction is open, ask this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Ask about approved logo, colours, type, imagery and claims, then the site platform, available assets, integration limits, motion preferences and accessibility. Suggest a direction if I have no preference. Keep this a conversation. Don’t require a form, an attachment or a link.
+
+Once clear, propose a bespoke visual idea, then implement it. Translate the sequence below into subjects that explain my offer. Use only material I can use. Avoid copying someone else’s identity, wording or artwork. Keep the page silent, with native reversible scrolling, keyboard access, readable content without JavaScript and a static reduced-motion version. No tracking, uploading or publishing.
+
+In ordinary chat, give complete runnable code and integration steps. If your tools support previews, show the working scene. If you have authorised file access, build locally within scope. Check narrow phones, desktop, pauses, fast scrolling, reversal, keyboard and reduced motion. Say what you actually tested.
+
+Reference movement · From a van to a four-storey building
+The richer visual uses Three.js · WebGL2 · Surface sampling · Particle morph · Dithered dissolve · Articulated lift · Camera orbit. The score spans about 3 viewport heights.
+0% — Roll the van towards the camera.
+20.6% — Turn broadside and reveal the side panel.
+29.3% — Carry the van into a rotating cloud of droplets.
+38% — Resolve the folded scissor lift.
+59.3% — Raise three stages as the camera pulls back.
+68.3% — Spin a second cloud towards the building footprint.
+77.2% — Bring the first floor into position.
+100% — Turn all four floors into place and look down across the site.
+
+Pick three scales of the same operation. Model each subject separately and give each a physical action before changing subjects. Pose the first model at the end of its action and the next at the start. Seed an equal number of surface points on both poses, weighting triangles by area. Carry points along a rotating arc between these two buffers. Hide solid faces with a dither threshold while the cloud is dense. Ease camera distance, pitch and target height between bounds fitted to each model. Keep the street and key light continuous. Make wheel rotation and lift linkages functions of the same progress.
+
+On phones, fit each subject to the portrait width. Reduce particle counts and shadow resolution on small screens.
+
+The HTML below is a simplified vector study of the timing and movement. It does not reproduce the full visual, materials or 3D effects. Save just the fenced code as scene.html and open it in a browser. No downloads or build tools are needed. Adapt the scoped section, colours, heading, captions and draw(p) function. If the site blocks inline code, move styles and scripts into local files and initialise the section explicitly.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From a van to a four-storey building</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:300vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] h1{margin:0;font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+[data-motion-study] ol{max-width:40em;margin:auto;padding:1rem 2rem 3rem;line-height:1.5}
+[data-motion-study][data-active] ol{display:none}
+[data-motion-study]:not([data-active]){height:auto}
+[data-motion-study]:not([data-active])>div{height:auto;position:static}
+[data-motion-study]:not([data-active]) :is(svg,small){display:none}
+@media(prefers-reduced-motion:reduce){
+ [data-motion-study][data-active]{height:auto}
+ [data-motion-study][data-active]>div{height:auto;position:static;grid-template-rows:auto 45vh}
+ [data-motion-study][data-active] small{display:none}
+ [data-motion-study][data-active] ol{display:block}
+}
+</style>
+<div><div><b>VECTOR STUDY</b><h1>From a van to a four-storey building</h1></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<ol><li>Roll the van towards the camera.</li><li>Turn broadside and reveal the side panel.</li><li>Carry the van into a rotating cloud of droplets.</li><li>Resolve the folded scissor lift.</li><li>Raise three stages as the camera pulls back.</li><li>Spin a second cloud towards the building footprint.</li><li>Bring the first floor into position.</li><li>Turn all four floors into place and look down across the site.</li></ol>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Roll the van towards the camera."],[0.206,"Turn broadside and reveal the side panel."],[0.293,"Carry the van into a rotating cloud of droplets."],[0.38,"Resolve the folded scissor lift."],[0.593,"Raise three stages as the camera pulls back."],[0.683,"Spin a second cloud towards the building footprint."],[0.772,"Bring the first floor into position."],[1,"Turn all four floors into place and look down across the site."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',I='currentColor',t=step(0,.21,p),l=step(.38,.59,p),h=14+41*l;
+ let drops='',lift='',building='',wheels='';
+ for(let i=0;i<54;i++){
+  const j=p<.5?.293:.683,a=(p-j)/.1,u=clamp(1-Math.abs(a)),r=18+u*(29+i*53%102),b=a*3+i*2.4;
+  drops+=`<circle cx="${180+Math.cos(b)*r}" cy="${210+Math.sin(b)*r}" r="${(3+i%6)*u}" fill="${i%3?M:A}"/>`
+ }
+ for(let i=0;i<3;i++)lift+=`<path stroke="${I}" stroke-width="9" d="M-56 ${-i*h}l112 ${-h}M56 ${-i*h}l-112 ${-h}"/><circle cy="${-(i+.5)*h}" r="5" fill="${P}"/>`;
+ for(let i=0;i<4;i++){
+  const k=step(.69+i*.067,.79+i*.067,p);
+  building+=`<g transform="translate(62 ${260-i*51}) scale(${k} 1) skewY(${7-5*k})" opacity="${k}">
+  <path fill="${I}" d="M0 0H160L214-25V26L160 51H0Z"/>
+  <path fill="${M}" d="M0 0L54-25H214L160 0Z"/>
+  <path fill="${A}" d="M160 0L214-25V26L160 51Z"/>
+  <path stroke="${P}" stroke-width="30" stroke-dasharray="25 12" d="M10 23h145"/>
+  <path stroke="${M}" stroke-width="7" d="M0 47h160"/></g>`
+ }
+ for(const x of [-78,78])wheels+=`<circle cx="${x}" r="24"/><circle cx="${x}" r="11" fill="${M}"/>`;
+ const van=1-step(.21,.3,p),machine=step(.292,.38,p)*(1-step(.59,.68,p));
+ svg.innerHTML=`<g fill="${I}">
+ <ellipse cx="180" cy="319" rx="139" ry="11" opacity=".1"/>
+ <g transform="translate(${115+t*65} ${245+t*48}) scale(${van*(.52+t*.48)}) skewY(${(1-t)*8})">
+ <path d="M-135 0V-49L-94-102H113Q135-102 135-79V0Z"/>
+ <path fill="${P}" d="M-121-52L-88-93H-54V-52Z"/>
+ <path fill="${M}" d="M-43-93H123V-19H-43Z"/>
+ <path fill="${A}" d="M-43-49L123-92V-57L-43-19Z"/>
+ ${wheels}</g>
+ <g transform="translate(180 258) scale(${machine})">${lift}
+ <rect x="-83" width="166" height="35" rx="9" fill="${A}"/>
+ <g transform="translate(0 34) scale(.75)">${wheels}</g>
+ <path fill="none" stroke="${A}" stroke-width="7" d="M-75 ${-3*h}v-40h150v40H-75M0 ${-3*h}v-40"/>
+ <path stroke="${I}" stroke-width="12" d="M-86 ${-3*h}h172"/></g>
+ ${building}${drops}</g>`
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+root.setAttribute("data-active","");
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?1:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

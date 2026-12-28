@@ -9,7 +9,9 @@ import {homePage, localSeoPage, aiPage, billboardPage} from './storefront/index.
 import {menusPage} from './menus.mjs';
 import {menuIntakePages} from './menu-intake.mjs';
 import {menuCataloguePage} from './menu-catalogue.mjs';
+import {motionPage} from './motion.mjs';
 export const pages={...servicePages,...informationPages,'/menus/':menusPage()};
+pages['/motion/']=motionPage();
 Object.assign(pages,menuIntakePages);
 pages['/menus/browse/']=menuCataloguePage();
 const add=(path,title,description,body,options={})=>pages[path]=layout({path,title,description,body,...options});

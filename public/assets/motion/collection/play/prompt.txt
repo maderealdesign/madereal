@@ -1,0 +1,88 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Three.js · Orthographic camera · Object handoff · Procedural lettering. The score spans about 6 viewport heights.
+0% — Introduce oversized lettering with one reflective character.
+25% — Carry that character into the hinge of a folding object.
+50% — Hand the action to a paper envelope.
+75% — Open a miniature shop.
+100% — Recompose the shapes as a report.
+
+Choose one recurring shape that can become part of the next object. Stage every object in the same orthographic pixel space. Move the shared shape first, then reveal the receiving assembly, matching its scale and tangents. Synchronise the background switch with the handoff. Replace the drawing details with tools that belong to the new craft.
+
+On phones, below 801 px, frame the subject separately from the text, adjust type for portrait and use a smaller render target.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:600vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0.0,"Introduce oversized lettering with one reflective character."],[0.25,"Carry that character into the hinge of a folding object."],[0.5,"Hand the action to a paper envelope."],[0.75,"Open a miniature shop."],[1.0,"Recompose the shapes as a report."]];
+function draw(p){
+ const t=p*4,k=Math.round(t),q=t-k,jump=Math.sin(Math.PI*t)**2;
+ const card=['M-89-60H41L95 0 41 60H-89Z','M-52-98H52V-5H-52Z M-52 6H52V99H-52Z','M-99-60H99V60H-99Z','M-81-46H81V77H-81Z','M-89 77V-4H-45V77Z M-23 77V-42H21V77Z M44 77V-94H88V77Z'][k];
+ const insert=['M-62-14H-9M-62 9H-23','M-36-79H36V-24H-36ZM-29 34H29M-29 52H29M-29 70H29','M-99-59 0 12 99-59M-99 60-33-9M99 60 33-9','M-99-30-73-72H73L99-30ZM-51 75V-5H0V75M18-5H61V37H18Z','M-87-41-18-82 9-75 36-103'][k];
+ let s=`<g transform="translate(180 205) rotate(${k%2?11:-11})">
+ <rect x="-129" y="-128" width="258" height="256" fill="var(--muted)" opacity=".17" stroke="currentColor" stroke-width="2"/>`;
+ for(const x of [-129,129])for(const y of [-128,128])s+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" stroke="currentColor" fill="var(--paper)"/>`;
+ const sc=1-step(.1,.5,Math.abs(q));
+ s+=`<g transform="rotate(${140*q}) scale(${sc})" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+ <path d="${card}" transform="translate(9 11)" fill="currentColor"/>
+ <path d="${card}" fill="var(--paper)"/>
+ <path d="${insert}" fill="var(--accent)" stroke-linecap="round" stroke-width="6"/></g>
+ <g transform="translate(${[45,0,0,0,67][k]*(1-jump)+jump*90*Math.sin(t*3.14)} ${[0,0,13,-38,-94][k]*(1-jump)-jump*97}) scale(${1+jump}) rotate(${t*180})">
+ <circle r="24" fill="var(--accent)" stroke="currentColor" stroke-width="4"/><circle r="9" fill="var(--paper)" stroke="currentColor" stroke-width="3"/>
+ <path d="M-14-8Q-8-20 6-15" fill="none" stroke="var(--paper)" stroke-width="4"/></g></g>`;
+ svg.innerHTML=s;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

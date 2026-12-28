@@ -1,0 +1,87 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Three.js · Procedural terrain · Camera tracking · Vehicle rig · Depth culling. The score spans about 5 viewport heights.
+0% — Open at an upright phone beside the road.
+10.1% — The phone recedes and the van rounds the first bend.
+20% — Lock the lens onto the next screen.
+50% — Follow the courier through stepped terrain.
+80% — Swing back towards the next stop.
+100% — Park on the final phone.
+
+Cut a terrain mesh into horizontal sheets and flatten the floor along a winding function. Space phone anchors every 18 units. Derive the van heading from the track tangent and lower the camera between stops. Use a sine-squared travel factor to bank, then look ahead and level out before each screen grows. Choose a new vehicle or guide that suits the next business.
+
+On phones, recalculate the camera on aspect change. Use phone captures at every size to keep the upright screens.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:500vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Open at an upright phone beside the road."],[0.101,"The phone recedes and the van rounds the first bend."],[0.2,"Lock the lens onto the next screen."],[0.5,"Follow the courier through stepped terrain."],[0.8,"Swing back towards the next stop."],[1,"Park on the final phone."]];
+function draw(p){
+ const pt=u=>[180+82*Math.cos(Math.PI*u),320-172*u],q=5*p,i=Math.floor(q),u=i+step(0,1,q-i),[x,y]=pt(u),z=1.42-.54*Math.sin(Math.PI*(u-i));
+ const road=Array.from({length:241},(_,j)=>pt(j/40-.5).join(',')).join(' ');
+ let s='';
+ for(let j=-1;j<7;j++){
+ const [X,Y]=pt(j);
+ for(let k=0;k<4;k++)s+=`<ellipse cx="${360-X}" cy="${Y+20-8*k}" rx="${102-k*16}" ry="${54-k*9}" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>`;
+ }
+ s+=`<polyline points="${road}" fill="none" stroke="currentColor" stroke-width="44"/><polyline points="${road}" fill="none" stroke="var(--paper)" stroke-width="2" stroke-dasharray="8 9"/>`;
+ for(let j=0;j<=5;j++){
+ const [X,Y]=pt(j);
+ s+=`<g transform="translate(${X+(j%2?72:-72)} ${Y-40})"><ellipse cy="51" rx="42" ry="9" fill="var(--muted)"/><rect x="-31" y="-52" width="62" height="104" rx="11" fill="currentColor"/><rect x="-26" y="-46" width="52" height="91" rx="7" fill="var(--paper)"/><path d="M-13-32h26M-13-24H4" stroke="currentColor" stroke-width="3"/><circle cy="10" r="19" fill="var(--accent)"/><text y="16" font-size="18" text-anchor="middle" fill="var(--paper)">0${j+1}</text></g>`;
+ }
+ svg.innerHTML=`<svg y="20" width="360" height="360" overflow="hidden"><g transform="translate(180 220) scale(${z}) translate(${-x+(x-180)*.4} ${-y})">${s}<g transform="translate(${x} ${y}) rotate(${-Math.atan2(82*Math.PI*Math.sin(Math.PI*u),172)*180/Math.PI})"><rect x="-14" y="-24" width="28" height="48" rx="6" fill="var(--accent)"/><path d="M-11-18H11L9-10H-9Z" fill="currentColor"/><rect x="-10" y="-6" width="20" height="24" rx="2" fill="var(--paper)"/></g></g></svg>`;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

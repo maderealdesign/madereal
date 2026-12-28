@@ -1,0 +1,85 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses SVG projection · Scroll thresholds · Depth parallax · Canvas 2D · Door timing · Layer caching. The score spans about 5 viewport heights.
+0% — Frame the opening proposition above the roof.
+20% — Light the first rooms and introduce calls.
+40% — Explain quote requests while the next windows illuminate.
+56% — Bring visitors through the door with accurate directions.
+74% — Show the reporting beat as the lobby comes into view.
+100% — Hold at the illuminated pavement as guests cross.
+
+Project both walls onto a single SVG using the same horizon and two vanishing points. Store each lit room’s projected centre as a fraction of facade height. As it crosses a sight line at 67% of screen height, ease that room’s glow over a 9% window. Use a slow roof-centred retreat for depth. Bake stationary lighting and paving once and draw people on a shallow foreground canvas. Match the door movement to the signed time of arrival and keep all layers reversible. Use architectural features and outcomes specific to the next brief.
+
+On phones, centre a larger facade and let each caption share the viewport with the building. Finish with the entrance clear.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:500vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Frame the opening proposition above the roof."],[0.2,"Light the first rooms and introduce calls."],[0.4,"Explain quote requests while the next windows illuminate."],[0.56,"Bring visitors through the door with accurate directions."],[0.74,"Show the reporting beat as the lobby comes into view."],[1,"Hold at the illuminated pavement as guests cross."]];
+function draw(p){
+ const y=115-425*step(0,.9,p),w=step(.51,.61,p)-step(.71,.82,p);
+ let s='<path d="M37 0H294V596H37Z" fill="currentColor"/><path d="M294 0l34 23V612L294 596Z" fill="var(--muted)"/><path d="M36 0l35-22H269L294 0Z" fill="var(--accent)"/><text x="165" y="-40" fill="currentColor" text-anchor="middle" font-size="24" letter-spacing="5">OPEN LATE</text>';
+ for(let r=0;r<6;r++)for(let c=0;c<4;c++){
+ const a=.06+r*.101+c*.033,k=step(a,a+.074,p);
+ s+=`<g transform="translate(${55+c*60} ${20+r*76})"><path fill="var(--muted)" d="M0 0h43v53H0Z"/><g opacity="${k}"><rect width="43" height="53" fill="var(--accent)"/><path d="M4 49L21 4L39 49Z" fill="var(--paper)" opacity=".58"/><circle cx="21" cy="14" r="5" fill="var(--paper)"/></g><path stroke="currentColor" stroke-width="3" d="M0 24H43M21 0V53"/></g>`;
+ }
+ s+='<path fill="var(--accent)" d="M67 464H267V487H67ZM106 487H223V596H106Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M0 600H297L360 630"/>';
+ for(let i of [-1,1])s+=`<rect x="${165+(i<0?-58:0)+i*w*36}" y="489" width="58" height="105" fill="var(--paper)" stroke="currentColor" stroke-width="3"/>`;
+ for(let j=0;j<3;j++)s+=`<g transform="translate(${(p-.72)*1660-j*87} ${614+j*11})" fill="currentColor"><circle cy="-58" r="8"/><rect x="-10" y="-48" width="20" height="31" rx="6" fill="${j===1?'var(--accent)':'currentColor'}"/><path d="M0-22l${Math.sin(90*p+j)*11} 22M0-22l${-Math.sin(90*p+j)*11} 22" stroke="currentColor" stroke-width="6"/></g>`;
+ const names=['Calls','Quotes','Directions','Reports'];
+ svg.innerHTML=`<svg y="20" width="360" height="360" overflow="hidden"><g transform="translate(0 ${y})">${s}</g><g transform="translate(${mix(-126,12,step(.08,.16,p))} 20)"><rect width="122" height="38" rx="4" fill="var(--accent)"/><text x="61" y="25" font-size="17" font-weight="bold" text-anchor="middle" fill="var(--paper)">${names[Math.min(3,Math.floor(Math.max(0,p-.12)*5))]}</text></g></svg>`;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

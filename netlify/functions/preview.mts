@@ -5,6 +5,7 @@ declare const Netlify: {
 };
 
 const RESERVED_SLUGS = new Set([
+    "motion",
     "websites", "menu", "menus", "local-seo", "ai", "billboard", "billboards", "work", "pricing", "one-off-websites", "google-business-profile",
     "free-preview", "preview-received", "locations", "checkout", "payment-return", "404",
     "admin",
@@ -135,6 +136,7 @@ export const config = {
     path: "/:slug",
     preferStatic: true,
     excludedPath: [
+        "/motion", "/motion/",
         "/websites", "/menu", "/menu/", "/menu.html", "/menus", "/menus/", "/menus.html", "/local-seo", "/local-seo/", "/ai", "/ai/", "/billboard", "/billboard/", "/billboard.html", "/billboards", "/billboards/", "/billboards.html", "/work", "/pricing", "/one-off-websites", "/google-business-profile",
         "/free-preview", "/preview-received", "/locations", "/checkout", "/payment-return", "/404",
         "/admin",

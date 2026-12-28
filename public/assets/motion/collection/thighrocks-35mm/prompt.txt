@@ -1,0 +1,95 @@
+Help me build a private, original scrolling website scene. Your first response should ask only this question, then wait for my reply.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+If I already answered it, skip it. Use relevant, authorised business context you already have, including a matching business brief when available. Never require a local file, skill or private link. Keep clients separate. Ask only about missing details, one or two questions at a time. When the visual direction is still open, ask me this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Find out what the business offers, the section and visitor action, and what logo, colours, type, imagery and claims I have permission to use. For an existing site, ask about its platform, insertion point and constraints. Check motion preference and accessibility. Adapt only approved material. If no look is supplied, suggest one. Do not ask me to fill out a form.
+
+Once clear, make a bespoke working implementation. Ordinary chat should give complete runnable code and integration steps. If you can preview, show the interactive scene. With authorised file access, work locally in scope. Test phone and desktop framing, reversal, keyboard scrolling, reduced motion and fallback. Say what you tested. Keep it silent. No tracking. Do not transmit files or data, publish or deploy without my explicit approval.
+
+The reference uses Three.js · WebGL 2 · Lathe geometry · Exploded view · Camera zoom · Canvas textures · Helical mesh · Clipping mask · Staggered impacts. The score spans about 7 viewport heights.
+0% — Frame an assembled object against oversized type.
+18% — Turn it through one revolution as captions swap sides.
+27% — Slide six parts off a shared shaft. Highlight one at a time.
+38% — Align the holes, pull the handle away and zoom through the centre.
+51% — Follow a helix of photographs into the surrounding landscape.
+66% — Fan out seven translucent panels.
+82% — Develop the panoramic negative into full colour.
+100% — Let labelled blocks tumble, bounce and settle below the final title.
+
+Pick an object whose real components correspond to the service. Revolve cross-sections into separate occluding meshes and draw contour lines just outside each surface. Map progress to 0–11 with smoothstep windows. Rotate from 0–2, separate parts along their shared axis at 1.82–2.85, align a through-hole and zoom at 3.78–4.79. Match-cut to a textured strip wound 2.65 turns around a cylinder. Stagger panels by 0.079 units. Clip a positive photo over a negative at 8.52–9.43. Offset the final impacts by row and use quadratic descent with one small sine rebound. Rebuild geometry, copy and imagery around the new subject.
+
+On phones, scale the camera by height divided by width. Centre the model, put the captions below, wrap the panels onto two rows and settle five boxes per row.
+
+The runnable starter is a newly drawn, simplified SVG interpretation of the movement. It contains no original client source or artwork. It uses native HTML, CSS, SVG and JavaScript with no packages, build step, fonts to download or remote calls. Open scene.html in a browser. Reuse the scoped section, adjust the colour variables, brand, heading and captions, then customise draw(p). Keep scroll native, reversible and accessible. For sites that block inline scripts or styles, move them to approved local files and initialise each section explicitly.
+
+Save this complete example as scene.html.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll study</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:700vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] strong{font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){[data-motion-study]{height:185vh}}
+</style>
+<div><div><b>YOUR BRAND</b><strong>Your headline</strong></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Frame an assembled object against oversized type."],[0.18,"Turn it through one revolution as captions swap sides."],[0.27,"Slide six parts off a shared shaft. Highlight one at a time."],[0.38,"Align the holes, pull the handle away and zoom through the centre."],[0.51,"Follow a helix of photographs into the surrounding landscape."],[0.66,"Fan out seven translucent panels."],[0.82,"Develop the panoramic negative into full colour."],[1,"Let labelled blocks tumble, bounce and settle below the final title."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',I='currentColor',turn=step(0,.18,p),explode=step(.18,.28,p),zoom=step(.28,.405,p),fly=step(.36,.65,p),fan=step(.54,.7,p),colour=step(.7,.82,p);
+ let plates='',panels='',blocks='';
+ for(let j=0;j<7;j++){
+  const i=j-3,x=i*(21+16*explode)+Math.sign(i)*37;
+  if(i)plates+=`<g transform="translate(${x*(1-zoom)} 0) scale(${.29+.71*zoom} 1)">
+  <ellipse rx="58" ry="64" fill="${j%2?A:I}" stroke="${P}" stroke-width="4"/>
+  <circle r="21" fill="${P}" stroke="${M}" stroke-width="5"/></g>`;
+  const b=i*.82+fly*7,k=step(.34+j*.024,.46+j*.024,p),t=step(.82+j*.011,.935+j*.01,p),bounce=25*Math.abs(Math.sin(8*t))*(1-t);
+  panels+=`<g opacity="${.78+.22*colour}" transform="translate(${180+111*Math.cos(b)*(1-fan)+i*42*fan} ${182+95*Math.sin(b)*(1-fan)}) rotate(${(1-fan)*b*23+fan*i*7*(1-colour)}) scale(${k})">
+  <rect x="-20" y="-76" width="40" height="152" fill="${M}"/>
+  <path fill="${P}" d="M-20-32L9-54 20-44V7H-20Z"/>
+  <path fill="${I}" d="M-20 64V${j*17%43-13}l20-19 20 19V64Z"/>
+  <rect x="-20" y="44" width="40" height="32" opacity="${colour}" fill="${A}"/></g>`;
+  blocks+=`<rect transform="translate(${180+i*42} ${124+188*t-bounce}) rotate(${(1-t)*i*68})" x="-19" y="-19" rx="5" width="38" height="38" opacity="${t}" fill="${j%2?I:A}"/>`
+ }
+ svg.innerHTML=`${panels}
+ <g fill="${I}" opacity="${1-step(.35,.41,p)}" transform="translate(180 192) rotate(${turn*360-14+14*zoom}) scale(${1+2*zoom**6})">
+ <rect x="-147" y="-11" width="294" height="22" rx="9" fill="${M}" opacity="${1-zoom}"/>
+ ${plates}</g>${blocks}`
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?beats[i][0]:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

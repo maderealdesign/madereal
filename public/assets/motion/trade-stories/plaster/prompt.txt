@@ -1,0 +1,121 @@
+Help me build an original scrolling website scene inspired by “From a trowel to a finished loft”. Ask me the following question first and wait for my reply, unless I’ve already answered it.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+Use what I’ve already told you. Ask only what’s missing, one or two questions at a time. Find out what the business does, who it serves, where this belongs and what visitors should do next. If the visual direction is open, ask this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Ask about approved logo, colours, type, imagery and claims, then the site platform, available assets, integration limits, motion preferences and accessibility. Suggest a direction if I have no preference. Keep this a conversation. Don’t require a form, an attachment or a link.
+
+Once clear, propose a bespoke visual idea, then implement it. Translate the sequence below into subjects that explain my offer. Use only material I can use. Avoid copying someone else’s identity, wording or artwork. Keep the page silent, with native reversible scrolling, keyboard access, readable content without JavaScript and a static reduced-motion version. No tracking, uploading or publishing.
+
+In ordinary chat, give complete runnable code and integration steps. If your tools support previews, show the working scene. If you have authorised file access, build locally within scope. Check narrow phones, desktop, pauses, fast scrolling, reversal, keyboard and reduced motion. Say what you actually tested.
+
+Reference movement · From a trowel to a finished loft
+The richer visual uses Three.js · WebGL2 · Procedural modelling · Fragment shader · Instanced particles · Camera pullback · Staggered assembly. The score spans about 2.65 viewport heights.
+0% — Hold the steel blade close to the lens.
+14% — Roll the handle into the light.
+28% — Sweep a diagonal opening through the plaster and scatter chips.
+42% — Pull back as the gable and floor emerge.
+62% — Extend both walls. Fold in the roof and fit the window.
+82% — Seat the beams, roof light and radiator.
+100% — Turn the open room towards the viewer as warm light catches the floor.
+
+Choose a tool and the space or object it changes. Model both at their own scale. In a single perspective view, animate the tool using position and Euler rotation. Drive a noisy diagonal shader edge from the same progress value as the working edge. Seed chips along the contact line, with a second slower field for powder. Between 26% and 63% widen the view and reveal a separate assembly group. Give each component a start, finish, offset and rotation relative to its final transform. Ease structural pieces into place before small trim. Fade the studio lights as an interior light rises. Derive every pose from absolute progress so reversing works.
+
+On phones, use a separate portrait field of view, centre the tool and leave clear space above and below. Cap the buffer by pixel count.
+
+The HTML below is a simplified vector study of the timing and movement. It does not reproduce the full visual, materials or 3D effects. Save just the fenced code as scene.html and open it in a browser. No downloads or build tools are needed. Adapt the scoped section, colours, heading, captions and draw(p) function. If the site blocks inline code, move styles and scripts into local files and initialise the section explicitly.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From a trowel to a finished loft</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:265vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] h1{margin:0;font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+[data-motion-study] ol{max-width:40em;margin:auto;padding:1rem 2rem 3rem;line-height:1.5}
+[data-motion-study][data-active] ol{display:none}
+[data-motion-study]:not([data-active]){height:auto}
+[data-motion-study]:not([data-active])>div{height:auto;position:static}
+[data-motion-study]:not([data-active]) :is(svg,small){display:none}
+@media(prefers-reduced-motion:reduce){
+ [data-motion-study][data-active]{height:auto}
+ [data-motion-study][data-active]>div{height:auto;position:static;grid-template-rows:auto 45vh}
+ [data-motion-study][data-active] small{display:none}
+ [data-motion-study][data-active] ol{display:block}
+}
+</style>
+<div><div><b>VECTOR STUDY</b><h1>From a trowel to a finished loft</h1></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<ol><li>Hold the steel blade close to the lens.</li><li>Roll the handle into the light.</li><li>Sweep a diagonal opening through the plaster and scatter chips.</li><li>Pull back as the gable and floor emerge.</li><li>Extend both walls. Fold in the roof and fit the window.</li><li>Seat the beams, roof light and radiator.</li><li>Turn the open room towards the viewer as warm light catches the floor.</li></ol>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Hold the steel blade close to the lens."],[0.14,"Roll the handle into the light."],[0.28,"Sweep a diagonal opening through the plaster and scatter chips."],[0.42,"Pull back as the gable and floor emerge."],[0.62,"Extend both walls. Fold in the roof and fit the window."],[0.82,"Seat the beams, roof light and radiator."],[1,"Turn the open room towards the viewer as warm light catches the floor."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',s=step(.12,.45,p),g=step(.25,.52,p),r=step(.46,.74,p),d=step(.66,.88,p),v=step(.78,1,p);
+ let chips='',floor='',bars='';
+ for(let i=0;i<39;i++){
+  const t=step(.16+i%9*.016,.55+i%6*.02,p);
+  chips+=`<path transform="translate(${28+i*8} ${284-i*4+(i%2?1:-1)*t*(30+i*7%85)}) rotate(${t*270+i*29}) scale(${Math.sin(t*3.14)*(1+i%4)})" fill="${i%4?M:A}" d="M-1-2L2 1 -2 1Z"/>`
+ }
+ for(let i=0;i<10;i++)floor+=`<path d="M${-84+i*19} 62l-42 43"/>`;
+ for(let i=0;i<7;i++)bars+=`<path d="M${-21+i*7} 29v24"/>`;
+ svg.innerHTML=`<g fill="currentColor" transform="translate(${207-26*v} 203) scale(${g}) skewY(${-5+5*v})">
+ <path d="M-96 69V-39L0-124 96-39V69Z"/>
+ <path fill="${P}" d="M-90 62V-36L0-116 89-36V62Z"/>
+ <path fill="${M}" d="M-90 62V-36L0-116 89-36V62Z" opacity=".27"/>
+ <path fill="${A}" d="M-94 62H94L57 113H-136Z"/>
+ <path d="M-136 113H57L94 62V72L57 122H-136Z"/>
+ <g stroke="${P}" stroke-width="2" opacity="${.2+.55*v}">${floor}</g>
+ <g transform="translate(0 -7) scale(${r})">
+ <path d="M-39-57H39V22H-39Z"/>
+ <path fill="${P}" d="M-34-52H-3V16H-34ZM3-52H34V16H3Z"/>
+ <path fill="${M}" d="M-33 14v-23l15-17L-3-8v22ZM3 14v-19l18-24 12 18v25Z"/></g>
+ <g transform="scale(${r} 1)">
+ <path fill="${M}" d="M94-40L54 7V112L94 62Z"/>
+ <path d="M-95-42L-136 5V113L-95 62ZM-106-44L0-132 109-42 61 8 -43-79 -147 9Z"/>
+ <path fill="${M}" d="M-106-44L0-132 -43-79 -147 9Z"/>
+ <path fill="${P}" opacity="${d}" d="M-27-109L22-69 -3-42 -51-82Z"/>
+ </g><g opacity="${d}" stroke="currentColor" stroke-width="5">${bars}</g></g>
+ ${chips}
+ <g opacity="${1-step(.31,.44,p)}" transform="translate(${162+174*s} ${233-157*s}) rotate(${-35+step(0,.16,p)*12}) scale(${1.08-.32*s})">
+ <path fill="currentColor" d="M-142-9H142L118 65H-139Z"/>
+ <path fill="${M}" d="M-139-13H139L115 57H-136Z"/>
+ <path d="M-110 44H98L122-9H88Z" fill="${P}" opacity=".65"/>
+ <path fill="none" stroke="currentColor" stroke-width="13" d="M83 19H-64Q-88 19-88-6V-26Q-88-47-64-47H53"/>
+ <rect x="-65" y="-68" width="161" height="41" rx="17" fill="${A}"/>
+ <path stroke="${P}" stroke-width="4" stroke-linecap="round" opacity=".7" d="M-43-58H70"/></g>`
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+root.setAttribute("data-active","");
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?1:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```

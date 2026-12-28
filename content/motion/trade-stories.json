@@ -1,0 +1,145 @@
+{
+  "id": "trade-stories",
+  "completed": "2026-12-28T21:19:55Z",
+  "name": "Three website concepts",
+  "intro": "What would you show first?",
+  "detail": "Tell us what you do and where you work. We’ll design a free homepage preview around your business. If you’d like a custom scroll story, we’ll agree the idea and cost with you before we build it.",
+  "scenes": [
+    {
+      "id": "plaster",
+      "theme": "ink",
+      "subject": "Plastering",
+      "headline": [
+        "K.S",
+        "Plastering"
+      ],
+      "alt": "A steel trowel cuts through plaster to reveal an illustrated loft in the K.S Plastering design.",
+      "caption": "Website concept · 3D illustration",
+      "beats": [
+        "Start with the tool.",
+        "Break through the plaster.",
+        "Step inside the finished loft."
+      ],
+      "story": {
+        "brand": "K.S Plastering",
+        "cards": [
+          {
+            "frame": 0,
+            "label": "3D illustration",
+            "title": "From blade to loft.",
+            "body": "Plastering, tiling and joinery by Kevin Smith. Ask about a free estimate for your room."
+          },
+          {
+            "frame": 20,
+            "label": "Plastering",
+            "title": "A clean skim.",
+            "body": "Kevin skims existing plaster and fits new boards where the room needs dry lining."
+          },
+          {
+            "frame": 39,
+            "label": "Joinery",
+            "title": "The finishing trim.",
+            "body": "From the stairs to the trim around a newly plastered wall, Kevin can fit the woodwork too."
+          },
+          {
+            "frame": 68,
+            "label": "Free estimate",
+            "title": "Planning a loft?",
+            "body": "Give Kevin the size of the room, your postcode and a description of the work for a free estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": "layers",
+      "theme": "sand",
+      "subject": "Resin driveways",
+      "headline": [
+        "Under the",
+        "surface."
+      ],
+      "alt": "The five illustrated VubaMac driveway courses separate with numbered markers, then reassemble.",
+      "caption": "Example build-up. Layers and depths confirmed after a site survey.",
+      "beats": [
+        "Start at the surface.",
+        "Lift the layers apart.",
+        "Put it all back together."
+      ],
+      "story": {
+        "brand": "RBC Surfacing Ltd",
+        "cards": [
+          {
+            "frame": 0,
+            "label": "01 / 05   ·   The VubaMac system",
+            "title": "Compacted stone",
+            "body": "We compact the stone to give the driveway a stable foundation and a route for water to drain."
+          },
+          {
+            "frame": 23,
+            "label": "02 / 05   ·   The VubaMac system",
+            "title": "Lower reinforcement mesh",
+            "body": "We lay Vuba SRM over the stone. Its open grid reinforces the base while letting water through."
+          },
+          {
+            "frame": 39,
+            "label": "03 / 05   ·   The VubaMac system",
+            "title": "VubaMac binder course",
+            "body": "We mix recycled aggregate with VubaMac binder, spread it across the mesh and roll it level."
+          },
+          {
+            "frame": 56,
+            "label": "04 / 05   ·   The VubaMac system",
+            "title": "Upper reinforcement mesh",
+            "body": "Where the design calls for it, we fit a second sheet of Vuba SRM for extra reinforcement."
+          },
+          {
+            "frame": 72,
+            "label": "05 / 05   ·   The VubaMac system",
+            "title": "Resin bound finish",
+            "body": "We mix your chosen stone with resin and trowel it smooth. Small gaps let rainwater pass through."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "theme": "sky",
+      "subject": "Commercial cleaning",
+      "headline": [
+        "Commercial",
+        "cleaning."
+      ],
+      "alt": "A Murphy’s van changes into a scissor lift and then an office block.",
+      "caption": "Commercial exterior cleaning.",
+      "beats": [
+        "Arrive on site.",
+        "Raise the platform.",
+        "Reveal the whole building."
+      ],
+      "story": {
+        "brand": "Murphy’s Commercial Exterior Cleaning",
+        "cards": [
+          {
+            "frame": 0,
+            "label": "Pressure washing",
+            "title": "At ground level.",
+            "body": "We pressure wash entrances, forecourts and service yards, planning the work around pedestrians and deliveries."
+          },
+          {
+            "frame": 24,
+            "label": "High-level cleaning",
+            "title": "To the roofline.",
+            "body": "From atrium windows to gutters and cladding, we use access platforms where needed to reach the upper floors."
+          },
+          {
+            "frame": 55,
+            "label": "Planned maintenance",
+            "title": "Across your site.",
+            "body": "Combine internal glass, exterior surfaces and walkways in one visit or arrange regular cleans around your opening hours."
+          }
+        ]
+      }
+    }
+  ],
+  "digest": "82ecd0eefa56616c13c37730fa0a1303886f4290431557b64353f04f94fbe5da"
+}

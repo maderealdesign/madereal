@@ -1,0 +1,108 @@
+Help me build an original scrolling website scene inspired by “How a driveway is built”. Ask me the following question first and wait for my reply, unless I’ve already answered it.
+
+Is this for your brand, one of your clients, or an existing website you want to add it to?
+
+Use what I’ve already told you. Ask only what’s missing, one or two questions at a time. Find out what the business does, who it serves, where this belongs and what visitors should do next. If the visual direction is open, ask this.
+
+Do you want to keep the scene's look and adapt branding, or use the same motion principle with an original look?
+
+Ask about approved logo, colours, type, imagery and claims, then the site platform, available assets, integration limits, motion preferences and accessibility. Suggest a direction if I have no preference. Keep this a conversation. Don’t require a form, an attachment or a link.
+
+Once clear, propose a bespoke visual idea, then implement it. Translate the sequence below into subjects that explain my offer. Use only material I can use. Avoid copying someone else’s identity, wording or artwork. Keep the page silent, with native reversible scrolling, keyboard access, readable content without JavaScript and a static reduced-motion version. No tracking, uploading or publishing.
+
+In ordinary chat, give complete runnable code and integration steps. If your tools support previews, show the working scene. If you have authorised file access, build locally within scope. Check narrow phones, desktop, pauses, fast scrolling, reversal, keyboard and reduced motion. Say what you actually tested.
+
+Reference movement · How a driveway is built
+The richer visual uses WebGL2 · Instanced geometry · Vertex deformation · Shadow mapping · Camera orbit · Projected marker. The score spans about 3 viewport heights.
+0% — Show the finished driveway sample.
+18% — Open all five courses above the compacted stone.
+38.5% — Unroll the first reinforcement sheet.
+59% — Settle the dark binder over the mesh.
+79.5% — Curl the upper sheet into place from a second direction.
+100% — Lift the camera above the smooth resin finish.
+
+Model each course in the same coordinate space. Instance small irregular solids for aggregate and build fine lattice strips for the mesh. Assign a thickness and an open gap to each layer. First separate all pieces, then close one gap in each quarter of the build. Calculate every upper height from all supporting layers. Rotate grid vertices around a travelling radius so the leading edge keeps its length. Share the deformed geometry between the shadow and colour passes. Refit projection using the current stack height and camera angle. Project the active face marker with the same view matrix.
+
+On phones, fit the full column to the shorter display dimension. If using 3D, cap the drawing buffer and test shadow resolution on a phone.
+
+The HTML below is a simplified vector study of the timing and movement. It does not reproduce the full visual, materials or 3D effects. Save just the fenced code as scene.html and open it in a browser. No downloads or build tools are needed. Adapt the scoped section, colours, heading, captions and draw(p) function. If the site blocks inline code, move styles and scripts into local files and initialise the section explicitly.
+
+```html
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a driveway is built</title>
+<body style="margin:0">
+<section data-motion-study aria-label="Motion study" style="--paper:#f8f5eb;--ink:#14223a;--accent:#ed6428;--muted:#a1aec4;--travel:300vh">
+<style>
+[data-motion-study]{display:block;height:calc(100vh + var(--travel));background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+[data-motion-study]>div{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1vh;max-width:900px;margin:auto;padding:clamp(16px,5vmin,60px)}
+[data-motion-study] h1{margin:0;font-size:clamp(25px,5vmin,57px);line-height:1;letter-spacing:-.045em}
+[data-motion-study]>div>svg{width:100%;height:100%;display:block}
+[data-motion-study] small{display:block;font:600 14px/1.3 system-ui;min-height:3.9em}
+[data-motion-study] b{display:block;margin-bottom:9px;font-size:13px;letter-spacing:.05em}
+[data-motion-study] ol{max-width:40em;margin:auto;padding:1rem 2rem 3rem;line-height:1.5}
+[data-motion-study][data-active] ol{display:none}
+[data-motion-study]:not([data-active]){height:auto}
+[data-motion-study]:not([data-active])>div{height:auto;position:static}
+[data-motion-study]:not([data-active]) :is(svg,small){display:none}
+@media(prefers-reduced-motion:reduce){
+ [data-motion-study][data-active]{height:auto}
+ [data-motion-study][data-active]>div{height:auto;position:static;grid-template-rows:auto 45vh}
+ [data-motion-study][data-active] small{display:none}
+ [data-motion-study][data-active] ol{display:block}
+}
+</style>
+<div><div><b>VECTOR STUDY</b><h1>How a driveway is built</h1></div>
+<svg viewBox="0 0 360 400" aria-hidden="true"></svg>
+<small>Scroll to explore</small></div>
+<ol><li>Show the finished driveway sample.</li><li>Open all five courses above the compacted stone.</li><li>Unroll the first reinforcement sheet.</li><li>Settle the dark binder over the mesh.</li><li>Curl the upper sheet into place from a second direction.</li><li>Lift the camera above the smooth resin finish.</li></ol>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,svg=root.querySelector('svg'),note=root.querySelector('small');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+const beats=[[0,"Show the finished driveway sample."],[0.18,"Open all five courses above the compacted stone."],[0.385,"Unroll the first reinforcement sheet."],[0.59,"Settle the dark binder over the mesh."],[0.795,"Curl the upper sheet into place from a second direction."],[1,"Lift the camera above the smooth resin finish."]];
+function draw(p){
+ const A='var(--accent)',M='var(--muted)',P='var(--paper)',I='currentColor',open=step(0,.18,p),tilt=step(.8,1,p);
+ let out='';
+ for(let i=0;i<5;i++){
+  const net=i%2,h=[27,5,26,5,18][i],settle=step(.18+(i-1)*.205,.18+i*.205,p),u=open*(1-settle),y=246+56*open-tilt*67-[0,5,31,36,54][i]-i*39*u;
+  let detail='';
+  if(net){
+   for(let j=0;j<=16;j++)detail+=`M0 ${j*10}h160M${j*10} 0v160`;
+   detail=`<path fill="none" stroke="${I}" stroke-width="1.8" d="${detail}"/>`;
+  }else for(let j=0;j<96;j++){
+   detail+=`<circle cx="${6+j*47%149}" cy="${5+j*j*7%149}" r="${1+j%4}" fill="${j%3?P:I}" opacity=".${1+j%4}"/>`
+  }
+  const c=[M,P,I,P,A][i],w=net?.15+.85*settle:1;
+  out+=`<g transform="translate(180 ${y}) scale(1 ${1+.68*tilt})">
+  ${net?'':`<path fill="${c}" d="M-136 0L0 48 136 0v${h}L0 ${48+h} -136 ${h}Z"/>
+  <path fill="${I}" opacity=".32" d="M0 48L136 0v${h}L0 ${48+h}Z"/>`}
+  <g transform="matrix(.85 .3 -.85 .3 0 -48) ${i===3?'translate(160 0) scale(-1 1)':''} scale(${w} 1)">
+  <path fill="${c}" opacity="${net?.55:1}" d="M0 0H160V160H0Z"/>${detail}
+  ${net?`<path stroke="${A}" opacity="${1-settle}" stroke-linecap="round" stroke-width="12" d="M160 0V160"/>`:''}
+  </g></g>`
+ }
+ svg.innerHTML=out
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+root.setAttribute("data-active","");
+let queued=false,last=-1;
+function update(){
+ queued=false;
+ if(!root.isConnected){removeEventListener('scroll',queue);removeEventListener('resize',queue);reduce.removeEventListener('change',queue);return}
+ const r=root.getBoundingClientRect(),travel=Math.max(1,r.height-root.querySelector('div').offsetHeight);
+ const p=-r.top>=travel-1?1:clamp(-r.top/travel);
+ const i=beats.reduce((n,b,k)=>p+.0005>=b[0]?k:n,0),at=reduce.matches?1:p;
+ if(last!==at){draw(at);last=at}
+ const text=(i+1)+' / '+beats.length+'  ·  '+beats[i][1];
+ if(note.textContent!==text)note.textContent=text
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',queue);reduce.addEventListener('change',queue);update()
+})();
+</script>
+</section>
+</body></html>
+```
