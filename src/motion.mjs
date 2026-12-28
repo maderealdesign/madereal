@@ -1,92 +1,72 @@
 import { adverts } from '../scripts/motion.mjs';
+import { checkAtlases } from '../scripts/motion-atlas.mjs';
 import { esc } from './components.mjs';
 
-const mark = '<img src="/assets/favicon.svg" width="31" height="31" alt="">madereal';
-const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
-const copy = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>';
-const down = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>';
-const number = n => String(n).padStart(2,'0');
-const preview = '<a class="pill" href="/free-preview/">Free preview '+arrow+'</a>';
-
-function chapter(ad, scene, n, total) {
-  const first=n===0;
-  const url = `/assets/motion/${ad.id}/${scene.id}/`;
-  const {story}=scene;
-  const title = story ? `<div class="identity">
-        <img src="${url}brand.webp" alt="${esc(story.brand)}" width="120" height="40">
-        <div class="kicker"><span>${number(n+1)} / ${number(total)}</span> Website concept</div>
-      </div>
-      <h2>${esc(scene.headline[0])} <em>${esc(scene.headline[1])}</em></h2>` :
-    `<div class="kicker"><span>${number(n+1)} / ${number(total)}</span> ${esc(scene.headline[0])}</div>
-      <h2>${esc(scene.subject)}</h2>`;
-  const explanation = story ? `<div class="story">
-    ${story.cards.map(card=>`<div class="card" data-at="${card.frame}">
-      <div class="role">${esc(card.label)}</div>
-      <h3>${esc(card.title)}</h3>
-      <p>${esc(card.body)}</p>
-    </div>`).join('')}
-    </div>${scene.theme==='sand'?`<small>${esc(scene.caption)}</small>`:''}` :
-    `<p class="caption">${esc(scene.caption)}${scene.id==='thighrocks-35mm'?' <a href="#photo-credits">Photo credits</a>':''}</p>`;
-  return `<section id="${ad.id}-${scene.id}" class="chapter ${scene.theme} ${story?'branded':'study'}" data-files="${url}" aria-label="${esc(story?.brand||scene.subject)}">
+const light = new Set(['windows','route','lens','high-street','play','fold','phone-handoff']);
+const oldOffer = new Set(['high-street','signal','play','frost','press','fold','blueprint','benefits','hotel-lights']);
+const fullBleed = new Set(['four-strokes','wipe-the-glass','hotel-street','after-dark']);
+function chapter({scene:s,id,src,original},i) {
+  const {story}=s;
+  const brand=story?.brand||s.headline[0];
+  const logo=story?`<img class="logo" width="120" height="40" src="${original}brand.webp" alt="${esc(brand)}" loading="lazy">`:'';
+  const heading=`<h2>${esc(s.headline[0])} ${esc(s.headline[1])}</h2>`;
+  const cards=story?.cards.map((c,j)=>{
+    const layers=id==='trade-stories-layers', lift=id==='trade-stories-lift';
+    const split=c.title.lastIndexOf(' ');
+    const title=lift?esc(c.title.slice(0,split))+' <em>'+esc(c.title.slice(split+1))+'</em>':esc(c.title);
+    return `<div class="card" data-at="${c.frame}"${j?'':' data-current'}>
+      ${layers?`<div class="courses" aria-label="Layer ${j+1} of ${story.cards.length}">${story.cards.map((_,k)=>`<span ${j===k?'class="on"':''}>0${k+1}</span>`).join('')}</div>`:`<div class="label">${esc(c.label)}</div>`}
+      <h3>${title}</h3><p>${esc(c.body)}</p>
+    </div>`;
+  }).join('');
+  let copy='';
+  if(id==='trade-stories-plaster'){
+    copy=`<div class="hero"><h2>K.S<br>Plastering</h2><p>Tiling &amp; joinery by Kevin Smith</p></div>
+      <small>3D illustration</small>`;
+  }else if(id==='trade-stories-layers'){
+    copy=`<div class="heading">${logo}<div class="label">The VubaMac system</div>${heading}</div>
+      <div class="steps">${cards}<small>${esc(s.caption)}</small></div>`;
+  }else if(id==='trade-stories-lift'){
+    copy=`<h2 class="sr">${esc(brand)}</h2><div class="steps">${cards}</div>`;
+  }else if(story){
+    copy=`<div class="heading">${logo}${heading}</div><div class="steps">${cards}</div>`;
+  }else{
+    const labels={
+      'four-strokes':['K.S Plastering','A smooth finish.'],
+      'wipe-the-glass':['Murphy’s Commercial Cleaning','Window cleaning.'],
+      'under-the-surface':['RBC Surfacing Ltd','Resin driveways.'],
+      'invoice-printer':['MadeReal AI · Concept','Turn a message into an invoice.'],
+      'hinged-laptop':['MadeReal AI · Concept','Keep your bookings up to date.']
+    };
+    const mark=labels[s.id];
+    const note=oldOffer.has(s.id)?'MadeReal · Local SEO concept':s.id==='under-the-surface'?'Example build-up. Subject to site survey.':'';
+    copy=`<h2 class="sr">${esc(brand)} · ${esc(s.subject)}</h2><p class="sr">${esc(s.caption)}</p>`+
+      (mark?`<div class="subhead"><div class="label">${esc(mark[0])}</div><h3>${esc(mark[1])}</h3></div>`:'')+
+      (note?`<small class="note">${esc(note)}</small>`:'');
+  }
+  const classes=[story?'branded':'study',s.theme,fullBleed.has(s.id)?'bleed':'',light.has(s.id)?'light':''];
+  return `<section id="${id}" class="chapter ${classes.join(' ').trim()}" data-files="${src}" aria-label="${esc(story?.brand||s.subject)}">
     <div class="screen">
       <div class="visual">
-        <img class="poster" width="720" height="1280" src="${url}000.webp" alt="${esc(scene.alt)}" ${first?'fetchpriority="high"':'loading="lazy"'}>
+        <img width="576" height="1024" class="poster" src="${src}cover.webp" alt="${esc(s.alt)}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </div>
-      <nav class="bar" aria-label="${esc(scene.subject)} links">
-        <a class="brand" href="/" aria-label="MadeReal home">${mark}</a>
-        <a class="jump" href="#stories">Stories ${down}</a>
-        ${preview}
-      </nav>
-      <div class="title">${title}</div>
-      <div class="controls">
-        ${explanation}
-        <div class="rail">
-          <button type="button" class="advance"><span class="disc">${down}</span><span class="cue">Scroll to explore</span></button>
-          <a class="copy" href="${url}prompt.txt" aria-label="Copy prompt for ${esc(scene.subject)}">${copy}<span>Copy prompt</span></a>
-        </div>
-        <div class="meter"><input type="range" min="0" max="80" value="0" aria-label="Scrub ${esc(scene.subject)}" data-beats="${esc(JSON.stringify(scene.beats))}"></div>
-        <p class="result" role="status"></p>
-      </div>
+      ${copy}
+      ${i?'':'<span class="hint" aria-hidden="true">↓ &nbsp;Scroll</span>'}
+      <button type="button" class="still" hidden>Next still ↓</button>
     </div>
   </section>`;
 }
 
-function advert(ad, index, all) {
-  const previous=all.slice(0,index).reduce((count,a)=>count+a.scenes.length,0);
-  const total=all.reduce((count,a)=>count+a.scenes.length,0);
-  return `<article id="${ad.id}" aria-label="${esc(ad.name)}">
-    ${ad.scenes.map((scene,n)=>chapter(ad,scene,previous+n,total)).join('')}
-    <section class="afterword">
-      <div><p class="eyebrow">MadeReal <span>/</span> ${esc(ad.name)}</p>
-      <h2>${esc(ad.intro)}</h2></div>
-      <div><p>${esc(ad.detail)}</p>
-      <a class="pill" href="/free-preview/">Get my free homepage preview ${arrow}</a>
-      <a class="more" href="#plans">See website prices ${down}</a></div>
-      <svg class="ribbon" viewBox="0 0 420 160" aria-hidden="true">
-        <defs>
-          <linearGradient id="tone-${ad.id}" x1="0" y1="0" x2=".85" y2=".35">
-            <stop stop-color="#ffffd7"/><stop offset=".24" stop-color="#ddff79"/>
-            <stop offset=".45" stop-color="#9bbc2e"/><stop offset=".61" stop-color="#efffa2"/>
-            <stop offset=".86" stop-color="#dfff71"/><stop offset="1" stop-color="#afcf3e"/>
-          </linearGradient>
-          <path id="wave-${ad.id}" d="M-5 217 69 83C104 21 187 22 168 101L158 132 238 50C287 0 356 12 349 82L330 232"/>
-        </defs>
-        <g stroke-width="78" stroke-linejoin="round">
-          <use href="#wave-${ad.id}" y="16" stroke="#8faa1a"/>
-          <use href="#wave-${ad.id}" y="4" stroke="#768f15"/>
-          <use href="#wave-${ad.id}" y="-1" stroke="#f6ffb7"/>
-          <use href="#wave-${ad.id}" y="1" stroke="url(#tone-${ad.id})"/>
-        </g>
-      </svg>
-    </section>
-  </article>`;
-}
-
-export function motionPage() {
-  const list = adverts();
-  const title = 'Motion · Interactive websites for local businesses | MadeReal';
-  const desc = 'Scroll through MadeReal’s interactive website designs for local businesses. Explore the work, compare website prices and request a free homepage preview.';
+export function motionPage(){
+  const list=adverts();
+  checkAtlases(list);
+  const items=list.flatMap(a=>a.scenes.map(scene=>({
+    scene,id:a.id+'-'+scene.id,src:`/assets/motion-lite/${a.id}/${scene.id}/`,original:`/assets/motion/${a.id}/${scene.id}/`
+  })));
+  const first=items[0];
+  const title='Motion · Interactive websites for local businesses | MadeReal';
+  const desc='Scroll through MadeReal’s mobile website designs for local businesses, from plastering and resin driveways to commercial cleaning.';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -102,49 +82,37 @@ export function motionPage() {
   <meta property="og:image" content="https://madereal.uk/assets/motion/${list[0].id}/${list[0].scenes[0].id}/000.webp">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="/assets/favicon.svg">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/space-grotesk-latin-400-700.woff2">
+  <link rel="preload" as="image" href="${first.src}cover.webp" fetchpriority="high">
   <link rel="stylesheet" href="/motion.css">
   <script defer src="/motion.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#plans">Skip to website prices</a>
-  <main>
-    <h1 class="sr">MadeReal Motion · Interactive website concepts</h1>
-    ${list.map(advert).join('')}
-    <section class="plans" id="plans">
-      <p class="eyebrow">Business websites</p>
-      <h2>Start with a <em>free preview.</em></h2>
-      <p>Like your homepage? Choose how you’d like us to finish the site. Both options include service pages, eight local area pages and a contact form.</p>
-      <div class="offers">
-        <div><h3>£197 <small>once</small></h3><p>Get the finished website files. Hosting and later changes are separate.</p></div>
-        <div><h3>£35 <small>a month</small></h3><p>We host and look after your site. Cancel anytime. The site goes offline when your plan ends.</p></div>
-      </div>
-      <p class="terms">Domains and email are separate. Ask us to price any custom motion alongside your website.</p>
-      <div class="actions"><a class="pill" href="/free-preview/">Request a free preview ${arrow}</a><a href="/pricing/">Compare plans ${arrow}</a></div>
-    </section>
-    <nav id="stories" class="stories" aria-label="Browse motion stories">
-      <h2>Explore the stories.</h2>
-      <p class="context">These are design concepts. The £19 examples show local search work. <a href="/pricing/">See current website prices</a>.</p>
-      <div class="find"><input type="search" placeholder="Search by business or scene" aria-label="Search by business or scene"><output aria-live="polite"></output><a href="#plans">Website prices ↑</a></div>
-      ${list.map((ad,offset)=>`<div class="collection"><p class="eyebrow">${esc(ad.name)}</p>${ad.scenes.map((scene,i)=>`<a href="#${ad.id}-${scene.id}"><span>${number(i+1+list.slice(0,offset).reduce((sum,a)=>sum+a.scenes.length,0))}</span><b>${esc(scene.story?.brand||scene.subject)}<small>${esc(scene.story?scene.subject:scene.headline[0])}</small></b><img width="104" height="75" loading="lazy" alt="" src="/assets/motion/${ad.id}/${scene.id}/000.webp">${arrow}</a>`).join('')}</div>`).join('')}
-    </nav>
-    <aside id="photo-credits" aria-label="Thighrocks photo credits">
-      <h2>Thighrocks · 35mm dumbbell</h2>
+  <h1 class="sr">MadeReal Motion · Interactive website concepts</h1>
+  <button type="button" class="menu" hidden aria-haspopup="dialog" aria-controls="stories" aria-label="Browse scenes and copy prompt"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  <main>${items.map(chapter).join('')}</main>
+  <footer><a href="/">MadeReal</a><a href="/free-preview/">Free preview ↗</a><a href="#top">Back to top ↑</a>
+    <details id="photo-credits" aria-label="Thighrocks photo credits">
+      <summary>Thighrocks photo credits</summary>
       <p><a href="https://commons.wikimedia.org/wiki/File:Colne_from_the_football_pitches_-_geograph.org.uk_-_1703935.jpg">Colne from the football pitches</a> by Bill Boaden. Cropped, warmed and shown in negative. The adapted panorama is available under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
       <p><a href="https://commons.wikimedia.org/wiki/File:Colne_Town_Hall_(5931116670).jpg">Colne Town Hall</a> by Tim Green. Cropped and tinted for the film reel. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
       <a href="#collection-thighrocks-35mm">Back to the dumbbell ↑</a>
-    </aside>
-  </main>
-  <footer>
-    <a class="brand" href="/" aria-label="MadeReal home">${mark}</a>
-    <a href="/work/">Our work</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#top">Back to top ↑</a>
+    </details>
   </footer>
-  <dialog aria-labelledby="copy-title">
-    <form method="dialog"><button class="pill">Close</button></form>
-    <h2 id="copy-title">Copy prompt</h2>
-    <p>Select and copy this starter, then paste it into your AI chat.</p>
-    <textarea readonly aria-label="Scene prompt"></textarea>
-    <a class="more">Open plain text ${arrow}</a>
+  <dialog id="stories" aria-labelledby="menu-title">
+    <form method="dialog"><button type="submit" aria-label="Close" autofocus>×</button></form>
+    <h2 id="menu-title">MadeReal Motion</h2>
+    <p class="selected"></p>
+    <div class="actions"><a class="copy" href="${first.original}prompt.txt">Copy prompt</a><a href="/free-preview/">Free preview ↗</a></div>
+    <p role="status"></p>
+    <textarea aria-label="Copy this prompt" readonly hidden></textarea>
+    <label class="sr" for="filter">Search scenes</label>
+    <input type="search" id="filter" placeholder="Search ${items.length} scenes">
+    <nav class="collection" aria-label="All scenes">
+      ${items.map(({id,scene:s,original},i)=>`<a href="#${id}" data-prompt="${original}prompt.txt"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(s.story?.brand||s.subject)}</b><small>${esc(s.story?s.subject:s.headline[0])}</small></a>`).join('')}
+    </nav>
+    <p class="empty" hidden>No scenes found.</p>
+    <p class="fine">Portfolio concepts. The £19 graphics are historic local search examples. <a href="/pricing/">Current prices</a></p>
+    <a href="#photo-credits" class="credit">Photo credits</a>
   </dialog>
 </body>
 </html>`;
