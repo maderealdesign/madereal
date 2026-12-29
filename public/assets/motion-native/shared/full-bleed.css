@@ -1,0 +1,3 @@
+/* These sections no longer sit in rounded insets on the homepage. */
+.passage-surround[data-edition] { padding: 0; --frame: 0px; --round: 0px; }
+.passage-surround #seo.passage.playing { border-radius: 0; box-shadow: none; }

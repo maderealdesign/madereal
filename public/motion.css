@@ -1,16 +1,68 @@
 *{box-sizing:border-box}
+@font-face{font-family:DM;src:url(/assets/fonts/dm-sans-latin-400-700.woff2);font-weight:400 700;font-display:swap}
+body{font-family:DM,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding-inline:max(5vw,22px);gap:24px;background:#090c0b}
+h1,h2,p{margin:0}
+.masthead{padding-block:clamp(16px,2.2svh,30px)}
+.masthead h1,.masthead a,.cue{display:flex;align-items:center}
+h1{color:#d3f669;gap:.22em;letter-spacing:-.06em;font-size:clamp(21px,1.8vw,36px)}
+.masthead a{color:#fff;gap:.46em;text-decoration:none}
+.masthead a:focus-visible{outline:2px solid #d3f669;outline-offset:5px}
+.masthead img{width:1.45em;height:auto}
+.masthead h2,.cue{font-size:clamp(15px,1.06vw,20px);letter-spacing:-.02em}
+.masthead h2 span{color:#babebb;font-weight:450;margin-left:1em}
+.cue{gap:.7em}
+.cue svg{width:1.25em;fill:none;stroke:#d3f669;stroke-width:1.8}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 2em;font-size:clamp(15px,1.1vw,22px);padding:36px max(5vw,22px);background:#090c0b}
+footer p{color:#c6cbc8;margin-right:auto}
+footer a{color:#fff;text-underline-offset:.23em;text-decoration-color:#727576}
+footer>a{padding-block:12px}
+footer a:is(:hover,:focus-visible){color:#d3f669}
+@media(max-width:960px){
+  footer{column-gap:1.2em}
+  footer p{width:100%}
+}
+.credit{padding-block:clamp(42px,8svh,100px)}
+.credit h2{font-size:clamp(34px,4vw,88px);letter-spacing:-.048em;line-height:1.04;text-wrap:balance;position:relative;padding-left:.93em}
+.credit p{color:#f4f5f3;font-size:clamp(18px,2.05vw,38px);line-height:1.3;letter-spacing:-.022em;width:min(100%,16.4em);flex-shrink:0;text-wrap:balance}
+.credit h2::before{content:"";position:absolute;top:.01em;left:.2em;background:#d3f669;width:.21em;height:1em;transform:skew(-22deg)}
+@media(max-width:850px){
+  .masthead h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .masthead{gap:6px}
+  .cue{font-size:13px;gap:4px}
+  .credit{flex-direction:column;align-items:start;gap:14px;padding-block:clamp(34px,6svh,54px)}
+}
+@media(max-width:360px){
+  .masthead{padding-inline:14px}
+  h1{font-size:18px}
+  .cue{font-size:12px}
+}
 html,body{margin:0;background:#050709;color:white;overflow-anchor:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 section{position:relative;background:var(--paper)}
 .stage{position:relative;width:100%;overflow:clip;background:var(--paper);isolation:isolate}
+.pending-credit{display:none}
+.enhanced section:not([data-live],[data-painted]) .pending-credit{
+  position:absolute;inset:0;z-index:-1;display:grid;align-content:center;
+  padding-inline:max(7vw,24px);background:#090c0b;color:#f4f5f3;text-wrap:balance;
+  font:500 clamp(20px,2.25vw,38px)/1.35 DM,Arial,sans-serif;letter-spacing:-.035em
+}
+.pending-credit strong{color:#d3f669;font-size:1.35em;letter-spacing:-.05em;margin-bottom:.45em}
 .still,picture{display:block;width:100%;height:auto}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
 [data-live] iframe{opacity:1}
 [data-live] picture{visibility:hidden}
 @media(prefers-reduced-motion:no-preference) and (min-height:431px){
   .enhanced section:not([data-static]){height:calc(100svh + var(--travel))}
-  .enhanced section:not([data-static]) .stage{position:sticky;top:0;height:100svh}
+  .enhanced section:not([data-static]) .stage{position:sticky;top:0;height:100svh;height:100dvh}
   .enhanced section:not([data-static]) :is(picture,.still){height:100%;object-fit:contain}
+  /* Show the incoming top edge or outgoing bottom edge during handover.
+     Do not crop the full static alternatives or the live render. */
+  .enhanced section:not([data-static],[data-loading]) .still{object-fit:cover;object-position:top}
+  .enhanced section[data-still="end"] .still{object-position:bottom}
+}
+@media(min-aspect-ratio:8/5) and (max-aspect-ratio:2/1), (min-aspect-ratio:6/13) and (max-aspect-ratio:3/5){
+  .enhanced section[data-loading] .still{object-fit:cover;object-position:top}
 }
 @media(prefers-reduced-motion:no-preference) and (min-height:431px) and (min-aspect-ratio:9/10){
   .enhanced section:not([data-static]){height:calc(100svh + var(--wide))}

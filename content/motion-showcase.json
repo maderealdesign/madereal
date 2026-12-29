@@ -1,6 +1,8 @@
 [
   {
     "slug": "high-street",
+    "credit": "High Street",
+    "line": "Local search for MadeReal",
     "id": "collection-high-street",
     "title": "MadeReal · High Street",
     "description": "Fly down a local high street as shops come into view. MadeReal’s optional £19 monthly local SEO plan covers your Google profile, enquiry routes, opening hours and a monthly report.",
@@ -13,6 +15,8 @@
   },
   {
     "slug": "ks",
+    "credit": "K.S Plastering",
+    "line": "One sweep of the trowel reveals the finished room.",
     "id": "trade-stories-plaster",
     "title": "K.S Plastering · From rough to smooth",
     "description": "A trowel smooths the wall to reveal skimming and rendering by Kevin Smith.",
@@ -25,6 +29,8 @@
   },
   {
     "slug": "signal",
+    "credit": "MadeReal · Signal",
+    "line": "Each turn of the glass shows a way to get in touch.",
     "id": "collection-signal",
     "title": "MadeReal · Signal",
     "description": "The moving glass display shows how customers find a local business, call, request a quote and get directions. This £19 concept is for local search.",
@@ -37,6 +43,8 @@
   },
   {
     "slug": "murphy",
+    "credit": "Murphy’s",
+    "line": "Follow the cleaning team from forecourt to roofline.",
     "id": "trade-stories-lift",
     "title": "Murphy’s Commercial Exterior Cleaning",
     "description": "From pressure washing entrances at ground level, the van leads to the access platform and roofline, then to planned maintenance across the premises.",
@@ -49,6 +57,8 @@
   },
   {
     "slug": "blocks",
+    "credit": "MadeReal · Blocks",
+    "line": "Each website breaks apart to build the next one.",
     "id": "collection-blocks",
     "title": "MadeReal · Blocks",
     "description": "The blocks break apart and reassemble as a new website comes into focus. The portfolio moves from paving to local food, construction, hospitality and heating.",
@@ -61,6 +71,8 @@
   },
   {
     "slug": "rbc",
+    "credit": "RBC Surfacing",
+    "line": "See what goes beneath a resin driveway, layer by layer.",
     "id": "trade-stories-layers",
     "title": "RBC Surfacing · Under the surface",
     "description": "An example VubaMac driveway separates into compacted stone, lower mesh, binder course, optional upper reinforcement and a resin bound finish. Layers and depths are confirmed after a site survey.",
@@ -73,6 +85,8 @@
   },
   {
     "slug": "play",
+    "credit": "MadeReal · Play",
+    "line": "A pop-up shop brings local search to life.",
     "id": "collection-play",
     "title": "MadeReal · Play",
     "description": "A colourful journey through phone calls, quote requests, local visits and monthly reporting for the £19 local search concept.",
@@ -85,6 +99,8 @@
   },
   {
     "slug": "route",
+    "credit": "MadeReal · Route",
+    "line": "Follow the lime van through six local websites.",
     "id": "collection-route",
     "title": "MadeReal · Route",
     "description": "See the work. A miniature road connects six website designs, from George Entwistle and Skipton Cheese Stall through to 1664 Gas Services.",

@@ -5,35 +5,53 @@
   const sections = Array.from(document.querySelectorAll('main>section[data-scene]'));
   const stages = sections.map(s => s.querySelector('.stage'));
   const root = document.documentElement;
+  // Preserve the selected site's credit and copy while a cold jump waits for artwork.
+  stages.forEach((stage,i)=>{
+    const credit=sections[i].previousElementSibling;
+    const label=document.createElement('div'),title=document.createElement('strong');
+    label.className='pending-credit';
+    title.textContent=credit.querySelector('h2').firstChild.textContent.trim();
+    label.append(title,credit.querySelector('p,span').textContent);
+    stage.prepend(label);
+  });
+  const pending=new WeakMap();
   let current, tick=0, enabled=false, index=-1, waiting=0, resize=0;
-  const warmed=new Set();
-  function showPoster(s){
+  function showPoster(s,pos){
     const t=s?.querySelector('template');
-    if(t)t.replaceWith(t.content);
-  }
-  function warm(i){
-    const s=sections[i],link=navigator.connection;
-    showPoster(s);
-    if(!s||warmed.has(i)||link?.saveData||/(2g|3g)/.test(link?.effectiveType||''))return;
-    warmed.add(i);
-    // Network cache only. Never instantiate a second renderer for preloading.
-    for(const file of ['',...s.dataset.resources.split(' ')]){
-      const hint=document.createElement('link');
-      hint.rel='prefetch';
-      hint.href=path(s)+file;
-      document.head.append(hint);
+    if(t){
+      if(pos==='end'){
+        t.content.querySelector('source').srcset=path(s)+'end-mobile.webp';
+        t.content.querySelector('img').src=path(s)+'end-desktop.webp';
+        s.dataset.still=pos;
+      }
+      t.replaceWith(t.content);
+    }
+    const img=s.querySelector('img.still');
+    if(!img.onload){
+      img.onload=()=>{s.dataset.painted=''};
+      if(img.complete&&img.naturalWidth)img.onload();
     }
   }
   const path = s => '/assets/motion-native/'+s.dataset.scene+'/';
   const clamp = x => Math.min(1,Math.max(0,x));
   function still(s,end) {
-    showPoster(s);
     const pos = end ? 'end' : 'opening';
-    if((s.dataset.still || 'opening')===pos)return;
-    s.dataset.still=pos;
+    showPoster(s,pos);
+    if((s.dataset.still || 'opening')===pos){pending.delete(s);return}
     const prefix=path(s)+pos;
-    s.querySelector('source').srcset=prefix+'-mobile.webp';
-    s.querySelector('img').src=prefix+'-desktop.webp';
+    const src=prefix+(matchMedia('(max-aspect-ratio: 9/10)').matches?'-mobile.webp':'-desktop.webp');
+    if(pending.get(s)?.src===src)return;
+    // Leave the previous boundary on screen until the replacement has decoded.
+    const image=new Image(),job={image,src};
+    pending.set(s,job);
+    image.src=src;
+    image.decode().then(()=>{
+      if(pending.get(s)!==job)return;
+      s.querySelector('source').srcset=prefix+'-mobile.webp';
+      s.querySelector('img').src=prefix+'-desktop.webp';
+      s.dataset.still=pos;
+      pending.delete(s);
+    }).catch(()=>{if(pending.get(s)===job)pending.delete(s)});
   }
   function close(){
     clearTimeout(waiting);
@@ -42,6 +60,7 @@
     current=null;
     clearTimeout(timer);
     delete s.dataset.live;
+    delete s.dataset.loading;
     try { frame.contentWindow?.disposeScene?.() } catch {}
     frame.remove();
   }
@@ -64,12 +83,17 @@
       if(item.drawn!==p){
         win.renderScene(p);
         item.drawn=p;
-        item.s.dataset.live='';
+        if(!item.revealing){
+          item.revealing=true;
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            if(current!==item)return;
+            delete item.s.dataset.loading;
+            item.s.dataset.live='';
+          }));
+        }
         // Only two native stills per story, to hold the correct boundary when detached.
         if(p>.82)still(item.s,true);
         else if(p<.18)still(item.s,false);
-        if(p>.72)warm(index+1);
-        else if(p<.10)warm(index-1);
       }
     }catch{fail(item)}
   }
@@ -79,10 +103,11 @@
     if(s.hasAttribute('data-static'))return;
     const frame=document.createElement('iframe');
     frame.tabIndex=-1;
-    frame.title=s.querySelector('h2').textContent;
+    frame.title=document.getElementById(s.getAttribute('aria-labelledby')).textContent;
     frame.setAttribute('scrolling','no');
     frame.src=path(s);
     const item=current={s,frame,p:Number(s.dataset.progress),ready:false};
+    s.dataset.loading='';
     frame.addEventListener('error',()=>fail(item));
     frame.addEventListener('load',()=>{
       if(current!==item)return;
@@ -92,7 +117,6 @@
       }catch{fail(item)}
     });
     item.timer=setTimeout(()=>fail(item),14000);
-    warmed.add(i);
     stages[i].append(frame);
   }
   function activate(item){
@@ -108,7 +132,7 @@
   });
   function update(){
     tick=0;
-    if(!enabled||document.hidden)return;
+    if(!enabled||document.hidden||resize)return;
     const mid=innerHeight*.5;
     let i=0,rect;
     while(i<sections.length){
@@ -117,7 +141,12 @@
       i++;
     }
     const s=sections[i], travel=rect.height-stages[i].offsetHeight;
-    const p=travel>0?clamp(-rect.top/travel):0;
+    // CSS viewport units can resolve to fractional pixels at a chapter boundary.
+    const p=travel<=0||rect.top>-.75?0:(-rect.top+.75>=travel?1:clamp(-rect.top/travel));
+    // A credit separates two stages. Only fetch a still at the approaching edge,
+    // never another scene's scripts, textures or iframe.
+    if(rect.bottom<innerHeight*1.9 && i+1<sections.length)still(sections[i+1],false);
+    else if(rect.top>-innerHeight*.75 && i>0)still(sections[i-1],true);
     s.dataset.progress=p.toFixed(6);
     if(i!==index){
       const initial=index===-1;
@@ -136,27 +165,41 @@
   function schedule(){
     if(enabled&&!tick)tick=requestAnimationFrame(update);
   }
+  let parked;
   function reset(){
-    const previous=sections[index];
-    const offset=previous?.getBoundingClientRect().top;
+    clearTimeout(resize);
+    resize=0;
+    const previous=sections[index]||parked;
+    const progress=Number(previous?.dataset.progress);
     close();
     index=-1;
     enabled=preference.matches;
+    parked=enabled?null:previous;
     root.classList.toggle('enhanced',enabled);
     if(!enabled)sections.forEach(s=>still(s,false));
-    if(previous&&offset<=0)scrollBy(0,previous.getBoundingClientRect().top);
+    if(previous&&(progress>0 || previous!==sections[0])){
+      const span=previous.offsetHeight-previous.querySelector('.stage').offsetHeight;
+      scrollBy(0,previous.getBoundingClientRect().top+span*progress);
+    }
     update();
   }
-  addEventListener('scroll',schedule,{passive:true});
-  let lastWidth=innerWidth;
+  addEventListener('scroll',()=>{
+    if(!enabled){
+      // If the phone is turned sideways, follow the visitor through the stills.
+      const visible=sections.find(s=>s.getBoundingClientRect().bottom>innerHeight*.5);
+      if(visible!==parked){parked=visible;if(visible)visible.dataset.progress='0'}
+    }
+    schedule();
+  },{passive:true});
+  let lastWidth=innerWidth,lastHeight=innerHeight;
   addEventListener('resize',()=>{
     if(current)current.drawn=undefined;
-    schedule();
-    if(lastWidth!==innerWidth){
+    if(lastWidth!==innerWidth||Math.abs(lastHeight-innerHeight)>120){
       lastWidth=innerWidth;
+      lastHeight=innerHeight;
       clearTimeout(resize);
-      resize=setTimeout(reset,160);
-    }
+      resize=setTimeout(reset,140);
+    }else schedule();
   });
   preference.addEventListener('change',reset);
   function hide(){close();index=-1}

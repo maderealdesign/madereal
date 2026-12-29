@@ -16,7 +16,6 @@ function showcase(){
     for(const filename of ['index.html','opening-mobile.webp','opening-desktop.webp','end-mobile.webp','end-desktop.webp'])
       if(!fs.statSync(folder+filename).size)throw Error('Missing motion asset '+folder+filename);
     const doc=fs.readFileSync(folder+'index.html','utf8');
-    s.resources=Array.from(doc.matchAll(/<script [^>]*src="([^"]+)"/g),m=>m[1]).join(' ');
     if(/(?:href|src)="(?:https?:|\/\/|file:|data:)/i.test(doc))throw Error('Unexpected external asset');
     for(const [,path] of doc.matchAll(/(?:src|href|srcset)="([^"]+)"/g)){
       if(!fs.statSync(folder+path).size)throw Error('Missing section resource '+path);
@@ -30,11 +29,20 @@ function section(s,i){
         <source media="(max-aspect-ratio: 9/10)" srcset="${root}opening-mobile.webp" width="1170" height="2532">
         <img class="still" src="${root}opening-desktop.webp" alt="" ${i?'loading="lazy" decoding="async"':'fetchpriority="high"'} width="2160" height="1350">
       </picture>`;
-  return `<section id="${s.id}" data-scene="${s.slug}" data-resources="${esc(s.resources)}" aria-labelledby="title-${s.slug}" style="--travel:${s.travel}svh;--wide:${s.wide}svh;--paper:${s.background}">
+  const credit = i ? `<header class="credit">
+      <h2 id="title-${s.slug}">${esc(s.credit || s.title)}</h2>
+      <p>${esc(s.line || s.description)}</p>
+    </header>` : `<header class="masthead">
+      <h1><a href="/"><img width="36" height="36" src="/assets/favicon.svg" alt="">MadeReal</a> Motion</h1>
+      <h2 id="title-${s.slug}">${esc(s.credit || s.title)} <span>${esc(s.line || '')}</span></h2>
+      <span class="cue" aria-hidden="true">Scroll to explore <svg viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></span>
+    </header>`;
+  return `${credit}
+  <section id="${s.id}" data-scene="${s.slug}" aria-labelledby="title-${s.slug}" style="--travel:${s.travel}svh;--wide:${s.wide}svh;--paper:${s.background}">
     <div class="stage" aria-hidden="true">
       ${i?`<template>${poster}</template><noscript>${poster}</noscript>`:poster}
     </div>
-    <div class="sr"><h2 id="title-${s.slug}">${esc(s.title)}</h2><p>${esc(s.description)}</p></div>
+    <p class="sr">${esc(s.description)}</p>
   </section>`;
 }
 export function motionPage(){
@@ -59,11 +67,16 @@ export function motionPage(){
   <link rel="stylesheet" href="/motion.css">
   <script defer src="/motion.js"></script>
 </head>
-<body>
+<body id="top">
 <main>
-  <h1 class="sr">MadeReal Motion · Interactive website concepts</h1>
   ${list.map(section).join('\n  ')}
 </main>
+<footer>
+  <p>Website concepts by <a href="/">MadeReal</a>. The £19 examples show local SEO.</p>
+  <a href="/pricing/">Current prices</a>
+  <a href="/free-preview/">Free preview ↗</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
 <script>
 // If the deferred controller was blocked or unavailable, restore the static page.
 addEventListener('DOMContentLoaded',()=>{
