@@ -1,0 +1,45 @@
+.preview-request {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+  grid-template-rows:auto 1fr;
+  gap:28px clamp(32px,6vw,95px);
+  padding-block:clamp(36px,6vw,90px);
+}
+.preview-request .form-intro {padding:0}
+.preview-request h1 {font-size:clamp(42px,5.55vw,84px);letter-spacing:-.072em;line-height:1;margin-bottom:28px}
+.preview-note {display:flex;gap:17px;align-items:center;font-size:18px;line-height:1.45}
+.preview-note img {border-radius:50%;flex:none}
+.preview-terms {font-weight:700;margin:0}
+.preview-request form {grid-area:1/2/3/3;scroll-margin-top:20px}
+.preview-request details {font-size:14px;margin:0 0 16px}
+.preview-request summary {padding:10px 0;cursor:pointer;font-weight:600}
+.preview-request summary span {color:var(--muted);font-weight:400}
+.preview-request .field {margin-bottom:16px}
+.preview-request input,.preview-request textarea {font-size:16px}
+.preview-request .fine a,.preview-next p a {text-decoration:underline;text-underline-offset:3px}
+.preview-next {max-width:455px;font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px}
+.preview-next strong,.preview-next a {color:var(--ink)}
+.preview-next .text-link {margin:0}
+@media(max-width:850px) {
+  .preview-request {display:flex;flex-direction:column;gap:20px;max-width:560px;padding-block:26px 42px}
+  .preview-request form {width:100%;padding:20px}
+  .preview-request h1 {font-size:clamp(34px,11.3vw,62px);margin-bottom:16px}
+  .preview-note {gap:12px;font-size:16px;margin:0 0 12px}
+  .preview-note img {width:48px}
+  .preview-terms,.preview-next {font-size:14px}
+  .preview-request h2 {font-size:24px;margin-bottom:16px}
+  .preview-request .field {margin-bottom:12px}
+  .preview-request .field label {margin-bottom:6px}
+  .preview-request .fine {margin:10px 0 0}
+  .preview-request details {font-size:13px;margin-bottom:10px}
+  .preview-next {padding:0;border:0}
+}
+@media(max-width:850px) and (max-height:740px) {
+  .preview-request {gap:14px;padding-top:14px}
+  .preview-request h1 {font-size:clamp(32px,10vw,42px);margin-bottom:10px}
+  .preview-note {font-size:14px;margin-bottom:8px}
+  .preview-request form {padding:16px}
+  .preview-request h2 {margin-bottom:10px;font-size:22px}
+  .preview-request .field {margin-bottom:8px}
+  .preview-request details {margin-bottom:6px}
+}
