@@ -3,7 +3,15 @@ const root=path.resolve('dist'),errors=[],titles=new Map(),descriptions=new Map(
 const relative=f=>path.relative(root,f).split(path.sep).join('/');
 const routeFor=f=>'/'+relative(f).replace(/index\.html$/,'');
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
-const htmlFiles=walk(root).filter(f=>f.endsWith('.html')&&!['admin.html','404.html'].includes(relative(f)));
+// These eight (or later explicitly curated) documents are iframe resources, not landing pages.
+const scenes=JSON.parse(fs.readFileSync('content/motion-showcase.json','utf8'));
+const embeds=new Set(scenes.map(({slug})=>'assets/motion-native/'+slug+'/index.html'));
+for(const file of embeds){
+ const html=fs.readFileSync(path.join(root,file),'utf8');
+ if(!html.includes('lang="en-GB"')||!html.includes('<title>')||!/<meta name="robots" content="noindex,\s*nofollow">/.test(html)||!/<script [^>]*src="/.test(html))errors.push(file+' must be a non-indexed, named renderer');
+ if(/<(form|iframe|a |button)|127\.0\.0\.1|\/Users\/|mailto:|tel:/.test(html))errors.push(file+' includes navigation, private paths or form data');
+}
+const htmlFiles=walk(root).filter(f=>f.endsWith('.html')&&!embeds.has(relative(f))&&!['admin.html','404.html'].includes(relative(f)));
 const routes=new Set(htmlFiles.map(routeFor));routes.add('/');
 for(const f of htmlFiles){const html=fs.readFileSync(f,'utf8'),route=routeFor(f);const title=html.match(/<title>(.*?)<\/title>/)?.[1],description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];if(!title)errors.push(route+' missing title');if(!description)errors.push(route+' missing description');if((html.match(/<h1[ >]/g)||[]).length!==1)errors.push(route+' H1 count');if(titles.has(title))errors.push(route+' duplicate title '+titles.get(title));titles.set(title,route);if(descriptions.has(description))errors.push(route+' duplicate description '+descriptions.get(description));descriptions.set(description,route);if(!html.includes('lang="en-GB"'))errors.push(route+' missing language');if(!html.includes(`rel="canonical" href="https://madereal.uk${route}"`))errors.push(route+' wrong canonical');for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{const json=JSON.parse(m[1]);if(!json['@graph'])errors.push(route+' missing schema graph');}catch{errors.push(route+' invalid schema')}}for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)){const url=m[1];if(url.startsWith('//'))continue;const dest=path.join(root,url);if(!fs.existsSync(dest))errors.push(route+' broken local reference '+url);}if(/Chameleon|£24|£19\.99/.test(html))errors.push(route+' retired offer or excluded project');}
 for(const [from,to]of Object.entries(JSON.parse(fs.readFileSync('content/redirects.json','utf8')))){if(!routes.has(to.split('#')[0]))errors.push('Redirect '+from+' has missing target '+to);}

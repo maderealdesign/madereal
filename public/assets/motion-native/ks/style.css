@@ -1,0 +1,86 @@
+@font-face{font-family:Ox;src:url('assets/fonts/oxanium.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:DM;src:url('assets/fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{--red:#c91929;--bright:#e01a2b;--ink:#1b1c20;--grey:#53545a;--chalk:#f7f6f3;--rule:#dadad7;--title:Ox,'Arial Black',sans-serif;--gutter:clamp(22px,6vw,132px);--bar:clamp(80px,6.5vw,102px);--gap:clamp(64px,7.4vw,136px);scroll-padding-top:var(--bar);color:var(--ink);font:17px/1.56 DM,Arial,sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset,ul,ol{margin:0}
+img{display:block;width:100%;height:auto;object-fit:cover}
+.wrap{width:min(calc(100% - var(--gutter)*2),1420px);margin-inline:auto}
+
+html,body{overflow:hidden;height:100%;overscroll-behavior:auto}
+.identity{background:#fffefa;border-bottom:1px solid #19181a16}
+.bar{height:calc(var(--bar) - 1px);display:flex;align-items:center}
+h1{font-family:var(--title);text-transform:uppercase;font-weight:800;text-wrap:balance}
+p{text-wrap:pretty}
+:root{--gutter:clamp(22px,5.4vw,132px)}
+@media(max-width:1120px){:root{--gutter:4.2vw}}
+@media(max-width:960px){:root{--bar:74px}}
+@media(max-width:740px),(max-aspect-ratio:4/5){:root{--bar:70px;--gutter:clamp(19px,5.65vw,52px)}}
+@media(max-width:740px){:root{font-size:16px}}
+@supports (width:round(up,1px,1px)){
+@media(min-width:961px){:root{--bar:round(nearest,clamp(80px,6.5vw,102px),1px)}}
+}
+.brand{width:clamp(236px,21vw,332px)}
+@media(min-width:961px) and (max-width:1180px){.brand{width:clamp(196px,20.5vw,242px)}}
+@media(max-width:740px),(max-aspect-ratio:4/5){.brand{width:clamp(158px,56vw,264px)}}
+@media(min-width:1181px){.brand{width:clamp(254px,22.5vw,346px)}}
+.stage{--shot:calc(100svh - var(--bar));position:relative;isolation:isolate;overflow:hidden;background:#0d0c0d;color:white;height:var(--shot)}
+.surface,.surface canvas,.poster,.poster img{position:absolute;inset:0;width:100%;height:100%}
+.surface{pointer-events:none;z-index:-1}
+.poster img{object-fit:fill}
+.surface canvas,.surface.ready .poster{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .surface.ready .poster{opacity:0;transition:opacity .1s linear,visibility .1s;z-index:1}
+}
+@media(min-aspect-ratio:88/100){
+ .poster img{top:53.5%;height:auto;transform:translateY(-53.5%)}
+ .poster{background:#0b0a0b}
+}
+@media(min-aspect-ratio:176/100){
+ .poster img{height:100%;object-fit:cover;object-position:70% 53.5%}
+}
+.surface.ready canvas{visibility:visible}
+.anchor{position:relative;height:100%;display:flex;align-items:center;padding-bottom:8svh;pointer-events:none}
+.home h1{font-size:min(7.13vw,123px,14svh);line-height:.957;letter-spacing:-.054em;font-weight:800;margin-left:-.04em;text-shadow:0 .03em .12em #0004}
+.home p{color:#fff9f5;line-height:1.4;font-size:clamp(18px,1.73vw,30px);letter-spacing:-.025em;margin:clamp(9px,1.5svh,16px) 0 clamp(24px,4.3svh,58px)}
+.credit{position:absolute;bottom:clamp(10px,2.8svh,34px);right:0;font:500 11px/1.2 DM,sans-serif;letter-spacing:.04em;color:#fff9f5c9;text-shadow:0 1px 3px #000,0 1px 9px #000}
+
+/* Keep the source headline position after omitting off-section controls. */
+.home{padding-bottom:54px}
+@media(min-width:1310px){.home{padding-bottom:60px}}
+@media(max-width:830px){.home{padding-bottom:42px}}
+@media(max-height:555px){.home{padding-bottom:40px}}
+@media(max-aspect-ratio:87/100){
+  .anchor{align-items:flex-start;padding-top:clamp(20px,5.35svh,110px)}
+  .home h1{font-size:min(14.46vw,8.24svh,126px);line-height:.956}
+  .home p{font-size:clamp(16px,4.59vw,27px);margin:1.6svh 0 2.9svh}
+ .credit{font-size:10px;bottom:15px}
+}
+@media(max-height:555px){
+ .anchor{padding-bottom:1svh}.home h1{font-size:min(7.13vw,13svh)}.home p{margin:8px 0 16px;font-size:15px}
+}
+@media(min-aspect-ratio:54/100) and (max-aspect-ratio:87/100){
+ .surface:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 17%,#0c0b0c70 33%,transparent 49%)}
+}
+/* The wordmark identifies the trade. The material in the headline leads into the tool. */
+.home h1{white-space:nowrap}
+.home h1 span{color:#ed2031}
+.home h1 .rough{color:inherit}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .home h1 .rough{background:#fff url('assets/lime.webp') center/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+}
+@media(forced-colors:active){.home h1 .rough{background:none;color:CanvasText}}
+@media(max-aspect-ratio:87/100){
+ .poster img{object-fit:cover;object-position:50% 67.1%}
+}
+@media(min-aspect-ratio:87/100) and (max-width:960px){
+ .home p{font-size:min(2.55vw,18px)}
+}
+@media(min-aspect-ratio:87/100) and (min-width:961px){
+ .home h1{font-size:min(7.13vw,118px,13.5svh)}
+}
+@media(max-height:660px) and (max-aspect-ratio:87/100){
+ .anchor{padding-top:3.7svh}
+ .home h1{font-size:min(14.25vw,7.85svh)}
+ .home p{font-size:min(4.52vw,17px);margin:1.3svh 0 2.4svh}
+}
+@media(max-width:360px){.home p{font-size:4.52vw}}

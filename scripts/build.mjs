@@ -8,7 +8,9 @@ if(process.env.CONTEXT==='production'&&(process.env.PREVIEW==='1'||process.env.H
 const output=path.resolve('dist');
 if(path.basename(output)!=='dist'||fs.existsSync(output)&&fs.lstatSync(output).isSymbolicLink())throw new Error('Unsafe output directory');
 fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output,{recursive:true});
-fs.cpSync('public',output,{recursive:true,filter:source=>!['base.css','seamless-initial.jpg'].includes(path.basename(source))});
+// The retired Motion player and atlases remain in source history, outside the showcase build.
+const retiredMotion = new Set(['motion','motion-lite'].map(folder=>path.join('public','assets',folder)));
+fs.cpSync('public',output,{recursive:true,filter:source=>!retiredMotion.has(source)&&!['base.css','seamless-initial.jpg'].includes(path.basename(source))});
 // Load the map locally, only when the planner is near the viewport.
 const mapLib = path.join(output, 'assets/home/billboard/lib');
 fs.mkdirSync(mapLib, {recursive:true});

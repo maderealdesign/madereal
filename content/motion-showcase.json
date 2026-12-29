@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "high-street",
+    "id": "collection-high-street",
+    "title": "MadeReal · High Street",
+    "description": "Fly down a local high street as shops come into view. MadeReal’s optional £19 monthly local SEO plan covers your Google profile, enquiry routes, opening hours and a monthly report.",
+    "travel": 688,
+    "wide": 688,
+    "background": "#050709",
+    "source": "street.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "ks",
+    "id": "trade-stories-plaster",
+    "title": "K.S Plastering · From rough to smooth",
+    "description": "A trowel smooths the wall to reveal skimming and rendering by Kevin Smith.",
+    "travel": 148,
+    "wide": 148,
+    "background": "#ecebe8",
+    "source": "loft.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "signal",
+    "id": "collection-signal",
+    "title": "MadeReal · Signal",
+    "description": "The moving glass display shows how customers find a local business, call, request a quote and get directions. This £19 concept is for local search.",
+    "travel": 688,
+    "wide": 688,
+    "background": "#03050b",
+    "source": "signal.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "murphy",
+    "id": "trade-stories-lift",
+    "title": "Murphy’s Commercial Exterior Cleaning",
+    "description": "From pressure washing entrances at ground level, the van leads to the access platform and roofline, then to planned maintenance across the premises.",
+    "travel": 300,
+    "wide": 300,
+    "background": "#dce9ee",
+    "source": "tour.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "blocks",
+    "id": "collection-blocks",
+    "title": "MadeReal · Blocks",
+    "description": "The blocks break apart and reassemble as a new website comes into focus. The portfolio moves from paving to local food, construction, hospitality and heating.",
+    "travel": 470,
+    "wide": 540,
+    "background": "#fff",
+    "source": "trade.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "rbc",
+    "id": "trade-stories-layers",
+    "title": "RBC Surfacing · Under the surface",
+    "description": "An example VubaMac driveway separates into compacted stone, lower mesh, binder course, optional upper reinforcement and a resin bound finish. Layers and depths are confirmed after a site survey.",
+    "travel": 190,
+    "wide": 219,
+    "background": "#f8f8f5",
+    "source": "story.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "play",
+    "id": "collection-play",
+    "title": "MadeReal · Play",
+    "description": "A colourful journey through phone calls, quote requests, local visits and monthly reporting for the £19 local search concept.",
+    "travel": 688,
+    "wide": 688,
+    "background": "#050709",
+    "source": "play.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  },
+  {
+    "slug": "route",
+    "id": "collection-route",
+    "title": "MadeReal · Route",
+    "description": "See the work. A miniature road connects six website designs, from George Entwistle and Skipton Cheese Stall through to 1664 Gas Services.",
+    "travel": 470,
+    "wide": 540,
+    "background": "#fff",
+    "source": "route.js",
+    "portfolioApproved": true,
+    "qualityReviewed": true
+  }
+]
