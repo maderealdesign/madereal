@@ -1,0 +1,46 @@
+/* Shared by the storefront, service pages and the standalone Motion page. */
+@font-face{font-family:Space;src:url(/assets/fonts/space-grotesk-latin-400-700.woff2);font-weight:400 700;font-display:swap}
+.mr-header {
+  position:fixed;inset:1.15vw auto auto 50%;transform:translateX(-50%);z-index:100;
+  width:95%;display:flex;align-items:center;gap:.55em;padding:8px 9px 8px 1.45vw;
+  background:#f1f2f1e8;border:1px solid #e5e5e5;backdrop-filter:blur(18px);border-radius:13px;
+  transition:width .42s,top .32s;color:#080909;
+  font:400 clamp(16px,1.32vw,22px)/1.38 DM,Arial,sans-serif;letter-spacing:-.025em;
+}
+.mr-header.compact{width:clamp(490px,55%,930px)}
+.mr-header.hide{top:-120px}
+.mr-header a{text-decoration:none;color:inherit}
+.mr-header :is(a,summary):focus-visible{outline:3px solid #5167ec;outline-offset:3px}
+.mr-header .mr-logo{font:700 clamp(25px,2.35vw,42px)/1 Space,Arial,sans-serif;letter-spacing:-.076em;display:inline-flex;align-items:center;gap:.32em;margin-right:auto}
+.mr-logo img{display:block;width:1.2em;height:auto}
+.mr-header .header-cta,.mr-header summary {
+  display:inline-flex;align-items:center;justify-content:center;font-size:clamp(15px,1.05vw,19px);
+  letter-spacing:-.02em;font-weight:600;cursor:pointer;border-radius:10px;border:0;
+  padding:0 2.3em;height:3.5em;min-height:0;margin:0;background:#232323;color:white;transition:background .2s,color .2s;
+}
+.mr-header .header-cta:hover{background:#d3f669;color:#0c130c}
+.mr-header summary{background:#e7e7e7;color:#141414;gap:.8em;padding:0 2em;list-style:none}
+.mr-header summary::-webkit-details-marker{display:none}
+.mr-header summary i{height:4px;width:4px;border-radius:100%;background:currentColor;box-shadow:0 -6px,0 6px}
+.mr-header [open] summary{background:#918bff;color:#111}
+.mr-header [open] summary i{box-shadow:none;transform:rotate(45deg);height:2px;width:14px;position:relative}
+.mr-header [open] summary i:before{content:"";position:absolute;inset:0;transform:rotate(90deg);background:currentColor}
+.mr-menu{position:relative}
+.mr-menu nav{position:absolute;right:0;top:calc(100% + 20px);width:242px;max-height:calc(100dvh - 110px - 1.15vw);overflow-y:auto;overscroll-behavior:contain;background:#eee;border:1px solid #ddd;padding:5px 18px;border-radius:12px;box-shadow:0 20px 60px #0001}
+.mr-menu nav a{display:flex;align-items:center;justify-content:space-between;font-size:16px;padding:17px 0;font-weight:600}
+.mr-menu nav a+a{border-top:1px solid #ddd}
+.mr-menu nav a:hover{color:#5649da}
+.mr-menu nav svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body:has(>.mr-inset){padding-top:max(100px,calc(2.3vw + 84px))}
+body:has(>.mr-inset) :target{scroll-margin-top:105px}
+@media(max-width:760px){
+  .mr-header,.mr-header.compact{top:14px;width:95%;padding:7px 9px 7px 14px;gap:6px}
+  .mr-header.hide{top:-105px}
+  .mr-header .mr-logo{font-size:clamp(21px,6vw,28px)}
+  .mr-header .header-cta{font-size:13px;height:44px;padding:0 14px}
+  .mr-header summary{width:44px;height:44px;padding:0}
+  .mr-header summary span{display:none}
+  body:has(>.mr-inset){padding-top:88px}
+}
+@media(max-width:355px){.mr-header .header-cta{font-size:12px;padding:0 8px}.mr-header .mr-logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.mr-header,.mr-header *{transition:none}}

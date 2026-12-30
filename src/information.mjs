@@ -2,7 +2,7 @@ import {site,arrow,icon,cta,layout,intro,closing} from './components.mjs';
 export const informationPages={};
 const add=(path,title,description,body,options={})=>informationPages[path]=layout({path,title,description,body,...options});
 add('/about/','About MadeReal · Independent Web Design in Colne','Meet MadeReal, an independent web design business in Colne, Lancashire. Free homepage previews, real client websites and direct access to your designer.',`${intro('A REAL PERSON BEHIND YOUR WEBSITE','Hi, I’m Dom.<br>I make businesses look the part.','MadeReal is my independent web design business, based in Colne. I work with tradespeople, shops and small businesses who want a proper website without the usual runaround.')}<section class="about-statement section wrap"><span class="large-mark" aria-hidden="true">mr<span>↗</span></span><div class="prose"><h2>You should not have to buy a website on a promise.</h2><p>That is why I offer a free homepage preview. You can see the direction, look at it on your phone and decide whether it feels right for your business.</p><p>If you go ahead, you speak directly to the person working on your website. No trying to explain a simple change to someone who has never seen your business before.</p><p>The work is the best introduction. Browse real projects, visit the live websites and decide for yourself.</p><a class="text-link" href="/work/">Take a look at the work ${arrow}</a></div></section><section class="quote-band"><div class="wrap"><p>Based in Colne.<br><strong>Built for real businesses.</strong></p><div><p>9 Market Street<br>Colne, Lancashire · BB8 0HY</p><p>Please message first if you would like to arrange a meeting.</p></div></div></section>${closing()}`,{breadcrumbs:[{name:'About',url:'/about/'}]});
-const leadForm=`<form id="start-preview" class="preview-form" aria-label="Free homepage preview" name="Quick Preview Lead" method="POST" action="/preview-received/" data-netlify="true" netlify-honeypot="website-url" data-lead-form data-whatsapp="${site.whatsappLink}">
+const leadForm=`<form id="start-preview" class="preview-entry" aria-label="Free homepage preview" name="Quick Preview Lead" method="POST" action="/preview-received/" data-netlify="true" netlify-honeypot="website-url" data-lead-form data-whatsapp="${site.whatsappLink}">
   <input type="hidden" name="form-name" value="Quick Preview Lead">
   <input type="hidden" name="Phone_Number">
   <input type="hidden" name="Source_Page" value="/free-preview/">
@@ -11,40 +11,73 @@ const leadForm=`<form id="start-preview" class="preview-form" aria-label="Free h
   <input type="hidden" name="UTM_Source">
   <input type="hidden" name="UTM_Medium">
   <input type="hidden" name="UTM_Campaign"><p class="honeypot" aria-hidden="true"><label>Leave this empty <input name="website-url" tabindex="-1" autocomplete="off"></label></p>
-  <h2>Where should I send it?</h2>
-  <div class="field">
-    <label for="contact-detail">Email or mobile number</label>
-    <input id="contact-detail" name="Contact_Detail" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="180" placeholder="Email or mobile number" aria-describedby="contact-help">
-    <p id="contact-help">Just for your enquiry. No mailing list.</p>
+  <h2 class="preview-question">Where should I send your preview?</h2>
+  <div class="preview-bar">
+    <label for="contact-detail">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <g class="preview-mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g>
+        <g class="preview-mobile"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 19.5h4"/></g>
+      </svg>
+      <input id="contact-detail" name="Contact_Detail" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="180" pattern=".*\\S.*" placeholder=" " aria-describedby="contact-help">
+      <span>Email or mobile number</span>
+    </label>
+    <button class="button" type="submit">Get my free preview ${arrow}</button>
   </div>
-  <div class="field">
-    <label for="business-name">Business name <span>Optional</span></label>
-    <input id="business-name" name="Business_Name" autocomplete="organization" maxlength="180" placeholder="e.g. Colne Coffee">
-  </div>
-  <details>
-    <summary>Add a link or tell me what you do <span>(optional)</span></summary>
-    <div class="field">
-      <label for="business-details">Your business, area or ideas</label>
-      <textarea id="business-details" name="Business_Details" rows="3" maxlength="2000" placeholder="e.g. I run a café in Colne. Could you show our shop in 3D?"></textarea>
+  <p id="contact-error" role="alert"></p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <details class="preview-extra">
+    <summary>Add business details <span>(optional)</span></summary>
+    <div class="preview-fields">
+      <label for="business-name">Business name
+        <input id="business-name" name="Business_Name" autocomplete="organization" maxlength="180" placeholder="e.g. Colne Coffee">
+      </label>
+      <label for="business-details">What you do, where you work or a link
+        <textarea id="business-details" name="Business_Details" rows="2" maxlength="2000" placeholder="e.g. We’re a café in Colne. Could you show our shop in 3D?"></textarea>
+      </label>
     </div>
   </details>
-  <button class="button" type="submit">Get my free preview ${arrow}</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-  <p class="fine">By sending this, you agree I can reply about your preview. <a href="/privacy/">Privacy</a></p>
+  <p id="contact-help" class="fine">I’ll only use your details to reply about your preview. <a href="/privacy/">Privacy</a></p>
 </form>`;
+const previewSites = [
+  ['Pendle Kitchen','pendle-kitchen','https://pendlekitchen.madereal.uk/'],
+  ['OCD Supreme','ocd-supreme','https://ocdsupreme.co.uk/'],
+  ['1664 Gas Services','1664-gas-services','https://1664gasservices.co.uk/']
+];
 add('/free-preview/','Get Your Free Homepage Preview | MadeReal','Get a free homepage design for your business. See it on your phone before you decide. No card, deposit or obligation.',`
 <link rel="stylesheet" href="/free-preview.css">
-<section class="preview-request wrap">
-  <div class="form-intro">
-    <h1>Your homepage.<br><em>Preview it free.</em></h1>
-    <p class="preview-note"><img width="64" height="64" src="/assets/home/dom-lonsdale.webp" alt=""><span>I’m Dom. I’ll design a homepage for your business and send you a link to try on your phone.</span></p>
-    <p class="preview-terms">No card. No deposit. No obligation.</p>
-  </div>
+<script src="/free-preview.js" defer></script>
+<section class="preview-request" aria-labelledby="free-title">
+  <picture class="preview-town" aria-hidden="true">
+    <source media="(max-width:760px)" srcset="/assets/home/preview-street-sm.webp">
+    <img src="/assets/home/preview-street.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
+  <button type="button" class="preview-motion" aria-label="Pause street animation" hidden>
+    <svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+      <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+      <path class="play" d="M5 2.5 17 10 5 17.5Z"/>
+    </svg>
+  </button>
+  <h1 id="free-title"><span>Free<svg aria-hidden="true" viewBox="0 0 280 24" preserveAspectRatio="none"><path d="M6 18Q132 1 274 14" pathLength="1"/></svg></span> preview</h1>
+  <p class="preview-promise">See your new homepage before you pay a penny.</p>
   ${leadForm}
-  <div class="preview-next">
-    <p><strong>Like the 3D effects?</strong> Ask for one in the optional notes. <a href="/motion/">See examples</a>.</p>
+  <div class="preview-display">
+    ${previewSites.map(([name, image, url])=>`<a href="${url}" target="_blank" rel="noopener" aria-label="Visit ${name} (opens in a new tab)">
+      <img src="/assets/home/selected/${image}.jpg" alt="" width="390" height="844"
+        srcset="/assets/home/preview-${image}.webp 420w, /assets/home/selected/${image}.jpg 780w"
+        sizes="(max-width:760px) min(36vw, 215px), clamp(210px, min(20vw, 34svh), 400px)">
+    </a>`).join('')}
+  </div>
+</section>
+<section class="preview-next wrap" aria-labelledby="preview-next-title">
+  <div>
+    <h2 id="preview-next-title">What happens next?</h2>
+    <p>I’m Dom. I’ll get in touch to find out about your business, design your homepage and send you a link to try on your phone.</p>
+    <a href="${site.whatsappDraftLink}?text=Hi%20Dom%2C%20I%27d%20like%20a%20free%20homepage%20preview." target="_blank" rel="noopener noreferrer"><img width="48" height="48" src="/assets/home/dom-lonsdale.webp" alt="" loading="lazy"> Message me on WhatsApp ${arrow}</a>
+  </div>
+  <div>
+    <h3>No card. No deposit. No obligation.</h3>
     <p>Only pay if you go ahead. Choose a <a href="/pricing/">£35/month managed website</a> or a <a href="/one-off-websites/">£197 one-off build</a> with hosting separate.</p>
-    <a class="text-link" href="${site.whatsappDraftLink}?text=Hi%20Dom%2C%20I%27d%20like%20a%20free%20homepage%20preview." target="_blank" rel="noopener noreferrer">Prefer WhatsApp? Message me ${arrow}</a>
+    <p>Like the <a href="/motion/">3D effects</a>? Ask for one in your business details.</p>
   </div>
 </section>`,{sticky:false});
 add('/contact/','Contact MadeReal · Speak to Your Website Designer','Ask MadeReal about a website, a free homepage preview or Google Business Profile help. Call, email or WhatsApp Dom in Colne, Lancashire.',`${intro('LET’S TALK','A person.<br>Not a ticket number.','Ask a question, talk through an idea or get your free homepage preview started.')}<section class="contact-options wrap"><a href="${site.whatsappLink}" target="_blank" rel="noopener noreferrer">${icon('chat')}<h2>Send a WhatsApp</h2><p>A simple way to say hello.</p>${arrow}</a><a href="tel:${site.phoneLink}">${icon('screen')}<h2>Give me a call</h2><p>${site.phone}</p>${arrow}</a><a href="mailto:${site.email}">${icon('mail')}<h2>Drop me an email</h2><p>${site.email}</p>${arrow}</a></section><section class="section wrap two-column"><div><h2>Want to see<br>your website first?</h2><p>Start with a free homepage preview. No need to have a detailed brief ready.</p>${cta()}</div><div class="address-panel"><p class="eyebrow">BASED IN COLNE</p><h2>9 Market Street</h2><p>Colne, Lancashire<br>BB8 0HY</p><p>Please arrange a meeting before visiting.</p></div></section>`,{breadcrumbs:[{name:'Contact',url:'/contact/'}]});
