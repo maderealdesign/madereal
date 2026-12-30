@@ -5,14 +5,12 @@ const menu=one('header details');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=matchMedia('(max-width:760px)');
 const hero=one('.hero');
-const stage=one('.stage');
+const pair=one('.paired');
+const notebook=one('.laptop');
+const proposal=one('.proposal');
 const handset=one('.stage .device');
 const headline=one('.headline');
 const pins=all('.hero a');
-const section=one('.discover');
-const phones=all('.example');
-const workTitle=one('.work-title');
-const offerTitle=one('.deal h2');
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>n*n*(3-2*n);
 const range=(n,a,b)=>clamp((n-a)/(b-a));
@@ -51,19 +49,15 @@ pins.forEach((pin,i)=>{
 const endCard=document.querySelector('.trust');
 const paragraphs=all('.letter p');
 const sweep=document.querySelector('.sweep');
-for(const item of phones){
-  item.addEventListener('focus',()=>{
-    if(item.matches(':focus-visible')&&pinned){
-      scrollTo(0,section.getBoundingClientRect().bottom+scrollY-innerHeight);
-    }
-  });
-}
-
-const lift=all('.art .device,.art .action,.art .float,.art .town-label,.small-map,.mini-map span,.report div');
+const lift=all('.art .device,.art .action,.art .float,.art .town-label,.small-map,.report div');
 const founder=one('.founder');
-const small=matchMedia('(max-width:1439px),(max-height:510px)');
-let layout={},pinned=false,stale=true,scheduled=false,last=scrollY;
+let layout={},stale=true,scheduled=false,last=scrollY;
 
+function documentLeft(el){
+  let left=0;
+  for(;el;el=el.offsetParent)left+=el.offsetLeft;
+  return left;
+}
 function documentTop(el){
   let top=0;
   for(;el;el=el.offsetParent)top+=el.offsetTop;
@@ -150,7 +144,6 @@ reel.addEventListener('keydown',event=>{
 
 // Cache untransformed positions. Resizing never depends on a previous frame.
 function measure(){
-  pinned=!small.matches&&!reduced.matches;
   const h=hero.offsetHeight;
   const width=document.documentElement.clientWidth;
   // Start just under the headline, then shrink into the original offer layout.
@@ -160,8 +153,12 @@ function measure(){
     : Math.min(width*.42,510,(h-start)*.8));
   hero.style.setProperty('--phone-top',start+'px');
   hero.style.setProperty('--phone-width',openingWidth+'px');
+  const split=getComputedStyle(proposal.parentNode).display==='grid';
+  // Steer the left edge past the text column before the price appears.
+  const clearance=split ? Math.max(0,documentLeft(proposal)+proposal.offsetWidth+22-(width-openingWidth)/2) : 0;
   layout={
-    reel:measureReel(),h,width,view:innerHeight,work:documentTop(section),end:documentTop(stage),
+    split,clearance,reel:measureReel(),h,width,view:innerHeight,end:documentTop(handset),
+    startX:width*.5-documentLeft(handset)-handset.offsetWidth*.5,
     start,leadScale:openingWidth/handset.offsetWidth,
     trust:documentTop(endCard)+endCard.offsetHeight,
     founder:documentTop(founder),founderHeight:founder.offsetHeight,
@@ -171,46 +168,19 @@ function measure(){
   stale=false;
 }
 function intro(y,h){
-  const {start,end,leadScale}=layout;
-  const t=mobile.matches ? range(y/h,0,.75) : range(y/h,.011,.539);
+  // Measure the same phone in its two resting positions. It can travel
+  // diagonally without changing the hero layout, even on rotation.
+  const {start,end,leadScale,startX,split,clearance}=layout;
+  const t=range(y/h,.01,mobile.matches ? .87 : .82);
   const travel=.5-.5*Math.cos(t*Math.PI);
-  shift(handset,0,(start-end)*(1-travel),1+(leadScale-1)*(1-travel));
+  const swing=clearance*ease(y/h,.015,.246);
+  shift(handset,(startX+swing)*(1-travel),(start-end)*(1-travel),1+(leadScale-1)*(1-travel));
+  fade(proposal,split ? ease(y/h,.228,.38) : 1);
   shift(headline,0,mobile.matches?0:100*clamp(y/h));
-  const entry=mobile.matches?1-ease(y,0,.23*h):1-ease(y,0,.32*h);
-  shift(offerTitle,0,entry*(mobile.matches?47:65));
-  // Keep the words clear of the handset as it docks.
-  const gap=(end-start)*(1-travel);
-  fade(offerTitle,1-ease(gap,10,23));
-}
-
-// Timeline extends one screen *before* pinning. Devices ease into view
-// together, then separate, with a short hold at the end for the captions.
-function showcase(y,h){
-  if(!pinned){
-    workTitle.removeAttribute('style');
-    for(const el of phones){
-      el.removeAttribute('style');
-      el.lastElementChild.removeAttribute('style');
-    }
-    return;
-  }
-  const delta=(y-layout.work)/h;
-  const step=Math.max(0,Math.min(2.8,1+delta));
-  const t=step/2.8;
-  const top=.625-.248*Math.min(2,step)-.099*Math.max(0,step-2);
-  const titleTop=.363-.172*Math.min(2,step)-.024*Math.max(0,step-2);
-  shift(workTitle,0,h*titleTop,1.7-.7*t);
-  fade(workTitle,1-range(step,1.2,2));
-  phones.forEach((el,i)=>{
-    const side=i-1;
-    const scale=side?1+.214*(1-t):1+.643*(1-t);
-    const x=side*(.289*layout.width-.17*h*(1-t));
-    const rise=h*(top+(side ? .15*(1-t):0));
-    shift(el,x,rise,scale);
-    const caption=el.lastElementChild;
-    caption.style.transform='scale('+1/scale+')';
-    fade(caption,ease(step,1.65,1.98));
-  });
+  const open=ease(y/h,.19,.84);
+  pair.style.setProperty('--open',open);
+  notebook.style.transform='translate3d('+(1-open)*11+'%,'+(1-open)*7+'%,0) rotateY('+(-14*(1-open))+'deg) scale('+(.89+.11*open)+')';
+  pair.style.pointerEvents=open<.75?'none':'';
 }
 
 const lines=paragraphs.map(para=>{
@@ -259,7 +229,7 @@ for(const title of titles){
   }));
   title.setAttribute('aria-label',rows.join(' '));
 }
-const entrances=all('.first,.last,.deal h2,.benefits h2,.benefits h3,.benefits article p,.art .photo,.panels article,.clients,.rating,.trust h2,.prints img,.founder .label,.founder h2,.letter .button');
+const entrances=all('.deal h2,.benefits h2,.benefits h3,.benefits article p,.art .photo,.panels article,.clients,.rating,.trust h2,.prints img,.founder .label,.founder h2,.letter .button');
 const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     if(isIntersecting)target.classList.add('shown');
@@ -268,13 +238,12 @@ const observer=new IntersectionObserver(entries=>{
 },{rootMargin:'0px 0px 0px 0px'});
 entrances.forEach(el=>{el.classList.add('entrance');observer.observe(el)});
 function clearMotion(){
-  [handset,headline,offerTitle,...pins,endCard,...lift,sweep,...lines.flat()].forEach(el=>el.removeAttribute('style'));
+  [handset,headline,pair,notebook,proposal,...pins,endCard,...lift,sweep,...lines.flat()].forEach(el=>el.removeAttribute('style'));
   lines.forEach(words=>delete words.fillTo);
 }
 function render(){
   scheduled=false;
-  const changed=stale;
-  if(changed)measure();
+  if(stale)measure();
   const y=Math.max(0,scrollY),{h,view}=layout;
   if(Math.abs(y-last)>3 || y<80){
     header.classList.toggle('hide',!menu.open && y>last && y>110 && !header.matches(':focus-within'));
@@ -286,7 +255,6 @@ function render(){
     details(y,view);
     showProjects(y);
   }
-  if(pinned||changed)showcase(y,h);
 }
 function request(){if(!scheduled){scheduled=true;requestAnimationFrame(render)}}
 function refresh(){stale=true;request()}

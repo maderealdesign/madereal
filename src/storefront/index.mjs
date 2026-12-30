@@ -73,11 +73,14 @@ export function homePage() {
     customHead: `<link rel="preload" href="/assets/home/colne.webp" as="image" fetchpriority="high">` + head + `
       <link rel="stylesheet" href="/assets/home/request.css">
       <script defer src="/assets/home/request.js"></script>
-      <script defer src="/assets/home/motion.js?v=route1"></script>
+      <link rel="stylesheet" href="/assets/home/fan.css?v=1">
+      <script defer src="/assets/home/motion.js?v=offer1"></script>
+      <script defer src="/assets/home/fan.js?v=1"></script>
       <link rel="stylesheet" href="/assets/home/near/near.css?v=route1">
       <script type="module" src="/assets/home/near/load.js?v=route1"></script>
-      <link rel="stylesheet" href="/assets/home/gallery/gallery.css?v=route1">
-      <script type="module" src="/assets/home/gallery/gallery.js?v=route1"></script>`,
+      <link rel="stylesheet" href="/assets/home/offer.css?v=1">
+      <link rel="stylesheet" href="/assets/home/gallery/gallery.css?v=drive2">
+      <script type="module" src="/assets/home/gallery/gallery.js?v=drive2"></script>`,
     schema: [{...service('Local business website'), offers: {
       '@type': 'Offer', price: site.oneOffPrice, priceCurrency: site.currency, url: site.url+'/'
     }}],

@@ -238,9 +238,9 @@ export function create({renderer,items,mobile}){
     }
     mesh(anchor,foot,occluded,0,.011,0).scale.set(4.68,1,4.68);
     mesh(pivot,foot,occluded,0,.002,0).scale.set(3.22,1,.77);
-    const plinth=mesh(anchor,new T.CylinderGeometry(1.32,1.34,.106,64),pale,0,.047,0);
-    mesh(anchor,new T.CylinderGeometry(1.285,1.297,.041,64),line,0,.123,0);
-    mesh(anchor,new T.CylinderGeometry(1.14,1.15,.05,64),chalk,0,.142,0);
+    const plinth=mesh(anchor,new T.CylinderGeometry(1.63,1.645,.106,96),pale,0,.047,0);
+    mesh(anchor,new T.CylinderGeometry(1.594,1.60,.041,96),line,0,.123,0);
+    mesh(anchor,new T.CylinderGeometry(1.143,1.15,.05,96),chalk,0,.142,0);
     plinth.castShadow=true;
     return {anchor,pivot};
   });
@@ -276,6 +276,7 @@ export function create({renderer,items,mobile}){
     return model;
   })();
   const focus=new T.Vector3(),lastShadow=renderer.shadowMap.enabled;
+  let shadowP,shadowX,shadowY;
   function draw(p,x=0,y=0,t=0){
     const canvas=renderer.domElement;
     const aspect=canvas.clientWidth/max(1,canvas.clientHeight);
@@ -292,8 +293,23 @@ export function create({renderer,items,mobile}){
     const near=1-frac,approach=1+near*S/(eyeZ-z);
     const lockX=eyeX+(track(p+near)-eyeX)/approach;
     const lockY=eyeY+(1.965*ramp(.84,0,near)-eyeY)/approach;
-    camera.position.set(eyeX,eyeY,eyeZ);
     focus.set(mix(aim,lockX,arrival),mix(mix(1.965,1.02,travel),lockY,arrival),z);
+    // The lens follows a tilted ellipse. The upward turn coincides with
+    // a small pull back. The handset follows part of the pan to stay readable.
+    // Narrow the arc while the van is in front, without resetting its phase.
+    const atStop=1-ramp(.018,.40,abs(p-Math.round(p)));
+    const phase=t*2*PI/12.8-.32;
+    const arc=(mobile?.325:.493)*(.10+.90*atStop)*sin(phase);
+    const rise=(mobile?.36:.60)*(.16+.84*atStop)*cos(phase);
+    const dolly=1+atStop*(mobile?.037:.051)*cos(phase+.44);
+    const dx=eyeX-focus.x, dz=eyeZ-focus.z, dy=eyeY-focus.y;
+    const radial=1-(2*dy*rise+rise*rise)/(dx*dx+dz*dz);
+    const scale=dolly*Math.sqrt(max(.01,radial));
+    camera.position.set(
+      focus.x+scale*(dx*cos(arc)+dz*sin(arc)),
+      focus.y+dolly*(dy+rise),
+      focus.z+scale*(dz*cos(arc)-dx*sin(arc))
+    );
     camera.lookAt(focus);
     camera.rotateZ(.042*travel*wave);
     for(const {zone,center} of chunks)zone.visible=center<eyeZ+11 && center>z-36;
@@ -305,22 +321,38 @@ export function create({renderer,items,mobile}){
       pivot.scale.setScalar(.008+show*.992);
       const sign=i%2?-1:1;
       pivot.rotation.order='YXZ';
-      pivot.rotation.y=.39*sign+x*.127+.37*d*sign;
+      pivot.rotation.y=.39*sign+x*.127+.37*d*sign+.36*arc;
       pivot.position.x=sin(pivot.rotation.y)*.465*show;
-      pivot.rotation.x=-.238-.043*y+.204*(1-show);
+      pivot.rotation.x=-.238-.043*y+.204*(1-show)-rise*.045;
       pivot.rotation.z=.017*x-.15*d;
 
     });
     const moving=ramp(.086,.181,frac)*(1-ramp(mobile?.575:.703,mobile?.701:.87,frac));
-    courier.visible=moving>.003;
     const u=p-.011*travel;
-    courier.position.set(track(u),.083,-u*S);
-    courier.rotation.y=Math.atan2(-S*.002,track(u-.001)-track(u+.001));
-    courier.scale.setScalar(moving*.168);
+    // The plinth doubles as a roundabout. One instance of the same van
+    // circles the phone when it is on display, then joins the valley road.
+    const stop=Math.round(p), local=1-ramp(.008,.085,abs(p-stop));
+    courier.visible=local>.002||moving>.003;
+    if(local>.002){
+      const angle=t*2*PI/9.4+.81, radius=1.362;
+      courier.position.set(track(stop)+radius*cos(angle),.144,-S*stop+radius*sin(angle));
+      courier.rotation.y=PI*.5-angle;
+      courier.scale.setScalar(.163*local);
+    }else{
+      courier.position.set(track(u),.083,-u*S);
+      courier.rotation.y=Math.atan2(-S*.002,track(u-.001)-track(u+.001));
+      courier.scale.setScalar(moving*.168);
+    }
     station.value=u;
     sun.position.set(aim-10,17,z+7);sun.target.position.set(aim,0,z);
     renderer.shadowMap.enabled=true;
+    // Keep contact shadows in step with the moving van and handset.
+    const automatic=renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate=false;
+    renderer.shadowMap.needsUpdate=atStop>0||p!==shadowP||x!==shadowX||y!==shadowY;
+    shadowP=p;shadowX=x;shadowY=y;
     renderer.render(scene,camera);
+    renderer.shadowMap.autoUpdate=automatic;
     renderer.shadowMap.enabled=lastShadow;
   }
   function dispose(){

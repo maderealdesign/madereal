@@ -8,6 +8,26 @@ const choice='route';
 let inRange=false,seen=false,engine,view,renderer,pending='',ready='',dead=false;
 let seq=0,ref=0,t0=0,elapsed=0,prevW=0,prevH=0;
 let x=0,y=0,w=0,tx=0,ty=0,tw=0,idx=-1,dirty=true;
+// Keep automatic movement separate from the scroll position and pointer.
+let paused=false, nextPaint=0;
+const coarse=matchMedia('(pointer:coarse)');
+const pause=document.createElement('button');
+pause.className='orbit-pause';pause.type='button';
+pause.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg>';
+const buttons=stage.querySelector('.reel-buttons'), actions=document.createElement('div');
+actions.className='orbit-actions';
+buttons.before(actions);actions.append(pause,buttons);
+function updatePause(){
+ const label=paused?'Resume camera movement':'Pause camera movement';
+ pause.setAttribute('aria-label',label);
+ pause.title=label;
+ pause.querySelector('path').setAttribute('d',paused?'M7 4L20 12L7 20Z':'M6 5H10V19H6ZM14 5H18V19H14Z');
+}
+pause.addEventListener('click',()=>{
+ paused=!paused;updatePause();
+ t0=performance.now();nextPaint=0;request();
+});
+updatePause();
 const surface=document.createElement('div');
 surface.className='gallery-surface';surface.setAttribute('aria-hidden','true');
 const link=document.createElement('a');
@@ -71,7 +91,7 @@ async function begin(){
  if(ready===key){if(pending){++seq;pending=''}fit();request();return}
  const task=++seq;pending=key;
  try{
-  const [lib,items]=await Promise.all([engine??=import('./scenes.js?v=route1'),list(true),document.fonts.ready]);
+  const [lib,items]=await Promise.all([engine??=import('./scenes.js?v=drive2'),list(true),document.fonts.ready]);
   if(task!==seq)return;
   if(!renderer){
    const canvas=document.createElement('canvas');
@@ -94,19 +114,23 @@ async function begin(){
  }catch(err){if(seq===task)fallback(err)}
 }
 function request(){if(!ref&&seen&&view&&!document.hidden)ref=requestAnimationFrame(frame)}
-// The van and camera follow scroll. A resting stop needs no idle GPU work.
+// Render every input frame. At rest, a 30 Hz orbit (24 on touch) is enough.
+// Carry the phase across scroll reversals and never catch up a hidden tab.
 function frame(now){
  ref=0;
  if(!view||!seen||document.hidden)return;
  draw(now,false);
- if(Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(w-tw)>.002)request();
+ if(!paused||Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(w-tw)>.002)request();
 }
 function draw(now,force){
  const m=stage.galleryPosition??{cursor:0,closest:0};
- const dt=Math.min(65,Math.max(0,now-t0));
+ const dt=Math.min(80,Math.max(0,now-t0));
  const move=Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(w-tw);
- if(!force&&!dirty&&move<.002)return;
- t0=now;elapsed+=dt*.001;
+ if(!force&&!dirty&&move<.002&&(paused||now<nextPaint-1))return;
+ const interval=1000/(coarse.matches?24:30);
+ nextPaint=nextPaint>now+1||now-nextPaint>interval ? now+interval : nextPaint+interval;
+ if(t0&&!paused&&seen)elapsed+=dt*.001;
+ t0=now;
  const ease=1-Math.exp(-dt/85);
  x+=(tx-x)*ease;y+=(ty-y)*ease;w+=(tw-w)*ease;
  currentProject(m.closest);
@@ -145,9 +169,9 @@ new MutationObserver(()=>{
  refresh();
 }).observe(root,{attributeFilter:['class']});
 new IntersectionObserver(([e])=>{inRange=e.isIntersecting;if(inRange)begin()},{rootMargin:'760px 0px'}).observe(root);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;dirty=true;visibility();request()}).observe(stage);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;t0=0;nextPaint=0;dirty=true;visibility();request()}).observe(stage);
 addEventListener('scroll',()=>{if(seen)visibility()},{passive:true});
 addEventListener('resize',refresh,{passive:true});
 reduced.addEventListener('change',refresh);
-document.addEventListener('visibilitychange',()=>{dirty=true;request()});
+document.addEventListener('visibilitychange',()=>{t0=0;nextPaint=0;dirty=true;request()});
 refresh();
