@@ -1,35 +1,41 @@
 ---
-title: "Website costs in the UK: monthly or one-off?"
-meta_description: "Compare MadeReal’s £35 monthly website plan and £197 one-off build, including ongoing costs, support, ownership and cancellation."
+title: "How much does a website cost per month in the UK?"
+meta_description: "Do you have to pay monthly for a website? Compare Made Real’s £197 one-off build with a £35 monthly plan and see how to budget for hosting and renewals."
 date: "2026-09-08"
 slug: "website-costs-uk"
 author: "Dom at MadeReal"
 category: "Website costs"
 cover: "A clear price."
-excerpt: "The lowest headline price is not the whole decision. Compare the work, the ongoing service and what happens when you leave."
+excerpt: "At Made Real, a managed website costs £35 a month including hosting and support. You can also pay £197 once for the build and arrange hosting separately."
 ---
-## Start with the job the website needs to do
+## Do you have to pay monthly for a website?
 
-A brochure website explaining a tradesperson’s services is different from a shop managing stock, payments and delivery. A link to an existing booking system is different from building a booking application. Those differences affect scope and cost.
+No. With our [£197 one-off build](/one-off-websites/), you keep the files and don’t need a monthly website plan. You still need to budget for hosting and domain renewals.
 
-Before comparing quotes, write down the pages, required functions, who supplies the content, where the website will be hosted and who will update it. Ask every provider to price the same brief. A large “from” price range is less useful than a clear answer about your own business.
+For a **monthly budget**, add up a year of hosting, your domain and any business email, then divide by 12. For your **first-year total**, add the £197 build to those annual costs and include any changes you’ve agreed to pay for.
+
+Our [£35 monthly plan](/pricing/) comes to **£420 for the first year** before extras. The build, hosting, SSL and support are included, so leave hosting out of your extras.
+
+[Local SEO](/local-seo/) is optional with either choice. At £19 a month it adds £228 if you keep it for a full year.
 
 ## MadeReal’s two options
 
-Both start with a free homepage preview. You only choose a paid route if you want to proceed.
+You can [see your homepage preview for free](/free-preview/) before you choose how to pay.
 
 | What is included | £35 monthly plan | £197 one-off build |
 | --- | --- | --- |
 | Website design and build | Agreed website included | Agreed website included |
-| Ongoing managed hosting and SSL | Included while active | Arrangements confirmed before purchase |
+| Ongoing managed hosting and SSL | Included while active | Hosting costs extra. Confirm SSL with your host. |
 | Direct ongoing website support | Part of the plan; larger work agreed first | Future work and costs agreed separately |
 | When you leave | Cancel anytime; site goes offline when plan ends | You keep the finished website files |
 
 Domain registration and renewal, business email, full shops and specialist integrations are discussed separately. Do not assume an extra is included simply because it appears on another provider’s package.
 
-## What does £35/month add up to?
+## What will you pay in year two?
 
-The plan costs **£420 over 12 months** or **£840 over 24 months**, before any separately agreed extras. That arithmetic is useful for budgeting, but it is not a like-for-like comparison with a £197 build: the monthly route includes an ongoing managed service.
+With a one-off build, leave the £197 out of next year’s budget. Use the renewal prices for hosting, your domain and any email accounts. Check whether first-year discounts expire.
+
+At £35 a month, another year of the managed plan costs £420, bringing the two-year total to **£840** before extras.
 
 If you want someone to handle the website and be available for changes, that service may be worthwhile. If you prefer managing the arrangements yourself after handover, a one-off build may be the better fit. Neither payment model is automatically better for everyone.
 
