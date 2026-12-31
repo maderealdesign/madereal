@@ -5,7 +5,6 @@
   // stage: --me-progress (0–1); product: --me-parallax (px), --me-float (-1–1).
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const header = document.querySelector('.me-header');
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const stages = new Map();
   const records = [];
@@ -34,9 +33,6 @@
   });
 
   const stopped = () => reduced.matches || root.dataset.menuMotionPaused === 'true';
-  const updateHeader = () => {
-    if (header) header.toggleAttribute('data-me-scrolled', window.scrollY > 40);
-  };
   const write = record => {
     const progress = clamp(record.current, 0, 1);
     const value = progress.toFixed(5);
@@ -102,7 +98,6 @@
   };
   const request = () => {
     needsMeasure = true;
-    updateHeader();
     if (!frame && !document.hidden && !stopped()) frame = requestAnimationFrame(render);
   };
   const sync = () => {

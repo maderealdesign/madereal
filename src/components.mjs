@@ -6,27 +6,26 @@ export const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 export const icon=type=>{const p={pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',phone:'<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',screen:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5"/>',chat:'<path d="M20 11.5a8 8 0 0 1-8 8H4l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8 9h8m-8 4h5"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',shield:'<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/><path d="m8 12 3 3 5-6"/>',edit:'<path d="m14 4 6 6M4 20l4-1L21 6a2 2 0 0 0-4-4L4 15Z"/>',check:'<path d="m5 12 4 4L19 6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[type]||p.check}</svg>`;};
 export const cta=(label='Get my free preview',href='/free-preview/',cls='')=>`<a class="button ${cls}" href="${href}">${label}${arrow}</a>`;
 export const brand=()=>'<a class="brand" href="/">made<span>real</span><small>WEBSITES FOR REAL BUSINESSES</small></a>';
-const previewHeaderAssets = '<link rel="stylesheet" href="/assets/home/header.css"><script defer src="/assets/home/preview-navigation.js"></script>';
+export const previewHeaderAssets = '<link rel="stylesheet" href="/assets/home/header.css"><script defer src="/assets/home/preview-navigation.js"></script>';
 
-function previewHeader() {
-  const preview = '#start-preview';
-  const items = [
+export function previewHeader({ctaLabel='Free preview',action='#start-preview',items}={}) {
+  const links = items ?? [
     ['£197 websites', '/#website'],
     ['Our work', '/work/'],
     ['Local SEO plans', '/local-seo/'],
     ['Online menus', '/menus/'],
     ['Made Real AI', '/ai/'],
     ['About Dom', '/about/'],
-    ['Free preview', preview],
+    ['Free preview', action],
     ['WhatsApp Dom', site.whatsappLink],
     ['Websites','/websites/'],['£35/month plan','/pricing/'],['Journal','/blog/'],['Contact','/contact/']
   ];
   return `<header class="mr-header mr-inset">
     <a class="mr-logo" href="/" aria-label="MadeReal home"><img width="44" height="44" alt="" src="/assets/home/favicon.svg">madereal</a>
-    <a class="header-cta" href="${preview}">Free preview</a>
+    <a class="header-cta" href="${esc(action)}">${esc(ctaLabel)}</a>
     <details class="mr-menu">
       <summary aria-label="Menu"><span>Menu</span><i></i></summary>
-      <nav aria-label="Main">${items.map(([label,href])=>`<a href="${esc(href)}">${label}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${label==='WhatsApp Dom'?'M3 4h18v13H10l-5 4v-4H3ZM7 9h10M7 12h6':'M4 12h16m-7-7 7 7-7 7'}"/></svg></a>`).join('')}</nav>
+      <nav aria-label="Main">${links.map(([label,href])=>`<a href="${esc(href)}">${label}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${label==='WhatsApp Dom'?'M3 4h18v13H10l-5 4v-4H3ZM7 9h10M7 12h6':'M4 12h16m-7-7 7 7-7 7'}"/></svg></a>`).join('')}</nav>
     </details>
   </header>`;
 }

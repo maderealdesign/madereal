@@ -8,7 +8,7 @@ const partial = name => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const head = `
   <link rel="icon" href="/assets/home/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin-400-700.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/home/style.css?v=projects-6">
+  <link rel="stylesheet" href="/assets/home/style.css?v=projects-7">
   <script defer src="/assets/home/navigation.js"></script>`;
 const header = `<header>
   <a class="mark" href="#top" aria-label="MadeReal home"><img width="44" height="44" alt="" src="/assets/home/favicon.svg">madereal</a>

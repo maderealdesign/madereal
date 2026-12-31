@@ -20,6 +20,33 @@ h3{font-size:clamp(32px,3.4vw,65px)}
 .line .ico{transition:transform .2s}.line:hover .ico{transform:translateX(25%)}
 header{position:fixed;inset:1.15vw auto auto 50%;transform:translateX(-50%);z-index:20;width:95%;display:flex;align-items:center;gap:.55em;padding:8px 9px 8px 1.45vw;background:#f1f2f1e8;border:1px solid #e5e5e5;backdrop-filter:blur(18px);border-radius:13px;transition:width .42s,top .32s}
 header.compact{width:min(55%,930px)}header.hide{top:-120px}
+/* The homepage preview opens a dialog. Other header actions stay neutral. */
+header > .demo[href="#preview"]{
+  position:relative;gap:.65em;padding-inline:1.45em;font-weight:700;white-space:nowrap;
+  color:#0b1107;background:var(--lime);
+  box-shadow:inset 0 0 0 1px #405b1029,inset 0 2px 1px #ffffff80,0 2px 6px #49670920;
+}
+header > .demo[href="#preview"]::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 3px #bde93566,0 0 20px 5px #b9ed26aa;opacity:.58;
+}
+header > .demo[href="#preview"]::after{
+  content:"";width:1.2em;height:1.2em;transition:transform .2s;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7' fill='none' stroke='%230b1107' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+header > .demo[href="#preview"]:is(:hover,:focus-visible){background:#c4f438}
+header > .demo[href="#preview"]:is(:hover,:focus-visible)::after{transform:translateX(.16em)}
+@media(prefers-reduced-motion:no-preference){
+  header:not(.hide) > .demo[href="#preview"]::before{animation:preview-glow 2.3s ease-in-out 2}
+  @keyframes preview-glow{50%{opacity:1;transform:scale(1.035,1.09)}}
+}
+@media(max-width:930px){
+  header > .demo[href="#preview"]{padding-inline:12px;gap:6px}
+}
+@media(max-width:355px){
+  header > .demo[href="#preview"]{padding-inline:8px}
+  header > .demo[href="#preview"]::after{display:none}
+}
 .mark{font:700 clamp(25px,2.35vw,42px)/1 Space;letter-spacing:-.076em;display:inline-flex;align-items:center;gap:.32em;margin-right:auto}
 .mark img{width:1.2em}
 summary{background:#e7e7e7;color:#141414;gap:.8em;padding:0 2em;list-style:none}

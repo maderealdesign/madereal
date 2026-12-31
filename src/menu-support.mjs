@@ -3,9 +3,9 @@ import {menuWhatsApp} from './menu-funnel.mjs';
 
 // An illustrative exchange, never presented as a real customer's testimonial.
 // Keep message text in HTML so it stays crisp, readable and accessible.
-export const menuSupport=`<section id="message-dom" class="me-support me-stage me-curve" data-menu-feature="support" data-me-stage aria-labelledby="me-support-title">
+export const menuSupport=`<section id="message-dom" class="me-support me-stage" data-menu-feature="support" data-me-stage aria-labelledby="me-support-title">
  <div class="me-wrap me-split">
-  <div class="me-copy"><p class="me-eyebrow">08 / A person to help</p><h2 id="me-support-title">New season?<br>Message Dom.</h2><p>Christmas colours? A fresh look?<br>Tell me what you have in mind.</p><a class="me-pill me-pill-dark me-support-link" href="${menuWhatsApp}" target="_blank" rel="noopener noreferrer">${icon('chat')} WhatsApp Dom ${arrow}</a></div>
+  <div class="me-copy"><h2 id="me-support-title">“Can we go festive?”</h2><p>Talk to Dom about a seasonal design.</p><a class="me-pill me-pill-dark me-support-link" href="${menuWhatsApp}" target="_blank" rel="noopener noreferrer">${icon('chat')} WhatsApp Dom ${arrow}</a></div>
   <figure class="me-support-figure">
    <div class="me-support-art"><picture><source media="(max-width:700px)" srcset="/menus-assets/assets/support-seasonal-small.webp"><img src="/menus-assets/assets/support-seasonal.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></picture>
     <div class="me-chat" aria-label="Example conversation about a seasonal menu design">

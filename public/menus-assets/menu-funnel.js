@@ -71,6 +71,10 @@
     const error = validateUpload();
     if (error) setStatus(error, 'error');
     if (!form.reportValidity()) return;
+    if (form.hasAttribute('data-preview-only')) {
+      setStatus('Preview only. No menu was sent.');
+      return;
+    }
     const data = new FormData(form);
     const controls = [field('email'), upload, remove, submit];
     const controller = new AbortController();

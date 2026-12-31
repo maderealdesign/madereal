@@ -15,9 +15,9 @@ const categories=[
 ];
 
 export const menuHandsOn=`
-<section id="mh-dietary" class="me-stage me-curve mh-section mh-dietary" data-me-stage data-menu-feature="dietary">
+<section id="mh-dietary" class="me-stage mh-section mh-dietary" data-me-stage data-menu-feature="dietary">
  <div class="me-wrap me-split">
-  <div class="me-copy mh-copy"><p class="me-eyebrow">04 / Make choosing easy</p><h2>Dietary<br>filters.</h2><p>Guests filter by the tags your team adds.</p><p class="mh-invitation">Try a filter ${arrow('down')}</p></div>
+  <div class="me-copy mh-copy"><h2>“What’s<br>vegan?”</h2><p>Guests can filter by the tags you add.</p></div>
   <div class="mh-filter-demo" data-mh-filter-demo>
    <div class="mh-menu-sheet"><p class="mh-label">Your customer menu · Example</p><h3>Something<br>for you.</h3>
     <div class="mh-filters" role="group" aria-label="Filter example dishes">${[['all','All'],['vegetarian','Vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free']].map(([key,label])=>`<button type="button" data-mh-filter="${key}" aria-pressed="${key==='all'}" aria-controls="mh-example-dishes">${label}</button>`).join('')}</div>
@@ -29,9 +29,9 @@ export const menuHandsOn=`
  </div>
 </section>
 
-<section id="mh-categories" class="me-stage me-curve mh-section mh-categories" data-me-stage data-menu-feature="categories">
+<section id="mh-categories" class="me-stage mh-section mh-categories" data-me-stage data-menu-feature="categories">
  <div class="me-wrap me-split">
-  <div class="me-copy mh-copy"><p class="me-eyebrow">05 / Put your menu in order</p><h2>Specials first?<br>Move them.</h2><p>Drag a category. Publish when it’s right.</p><p class="mh-invitation">Try moving Specials to the top ${arrow('down')}</p></div>
+  <div class="me-copy mh-copy"><h2>“Can specials come first?”</h2><p>Move Specials to the top, then publish.</p></div>
   <div class="mh-order-demo" data-mh-order-demo>
    <div class="mh-order-workspace">
     <div class="mh-order-editor"><p class="mh-label">Your editor</p><ol class="mh-category-list" data-mh-order-list aria-label="Example category order">${categories.map(c=>`<li class="mh-category" data-mh-category="${c.key}"><span class="mh-grip" data-mh-drag aria-hidden="true">${grip}</span><strong>${c.name}</strong><span class="mh-move-controls"><button type="button" data-mh-move="up" aria-label="Move ${c.name} up">${arrow('up')}</button><button type="button" data-mh-move="down" aria-label="Move ${c.name} down">${arrow('down')}</button></span></li>`).join('')}</ol><p id="mh-order-help" class="mh-help">Drag the dots or use the arrows.</p><div class="mh-demo-actions"><button type="button" class="mh-publish" data-mh-order-publish disabled>Publish order</button><button type="button" class="mh-reset" data-mh-order-reset>Reset</button></div></div>
@@ -42,9 +42,9 @@ export const menuHandsOn=`
  </div>
 </section>
 
-<section id="mh-availability" class="me-stage me-curve mh-section mh-availability" data-me-stage data-menu-feature="availability">
+<section id="mh-availability" class="me-stage mh-section mh-availability" data-me-stage data-menu-feature="availability">
  <div class="me-wrap me-split">
-  <div class="me-copy mh-copy"><p class="me-eyebrow">06 / Keep it current</p><h2>Sold out?<br>Hide it.</h2><p>Switch it off. Publish the change.<br>Bring it back when you’re ready.</p></div>
+  <div class="me-copy mh-copy"><h2>“What if we sell out?”</h2><p>Hide a dish and bring it back later.</p></div>
   <div class="mh-availability-demo" data-mh-availability-demo>
    <div class="mh-availability-editor"><p class="mh-label">Your editor · Example</p><h3>Lemon drizzle cake <span>£4.50</span></h3><label class="mh-switch-row" for="mh-cake-available"><span>Available today</span><span class="mh-switch"><input id="mh-cake-available" data-mh-availability type="checkbox" role="switch" checked aria-label="Show Lemon drizzle cake on the example menu"><span aria-hidden="true"></span></span></label><button type="button" class="mh-publish" data-mh-availability-publish disabled>Publish change</button></div>
    <div class="mh-availability-guest"><p class="mh-label">Customer menu</p><h3>A little<br>something sweet.</h3><ul class="mh-dishes"><li><span><strong>Chocolate brownie</strong></span><span class="mh-price">£4.00</span></li><li data-mh-cake><span><strong>Lemon drizzle cake</strong></span><span class="mh-price">£4.50</span></li></ul></div>
